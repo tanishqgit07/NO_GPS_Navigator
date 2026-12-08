@@ -217,8 +217,13 @@ def _cmd_export_model_asset(a: argparse.Namespace) -> int:
 
 def _cmd_export_golden(a: argparse.Namespace) -> int:
     from abraxas.io.golden import export_golden
+    from abraxas.io.golden_ml import export_golden_ml
 
-    diff = export_golden(Path(a.out), check=a.check)
+    out = Path(a.out)
+    diff = export_golden(out, check=a.check)
+    ml = export_golden_ml(out / "ml", check=a.check)  # rung-3 / speed-model parity set (tests/golden/ml)
+    if a.check:
+        diff += [f"ml/{n}" for n in ml]
     if a.check:
         if diff:
             print("golden files differ from a fresh export: " + ", ".join(diff), file=sys.stderr)
