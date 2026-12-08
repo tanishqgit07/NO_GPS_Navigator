@@ -31,6 +31,7 @@ class MainActivity : Activity() {
     private lateinit var txtBadge: TextView
     private lateinit var txtSource: TextView
     private lateinit var txtErr: TextView
+    private lateinit var txtMl: TextView
     private lateinit var track: TrackView
     private lateinit var rSpeed: TextView
     private lateinit var rHeading: TextView
@@ -47,6 +48,7 @@ class MainActivity : Activity() {
         txtBadge = findViewById(R.id.txt_badge)
         txtSource = findViewById(R.id.txt_source)
         txtErr = findViewById(R.id.txt_err)
+        txtMl = findViewById(R.id.txt_ml)
         track = findViewById(R.id.track)
         rSpeed = findViewById(R.id.r_speed)
         rHeading = findViewById(R.id.r_heading)
@@ -86,18 +88,31 @@ class MainActivity : Activity() {
         worker.execute {
             val sampler = ReplayPlayback.Sampler()
             var fixes: List<FixPt> = emptyList()
-            val text = try {
-                val trace = GoldenTrace.parse { name -> assets.open("replay/$name").bufferedReader().use { it.readText() } }
-                fixes = trace.gnss.map { FixPt(it[0], it[1], it[2], false) }
-                val r = ReplayManager().run(trace, { p -> ui.post { txtReplay.text = "running SIMULATION replay... $p %" } }, sampler::accept)
-                val s = r.finalState
-                "SIMULATION self-test: ${r.summary()}final: ${EngineLayout.MODE_NAMES[s[EngineLayout.S_MODE].toInt()]}  t=%.2f s  sigma_h=%.2f m\nABI: %s"
-                    .format(s[EngineLayout.S_T], s[EngineLayout.S_SIGMA_H], Build.SUPPORTED_ABIS.firstOrNull() ?: "?")
+            val read = { name: String -> assets.open("replay/$name").bufferedReader().use { it.readText() } }
+            fun line(label: String, block: () -> String) = try {
+                block()
             } catch (e: ReplayFormatException) {
-                "FAIL: replay asset error: ${e.message}"
+                "$label FAIL: replay asset error: ${e.message}\n"
             } catch (e: Exception) {
-                "FAIL: ${e.javaClass.simpleName}: ${e.message}"
+                "$label FAIL: ${e.javaClass.simpleName}: ${e.message}\n"
             }
+            val r2 = line("rung 2") {
+                val trace = GoldenTrace.parse(read)
+                fixes = trace.gnss.map { FixPt(it[0], it[1], it[2], false) }
+                val r = ReplayManager().run(trace, { p -> ui.post { txtReplay.text = "SIMULATION self-test rung 2... $p %" } })
+                val s = r.finalState
+                "SIMULATION self-test rung 2: ${r.summary()}final: ${EngineLayout.MODE_NAMES[s[EngineLayout.S_MODE].toInt()]}  t=%.2f s  sigma_h=%.2f m\n"
+                    .format(s[EngineLayout.S_T], s[EngineLayout.S_SIGMA_H])
+            }
+            // rung 3 with the golden fixture model (not the trained model); the playback shows this run
+            val r3 = line("rung 3 (ML)") {
+                val model = assets.open("replay/ml/model.abxm").use { it.readBytes() }
+                val trace = GoldenTrace.parseRung3(read)
+                val r = ReplayManager(model = model).run(trace, { p -> ui.post { txtReplay.text = "SIMULATION self-test rung 3 (ML)... $p %" } },
+                    sampler::accept, sampler::acceptMl)
+                "SIMULATION self-test rung 3 (ML, golden fixture model): ${r.summary()}"
+            }
+            val text = r2 + r3 + "ABI: ${Build.SUPPORTED_ABIS.firstOrNull() ?: "?"}"
             ui.post {
                 txtReplay.text = text
                 ReplayPlayback.resultText = text
@@ -206,6 +221,7 @@ class MainActivity : Activity() {
         val pts = frames.subList(0, i + 1).map { TrackPt(it.t, it.e, it.n, it.mode) }
         track.update(pts, ReplayPlayback.fixes.filter { it.t <= f.t }, Ellipse.fromCov(f.pEE, f.pEN, f.pNN), "SIMULATION")
         txtErr.visibility = View.GONE
+        txtMl.text = "SIMULATION (fixture model) " + f.ml.ifEmpty { "ML: n/a" }
     }
 
     private fun drawLive() {
@@ -227,6 +243,7 @@ class MainActivity : Activity() {
         setReadouts(Geo.groundSpeed(st[EngineLayout.S_VE], st[EngineLayout.S_VE + 1]), st[EngineLayout.S_HEADING],
             st[EngineLayout.S_SIGMA_H], LiveSession.drSeconds)
         val (pts, fixes) = LiveSession.snapshot()
+        txtMl.text = "LIVE " + (s.ml?.let { MlModel.describe(it) } ?: "ML: n/a") + "  [model: ${MlModel.describeModel(MlModel.status, MlModel.assetBytes)}]"
         track.update(pts, fixes, if (mode >= 0) Ellipse.fromPpos(st, EngineLayout.S_PPOS) else null,
             if (LiveSession.gate.withhold) "LIVE  GNSS WITHHELD (simulated blackout)" else "LIVE (phone GNSS reference)")
         val w = LiveSession.blackoutWindows().lastOrNull()

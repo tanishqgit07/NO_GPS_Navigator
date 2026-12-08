@@ -6,7 +6,8 @@ package org.abraxas.dr
  * object so playback survives rotation.
  */
 class ReplayFrame(val t: Double, val e: Double, val n: Double, val mode: Int, val pEE: Double, val pEN: Double,
-                  val pNN: Double, val sigmaH: Double, val headingDeg: Double, val speed: Double)
+                  val pNN: Double, val sigmaH: Double, val headingDeg: Double, val speed: Double,
+                  var ml: String = "")
 
 object ReplayPlayback {
     @Volatile var frames: List<ReplayFrame> = emptyList()
@@ -18,6 +19,13 @@ object ReplayPlayback {
     /** Collects frames from a state stream (call per IMU sample). */
     class Sampler(private val every: Double = 0.1) {
         val out = ArrayList<ReplayFrame>()
+        private var lastMl = ""
+
+        /** ML status line of the latest sample (from nativeGetMl), attached to the next frame. */
+        fun acceptMl(ml: DoubleArray) {
+            lastMl = MlModel.describe(ml)
+            out.lastOrNull()?.ml = lastMl
+        }
         private var next = 0.0
         fun accept(st: DoubleArray) {
             val mode = st[EngineLayout.S_MODE].toInt()
@@ -26,7 +34,7 @@ object ReplayPlayback {
             next = t + every - 1e-9
             val p = EngineLayout.S_PPOS
             out += ReplayFrame(t, st[EngineLayout.S_PE], st[EngineLayout.S_PE + 1], mode, st[p], st[p + 1], st[p + 4],
-                st[EngineLayout.S_SIGMA_H], st[EngineLayout.S_HEADING], Geo.groundSpeed(st[EngineLayout.S_VE], st[EngineLayout.S_VE + 1]))
+                st[EngineLayout.S_SIGMA_H], st[EngineLayout.S_HEADING], Geo.groundSpeed(st[EngineLayout.S_VE], st[EngineLayout.S_VE + 1]), lastMl)
         }
     }
 

@@ -82,7 +82,9 @@ class ReplayResult(
  */
 class ReplayManager(private val api: ReplayApi = ReplayApi.Native, private val model: ByteArray? = null) {
     /** [onState] (optional) sees the state array after every IMU sample, read-only; used by the visual replay. */
-    fun run(trace: GoldenTrace, progress: (Int) -> Unit = {}, onState: ((DoubleArray) -> Unit)? = null): ReplayResult {
+    fun run(trace: GoldenTrace, progress: (Int) -> Unit = {}, onState: ((DoubleArray) -> Unit)? = null,
+            onMl: ((DoubleArray) -> Unit)? = null): ReplayResult {
+        val mlView = DoubleArray(EngineLayout.N_ML)
         val t0 = System.nanoTime()
         val params = EngineLayout.defaultParams(trace.imuRateHz).also {
             it[EngineLayout.P_RUNG] = trace.rung.toDouble()
@@ -141,6 +143,7 @@ class ReplayManager(private val api: ReplayApi = ReplayApi.Native, private val m
             checkMl()
             api.getState(h, st)
             onState?.invoke(st)
+            if (onMl != null && api.getMl(h, mlView) == 0) onMl(mlView)  // read-only, for the visual replay
             val rec = st[EngineLayout.S_RECORDS]
             if (rec == lastRecords) return
             lastRecords = rec

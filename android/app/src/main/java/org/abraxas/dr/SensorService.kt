@@ -33,6 +33,7 @@ data class LiveSnapshot(
     val osGyroBias: DoubleArray?,
     val resamplerGaps: Long,
     val message: String,
+    val ml: DoubleArray? = null,
 )
 
 object LiveBus {
@@ -148,6 +149,7 @@ class SensorService : Service(), SensorEventListener, LocationListener {
         LiveBus.latest = LiveSnapshot(
             state.copyOf(), diag.copyOf(), accelRate.rateHz(), gyroRate.rateHz(), gridRate.rateHz(), gnssRate.rateHz(),
             uncalibrated, osGyroBias?.copyOf(), resampler.gaps, msg,
+            DoubleArray(EngineLayout.N_ML).takeIf { JniBridge.nativeGetMl(engine, it) == 0 },
         )
         val mode = state[EngineLayout.S_MODE].toInt()
         if (mode < 0) return

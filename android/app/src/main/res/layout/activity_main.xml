@@ -58,6 +58,15 @@
     </LinearLayout>
 
     <TextView
+        android:id="@+id/txt_ml"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="monospace"
+        android:maxLines="3"
+        android:textColor="#c9a0ff"
+        android:textSize="11sp" />
+
+    <TextView
         android:id="@+id/txt_err"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
