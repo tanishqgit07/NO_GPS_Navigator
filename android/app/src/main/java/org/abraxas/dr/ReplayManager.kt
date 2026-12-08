@@ -72,7 +72,8 @@ class ReplayResult(
  * Call from a background thread: it parses ~0.7 MB and makes ~16 000 JNI calls.
  */
 class ReplayManager(private val api: ReplayApi = ReplayApi.Native) {
-    fun run(trace: GoldenTrace, progress: (Int) -> Unit = {}): ReplayResult {
+    /** [onState] (optional) sees the state array after every IMU sample, read-only; used by the visual replay. */
+    fun run(trace: GoldenTrace, progress: (Int) -> Unit = {}, onState: ((DoubleArray) -> Unit)? = null): ReplayResult {
         val t0 = System.nanoTime()
         val params = EngineLayout.defaultParams(trace.imuRateHz).also {
             it[EngineLayout.P_RUNG] = trace.rung.toDouble()
@@ -104,6 +105,7 @@ class ReplayManager(private val api: ReplayApi = ReplayApi.Native) {
 
         fun check() {
             api.getState(h, st)
+            onState?.invoke(st)
             val rec = st[EngineLayout.S_RECORDS]
             if (rec == lastRecords) return
             lastRecords = rec

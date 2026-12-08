@@ -1,77 +1,121 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true">
+    android:background="#0b0f14"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="12dp">
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/replay_title"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/btn_replay"
+            android:id="@+id/txt_badge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/replay_button" />
-
-        <TextView
-            android:id="@+id/txt_replay"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:fontFamily="monospace"
-            android:textSize="11sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="8dp"
-            android:background="#888888" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/live_title"
-            android:textColor="#B00020"
+            android:paddingStart="10dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp"
+            android:text="@string/mode_idle"
+            android:textColor="#0b0f14"
+            android:textSize="16sp"
             android:textStyle="bold" />
 
         <TextView
-            android:layout_width="match_parent"
+            android:id="@+id/txt_source"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/live_hint"
-            android:textSize="12sp" />
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="@string/live_title"
+            android:textColor="#ffb347"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <org.abraxas.dr.TrackView
+        android:id="@+id/track"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:layout_weight="1" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <TextView android:id="@+id/r_speed" style="@style/Readout" />
+        <TextView android:id="@+id/r_heading" style="@style/Readout" />
+        <TextView android:id="@+id/r_sigma" style="@style/Readout" />
+        <TextView android:id="@+id/r_dr" style="@style/Readout" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txt_err"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="#3a2a0a"
+        android:padding="4dp"
+        android:textColor="#ffcf70"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <Button android:id="@+id/btn_live_start" style="@style/BtnW" android:text="@string/live_start" />
+        <Button android:id="@+id/btn_live_stop" style="@style/BtnW" android:text="@string/live_stop" />
+        <Button android:id="@+id/btn_share" style="@style/BtnW" android:text="@string/share" />
+    </LinearLayout>
+
+    <ToggleButton
+        android:id="@+id/btn_blackout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:textSize="14sp"
+        android:textOff="@string/blackout_off"
+        android:textOn="@string/blackout_on" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <Button android:id="@+id/btn_replay" style="@style/BtnW" android:text="@string/selftest_short" />
+        <Button android:id="@+id/btn_play1" style="@style/BtnW" android:text="@string/play_1x" />
+        <Button android:id="@+id/btn_play10" style="@style/BtnW" android:text="@string/play_10x" />
+        <Button android:id="@+id/btn_details" style="@style/BtnW" android:text="@string/details" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/scroll_details"
+        android:layout_width="match_parent"
+        android:layout_height="110dp"
+        android:background="#0d1117">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="vertical">
 
-            <Button
-                android:id="@+id/btn_live_start"
-                android:layout_width="wrap_content"
+            <TextView
+                android:id="@+id/txt_replay"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/live_start" />
+                android:fontFamily="monospace"
+                android:textColor="#d8e1ea"
+                android:textSize="10sp" />
 
-            <Button
-                android:id="@+id/btn_live_stop"
-                android:layout_width="wrap_content"
+            <TextView
+                android:id="@+id/txt_live"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/live_stop" />
+                android:fontFamily="monospace"
+                android:textColor="#d8e1ea"
+                android:textSize="10sp" />
         </LinearLayout>
-
-        <TextView
-            android:id="@+id/txt_live"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:fontFamily="monospace"
-            android:textSize="11sp" />
-    </LinearLayout>
-</ScrollView>
+    </ScrollView>
+</LinearLayout>

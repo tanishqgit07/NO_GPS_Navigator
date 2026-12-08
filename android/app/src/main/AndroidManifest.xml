@@ -17,7 +17,7 @@
         android:allowBackup="false"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@android:style/Theme.Material.Light.DarkActionBar">
+        android:theme="@style/AppTheme">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -31,5 +31,11 @@
             android:name=".SensorService"
             android:exported="false"
             android:foregroundServiceType="location" />
+        <!-- Share session CSVs without AndroidX FileProvider: read-only, per-URI grants only. -->
+        <provider
+            android:name=".SessionFileProvider"
+            android:authorities="org.abraxas.dr.sessions"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 </manifest>
