@@ -85,6 +85,34 @@ def _cmd_ablate(a: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_export_cpp_constants(a: argparse.Namespace) -> int:
+    from abraxas.io.cpp_export import export
+
+    paths = export(Path(a.root), check=a.check)
+    if a.check:
+        if paths:
+            print("generated C++ headers are stale: " + ", ".join(paths), file=sys.stderr)
+            return 1
+        print("C++ constant headers are up to date")
+        return 0
+    print("wrote " + ", ".join(paths))
+    return 0
+
+
+def _cmd_export_golden(a: argparse.Namespace) -> int:
+    from abraxas.io.golden import export_golden
+
+    diff = export_golden(Path(a.out), check=a.check)
+    if a.check:
+        if diff:
+            print("golden files differ from a fresh export: " + ", ".join(diff), file=sys.stderr)
+            return 1
+        print(f"golden files in {a.out} are reproduced byte-for-byte (SIMULATION)")
+        return 0
+    print(f"wrote golden parity files to {a.out} (SIMULATION)")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="abraxas", description="Abraxas DR command-line interface")
     sub = p.add_subparsers(dest="command")
@@ -121,6 +149,16 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--model", default="models/speed_q.npz")
     sp.add_argument("--out", default="experiments")
     sp.set_defaults(func=_cmd_ablate)
+
+    sp = sub.add_parser("export-cpp-constants", help="generate the C++ chi-square and config headers")
+    sp.add_argument("--root", default=".", help="repository root")
+    sp.add_argument("--check", action="store_true", help="fail if the committed headers are stale")
+    sp.set_defaults(func=_cmd_export_cpp_constants)
+
+    sp = sub.add_parser("export-golden", help="Python reference run for the C++/Android parity tests (SIMULATION)")
+    sp.add_argument("--out", default="tests/golden")
+    sp.add_argument("--check", action="store_true", help="regenerate in memory and compare byte-for-byte")
+    sp.set_defaults(func=_cmd_export_golden)
 
     for name, milestone in [("report", "4.5"), ("stream", "5.2")]:
         sp = sub.add_parser(name)
