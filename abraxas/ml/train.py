@@ -302,7 +302,8 @@ QUANTILES_DEFAULT = (0.1, 0.5, 0.9)
 
 
 def train_and_select(data_dir: str | Path, out_dir: str | Path, cfg: AbraxasConfig | None = None, seed: int = 0,
-                     final: bool = False, grid=None, workers: int | None = None) -> dict[str, Any]:
+                     final: bool = False, grid=None, workers: int | None = None,
+                     grid_n: tuple[int, ...] | None = None) -> dict[str, Any]:
     """Grid selection on val-A (val seeds, first half), CQR on val-B (second half); test only with ``final``."""
     import warnings
 
@@ -334,7 +335,8 @@ def train_and_select(data_dir: str | Path, out_dir: str | Path, cfg: AbraxasConf
         va_b = va_a
 
     grid = grid or [(lr, d) for lr in GRID_LR for d in GRID_DEPTH]
-    n_max = max(GRID_N)
+    grid_n = tuple(grid_n or GRID_N)
+    n_max = max(grid_n)
     rs = [sklearn_random_state(rng) for _ in QUANTILES_DEFAULT]  # one random_state per quantile, shared by the grid
     jobs = [(Xi, ytr, a, dict(n_estimators=n_max, learning_rate=lr, max_depth=dp, subsample=mc.subsample,
                                 min_samples_leaf=mc.min_samples_leaf), rs[i])
@@ -350,8 +352,8 @@ def train_and_select(data_dir: str | Path, out_dir: str | Path, cfg: AbraxasConf
     results = []
     for g, (lr, dp) in enumerate(grid):
         ms = fitted[3 * g: 3 * g + 3]
-        staged = [{i + 1: p for i, p in enumerate(m.staged_predict(XA)) if i + 1 in GRID_N} for m in ms]
-        for n in GRID_N:
+        staged = [{i + 1: p for i, p in enumerate(m.staged_predict(XA)) if i + 1 in grid_n} for m in ms]
+        for n in grid_n:
             q = np.sort(np.column_stack([s[n] for s in staged]), axis=1)
             loss = float(np.mean([pinball(va_a["y"], q[:, i], a) for i, a in enumerate(QUANTILES_DEFAULT)]))
             results.append({"learning_rate": lr, "max_depth": dp, "n_estimators": n, "val_pinball": loss})

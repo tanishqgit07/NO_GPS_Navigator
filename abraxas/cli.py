@@ -85,6 +85,41 @@ def _cmd_ablate(a: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_report(a: argparse.Namespace) -> int:
+    from abraxas.eval.report import ReportError, generate
+
+    try:
+        out = generate(a.exp, a.out, fig_dir=None if a.no_figures else a.figures, model=a.model,
+                       plots=not a.no_figures)
+    except ReportError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    print(f"wrote {out} (SIMULATION)")
+    return 0
+
+
+def _cmd_run(a: argparse.Namespace) -> int:
+    from abraxas.pipeline import run_showcase
+
+    rungs = tuple(int(x) for x in a.rungs.split(","))
+    run_showcase(a.scenario, a.seed, a.blackout, rungs=rungs, model=a.model, plot=a.plot, out_dir=a.out)
+    return 0
+
+
+def _cmd_all(a: argparse.Namespace) -> int:
+    from abraxas.eval.ablation import AblationError
+    from abraxas.ml.train import LeakageError
+    from abraxas.pipeline import run_all
+
+    try:
+        run_all(a.workdir, quick=a.quick, seed=a.seed, workers=a.workers, rebuild=a.rebuild,
+                plots=not a.no_figures)
+    except (AblationError, LeakageError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="abraxas", description="Abraxas DR command-line interface")
     sub = p.add_subparsers(dest="command")
@@ -122,7 +157,35 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--out", default="experiments")
     sp.set_defaults(func=_cmd_ablate)
 
-    for name, milestone in [("report", "4.5"), ("stream", "5.2")]:
+    sp = sub.add_parser("report", help="regenerate docs/RESULTS.md and figures from experiments/ (SIMULATION)")
+    sp.add_argument("--exp", default="experiments")
+    sp.add_argument("--out", default="docs/RESULTS.md")
+    sp.add_argument("--figures", default="docs/figures")
+    sp.add_argument("--model", default="models/speed_q.npz", help="used to re-run the showcase streams")
+    sp.add_argument("--no-figures", action="store_true")
+    sp.set_defaults(func=_cmd_report)
+
+    sp = sub.add_parser("run", help="one end-to-end showcase run over the ablation rungs (SIMULATION)")
+    sp.add_argument("--scenario", default="tunnel", choices=["tunnel", "underpass", "parking", "urban_canyon",
+                                                             "forest"])
+    sp.add_argument("--seed", type=int, default=42)
+    sp.add_argument("--blackout", type=float, default=60.0, help="controlled GNSS blackout [s]")
+    sp.add_argument("--rungs", default="0,1,2,3,4")
+    sp.add_argument("--model", default="models/speed_q.npz")
+    sp.add_argument("--plot", action="store_true")
+    sp.add_argument("--out", default="data/showcase", help="figure directory (gitignored)")
+    sp.set_defaults(func=_cmd_run)
+
+    sp = sub.add_parser("all", help="datasets -> model -> test evaluation -> ablation -> report (SIMULATION)")
+    sp.add_argument("--quick", action="store_true", help="a few routes only; writes *_quick outputs")
+    sp.add_argument("--seed", type=int, default=0)
+    sp.add_argument("--workers", type=int, default=None)
+    sp.add_argument("--workdir", default=".")
+    sp.add_argument("--rebuild", action="store_true", help="rebuild the full datasets even if present")
+    sp.add_argument("--no-figures", action="store_true")
+    sp.set_defaults(func=_cmd_all)
+
+    for name, milestone in [("stream", "5.2")]:
         sp = sub.add_parser(name)
         sp.set_defaults(func=_not_implemented(milestone))
     return p
