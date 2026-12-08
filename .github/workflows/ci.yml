@@ -12,8 +12,8 @@ jobs:
   python:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Install (pinned)
@@ -35,7 +35,7 @@ jobs:
   cpp:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Configure (tests + host JNI compile check)
         run: cmake -S cpp -B build/cpp -DABRAXAS_BUILD_TESTS=ON -DABRAXAS_BUILD_JNI=ON -DCMAKE_BUILD_TYPE=Release
       - name: Build
@@ -49,8 +49,8 @@ jobs:
   android:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
