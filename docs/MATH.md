@@ -266,6 +266,12 @@ Gates: along-track parameter ∈ [−0.05, 1.05]; heading $|\Delta\psi|<\psi_0+3
 level $|\Delta U|<1.5\,\mathrm{m}+3\sigma_U$ (half a parking-level height; a 3 m gate cannot separate 3 m levels); $\chi^2_1(0.99)$. Ambiguous parallel candidates are skipped. Positions are
 **never snapped**: the posterior offset is $d\,R/(HPH^T+R)$.
 
+The map's error is mostly a persistent lateral offset (simulated as up to ±1.5 m plus a slow 50 m wander), so
+successive 1 Hz updates are far from independent. $R$ is multiplied by `mapmatch.r_inflation` = 4, chosen on
+validation seeds 30–39 (5 scenarios, 60 s outages, rung R4): ×1 gave DR coverage 0.27 / 0.73 / 0.87 at
+k = 1 / 2 / 95 % (overconfident), ×4 gave 0.40 / 0.90 / 0.97 with median end-of-outage error 3.07 m (R2: 5.03 m),
+×9 gave 0.46 / 0.92 / 0.97 and 3.58 m.
+
 ## §10 ML speed pseudo-measurement
 
 Features (`abraxas/ml/features.py`, `FEATURE_VERSION` "2", 67 columns, 10 Hz).

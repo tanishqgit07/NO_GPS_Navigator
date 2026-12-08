@@ -222,7 +222,7 @@ class MapMatchConfig:
     kappa_amb: float = 2.0
     sigma_map_m: float = 0.75
     rate_hz: float = 1.0
-    r_inflation: float = 1.0  # map offsets are persistent: successive 1 Hz updates are far from independent
+    r_inflation: float = 4.0  # map offsets persist; val seeds 30-39: x1 cov95 0.87 (overconfident), x4 0.97, x9 0.97
     vertical_gate_m: float = 1.5  # half a parking-level height; +3 sigma_U is added at run time
     enabled: bool = True
     use_when_aided: bool = False

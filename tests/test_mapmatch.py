@@ -68,7 +68,7 @@ def test_mm04_parallel_ambiguity_skipped():
 
 
 def test_mm05_no_snapping():
-    cfg = dataclasses.replace(MMC, sigma_map_m=0.0)
+    cfg = dataclasses.replace(MMC, sigma_map_m=0.0, r_inflation=1.0)
     hw = math.sqrt(12.0)  # R = hw^2 / 3 = 4
     net = _net(([[0, 0, 0], [200, 0, 0]], hw, True))
     e = _eskf([100.0, 4.0, 0.0], sig_e=3.0, sig_n=4.0)  # HPH^T = 16
