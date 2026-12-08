@@ -1,15 +1,21 @@
 // Engine facade for the JNI bridge (PLAYBOOK 6.4): owns the Navigator (INS + 20-state ESKF + constraints + online
-// mount + mode logic), the local tangent plane and the output record, and mirrors abraxas/fusion.py FusionEngine
-// for FusionFlags.rung(0..2). Flat double arrays with the layouts below are the whole ABI; JniBridge.kt mirrors
-// them and a JVM unit test parses this header to check that the Kotlin constants are equal (AND-03).
+// mount + mode logic), the ML speed aider, the local tangent plane and the output record, and mirrors
+// abraxas/fusion.py FusionEngine for FusionFlags.rung(0..3). Rung 3 = rung 2 + the ML speed pseudo-measurement; it
+// runs only with a valid speed model (set_model), otherwise rung 3 behaves exactly like rung 2 ("ML: off").
+// Flat double arrays with the layouts below are the whole ABI; JniBridge.kt mirrors them and a JVM unit test parses
+// this header to check that the Kotlin constants are equal (AND-03).
 #pragma once
 
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 #include <new>
+#include <utility>
 
 #include "abraxas/geodesy.hpp"
+#include "abraxas/ml_gate.hpp"
+#include "abraxas/ml_model.hpp"
 #include "abraxas/navigator.hpp"
 #include "abraxas/types.hpp"
 
@@ -20,7 +26,7 @@ namespace layout {
 inline constexpr int PARAMS_VERSION = 1;
 inline constexpr int P_VERSION = 0;          // must equal PARAMS_VERSION
 inline constexpr int P_FS_HZ = 1;            // IMU rate the engine assumes (samples must be on this uniform grid)
-inline constexpr int P_RUNG = 2;             // FusionFlags rung: 0, 1 or 2
+inline constexpr int P_RUNG = 2;             // FusionFlags rung: 0, 1, 2 or 3 (3 = 2 + ML speed, if a model is set)
 inline constexpr int P_MOUNT_SOURCE = 3;     // 0 online estimate, 1 nominal cradle mount, 2 given C_db
 inline constexpr int P_CDB0 = 4;             // 9 entries, row-major C_d^b for mount source 2
 inline constexpr int P_MOUNT_SIGMA_DEG = 13; // 1-sigma of a given C_db [deg]
@@ -29,7 +35,7 @@ inline constexpr int P_LAT0 = 15;
 inline constexpr int P_LON0 = 16;
 inline constexpr int P_H0 = 17;
 inline constexpr int P_TICK_SAMPLES = 18;    // 0 = fs / output_rate_hz
-inline constexpr int P_RESERVED = 19;
+inline constexpr int P_ML_OFF = 19;         // 0: rung 3 uses the speed model when one is set; 1: ML off
 inline constexpr int N_PARAMS = 20;
 // ---- state (nativeGetState) ----
 inline constexpr int S_T = 0;          // s since the first event
@@ -61,6 +67,35 @@ inline constexpr int D_NHC = 9;
 inline constexpr int D_STATIONARY = 10;
 inline constexpr int D_OVERFLOW = 11;
 inline constexpr int N_DIAG = 12;
+// ---- ML speed aider (nativeGetMl) ----
+inline constexpr int M_STATUS = 0;          // ML_* below
+inline constexpr int M_MODEL = 1;           // MODEL_* below: result of the last model hand-over
+inline constexpr int M_N_PRED = 2;          // predictions made (at most ml.rate_hz in DR)
+inline constexpr int M_N_ACCEPT = 3;
+inline constexpr int M_N_DOWNWEIGHT = 4;
+inline constexpr int M_N_REJECT = 5;
+inline constexpr int M_LAST_T = 6;          // s, engine clock (NaN before the first prediction)
+inline constexpr int M_LAST_Q = 7;          // calibrated q10, q50, q90 [m/s], 3 entries
+inline constexpr int M_LAST_SIGMA = 10;     // pseudo-measurement 1-sigma before down-weighting [m/s]
+inline constexpr int M_LAST_NIS = 11;
+inline constexpr int M_LAST_DECISION = 12;  // -1 none, 0 accept, 1 down-weight, 2 reject
+inline constexpr int M_LAST_REASON = 13;    // 0 ok, 1 version, 2 nan, 3 spread, 4 nis, 5 mount
+inline constexpr int M_FEATURES_READY = 14; // 1 once the 2 s feature window is full
+inline constexpr int M_MODEL_NODES = 15;    // tree nodes of the loaded model (0 without one)
+inline constexpr int N_ML = 16;
+// ML status (M_STATUS)
+inline constexpr int ML_OFF_RUNG = 0;       // rung < 3
+inline constexpr int ML_OFF_NO_MODEL = 1;   // rung 3 without a valid model: runs as rung 2
+inline constexpr int ML_OFF_FLAG = 2;       // P_ML_OFF = 1
+inline constexpr int ML_OFF_RATE = 3;       // the model is trained at 100 Hz; other IMU rates keep ML off
+inline constexpr int ML_ON = 4;
+// model hand-over result (M_MODEL, nativeLoadModel / nativeSetModel); equals abraxas::MlModelStatus
+inline constexpr int MODEL_NONE = 0;
+inline constexpr int MODEL_OK = 1;
+inline constexpr int MODEL_BAD_FORMAT = 2;
+inline constexpr int MODEL_CHECKSUM = 3;
+inline constexpr int MODEL_FEATURE_VERSION = 4;
+inline constexpr int MODEL_FEATURE_NAMES = 5;
 // ---- GNSS flags (nativePushGnss) ----
 inline constexpr int G_HAS_SPEED = 1;
 inline constexpr int G_HAS_BEARING = 2;
@@ -80,6 +115,8 @@ struct EngineOutput {
   int mode = -1;
   Vec3 ba{}, bg{};
   bool mount_ok = false;
+  int ml_status = layout::ML_OFF_RUNG;  // ML speed aider state and decision counts at this record
+  long ml_n_pred = 0, ml_n_accept = 0, ml_n_downweight = 0, ml_n_reject = 0;
 };
 
 class Engine {
@@ -95,8 +132,27 @@ class Engine {
   Navigator::UpdateFn update_hook = nullptr;
   void* hook_ctx = nullptr;
   bool last_record_had_output = false;  // for record_hook: whether this 10 Hz record produced an output
+  MlAider ml;
+  MlAider::RowFn ml_hook = nullptr;  // every ML prediction (shares hook_ctx)
 
   Engine() : nav(NavConfig{}, NavOptions{}) {}
+
+  // Hand over the speed model (shared, immutable). ``status`` is what loading it gave; a null model or a status
+  // other than Ok keeps ML off. May be called before or after configure().
+  void set_model(std::shared_ptr<const SpeedModel> m, MlModelStatus status) {
+    model_status_ = m ? status : (status == MlModelStatus::Ok ? MlModelStatus::None : status);
+    model_ = model_status_ == MlModelStatus::Ok ? std::move(m) : nullptr;
+    refresh_ml();
+  }
+  // Parse an ABXM asset and hand it over; returns the load status.
+  MlModelStatus load_model(const std::uint8_t* data, std::size_t n) {
+    auto m = std::make_shared<SpeedModel>();
+    const MlModelStatus st = SpeedModel::parse(data, n, *m);
+    set_model(st == MlModelStatus::Ok ? std::shared_ptr<const SpeedModel>(std::move(m)) : nullptr, st);
+    return st;
+  }
+  MlModelStatus model_status() const { return model_status_; }
+  int ml_status() const { return ml_status_; }
 
   // Validate and apply a params array (layout above). Returns BadInput on any inconsistency.
   Status configure(const double* params, std::size_t n) {
@@ -113,7 +169,9 @@ class Engine {
     if (!nav_options_for_rung(rung, o)) return Status::BadInput;
     const int ms = static_cast<int>(params[P_MOUNT_SOURCE]);
     if (ms < 0 || ms > 2 || ms != params[P_MOUNT_SOURCE]) return Status::BadInput;
-    if (rung == 2) o.mount = static_cast<MountSource>(ms);
+    if (rung >= 2) o.mount = static_cast<MountSource>(ms);
+    const double ml_off = params[P_ML_OFF];
+    if (ml_off != 0.0 && ml_off != 1.0) return Status::BadInput;
     if (ms == 2) {
       for (std::size_t k = 0; k < 9; ++k) o.C_db_given.a[k] = params[P_CDB0 + k];
       const double sig = params[P_MOUNT_SIGMA_DEG];
@@ -131,12 +189,20 @@ class Engine {
       return Status::BadInput;
     NavConfig c;
     c.imu_rate_hz = fs;
+    rung_ = rung;
+    ml_off_ = ml_off == 1.0;
+    rate_ok_ = fs == mlc::fs_nominal;
+    o.features = rung == 3 && !ml_off_ && rate_ok_;  // fed even before a model arrives, so set_model can switch on
     nav.~Navigator();
     new (&nav) Navigator(c, o);
     nav.start_stream(static_cast<int>(tick));
     nav.on_record = &Engine::on_record_cb;
     nav.on_update = &Engine::on_update_cb;
     nav.cb_ctx = this;
+    nav.on_tick = &Engine::on_tick_cb;
+    nav.tick_ctx = this;
+    ml.reset(c.ml, nullptr, c.fusion.t_aid_s);
+    refresh_ml();
     has_ltp = false;
     if (am == 1) {
       ltp = LocalTangentPlane(params[P_LAT0], params[P_LON0], params[P_H0]);
@@ -223,6 +289,30 @@ class Engine {
     return Status::Ok;
   }
 
+  Status get_ml(double* m, std::size_t n) const {
+    using namespace layout;
+    if (m == nullptr || n != static_cast<std::size_t>(N_ML)) return Status::BadInput;
+    for (std::size_t i = 0; i < n; ++i) m[i] = NAN;
+    m[M_STATUS] = static_cast<double>(ml_status_);
+    m[M_MODEL] = static_cast<double>(static_cast<int>(model_status_));
+    m[M_N_PRED] = static_cast<double>(ml.n_pred);
+    m[M_N_ACCEPT] = static_cast<double>(ml.n_accept);
+    m[M_N_DOWNWEIGHT] = static_cast<double>(ml.n_downweight);
+    m[M_N_REJECT] = static_cast<double>(ml.n_reject);
+    m[M_LAST_DECISION] = -1.0;
+    if (ml.has_last) {
+      m[M_LAST_T] = ml.last.t;
+      for (int i = 0; i < 3; ++i) m[M_LAST_Q + i] = ml.last.q[i];
+      m[M_LAST_SIGMA] = ml.last.sigma;
+      m[M_LAST_NIS] = ml.last.nis;
+      m[M_LAST_DECISION] = static_cast<double>(static_cast<int>(ml.last.decision));
+      m[M_LAST_REASON] = static_cast<double>(static_cast<int>(ml.last.reason));
+    }
+    m[M_FEATURES_READY] = (nav.opts.features && nav.features.ready()) ? 1.0 : 0.0;
+    m[M_MODEL_NODES] = model_ ? static_cast<double>(model_->n_nodes()) : 0.0;
+    return Status::Ok;
+  }
+
   Status get_diag(double* d, std::size_t n) const {
     using namespace layout;
     if (d == nullptr || n != static_cast<std::size_t>(N_DIAG)) return Status::BadInput;
@@ -244,6 +334,37 @@ class Engine {
  private:
   bool has_t0_ = false;
   std::int64_t t0_ns_ = 0;
+  std::shared_ptr<const SpeedModel> model_;
+  MlModelStatus model_status_ = MlModelStatus::None;
+  int rung_ = 2;
+  bool ml_off_ = false, rate_ok_ = true;
+  int ml_status_ = layout::ML_OFF_RUNG;
+
+  void refresh_ml() {
+    using namespace layout;
+    if (rung_ < 3) {
+      ml_status_ = ML_OFF_RUNG;
+    } else if (ml_off_) {
+      ml_status_ = ML_OFF_FLAG;
+    } else if (!rate_ok_) {
+      ml_status_ = ML_OFF_RATE;
+    } else if (!model_) {
+      ml_status_ = ML_OFF_NO_MODEL;
+    } else {
+      ml_status_ = ML_ON;
+    }
+    ml.model = ml_status_ == ML_ON ? model_ : nullptr;
+    ml.enabled = ml_status_ == ML_ON && ml.cfg.enabled;
+    ml.on_row = ml_hook;
+    ml.row_ctx = hook_ctx;
+  }
+
+  static void on_tick_cb(void* ctx, Navigator& nav) {
+    Engine* self = static_cast<Engine*>(ctx);
+    self->ml.on_row = self->ml_hook;
+    self->ml.row_ctx = self->hook_ctx;
+    self->ml.step(nav);
+  }
 
   Status bad() {
     ++n_bad;
@@ -314,6 +435,11 @@ class Engine {
     o.mode = static_cast<int>(nav.mode);
     Mat3 Cm;
     o.mount_ok = nav.mount_snapshot(Cm);
+    o.ml_status = self->ml_status_;
+    o.ml_n_pred = self->ml.n_pred;
+    o.ml_n_accept = self->ml.n_accept;
+    o.ml_n_downweight = self->ml.n_downweight;
+    o.ml_n_reject = self->ml.n_reject;
     o.valid = true;
     self->out = o;
     self->last_record_had_output = true;

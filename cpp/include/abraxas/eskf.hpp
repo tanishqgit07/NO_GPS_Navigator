@@ -25,7 +25,7 @@ static_assert(kImt + 2 == kNx && kIgb + 3 == kImt, "state layout");
 using MatN = Mat<kNx, kNx>;
 using Mat15 = Mat<kNnav, kNnav>;
 
-enum class Meas : int { GnssPos = 0, GnssVel = 1, Zupt = 2, Zaru = 3, Nhc = 4, Count = 5 };
+enum class Meas : int { GnssPos = 0, GnssVel = 1, Zupt = 2, Zaru = 3, Nhc = 4, MlSpeed = 5, Count = 6 };
 inline const char* meas_name(Meas m) {
   switch (m) {
     case Meas::GnssPos: return "gnss_pos";
@@ -33,6 +33,7 @@ inline const char* meas_name(Meas m) {
     case Meas::Zupt: return "zupt";
     case Meas::Zaru: return "zaru";
     case Meas::Nhc: return "nhc";
+    case Meas::MlSpeed: return "ml_speed";
     default: return "?";
   }
 }
