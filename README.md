@@ -64,8 +64,10 @@ cd android && ./gradlew assembleDebug     # JDK 17, Android SDK with NDK 27.0.12
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Install, permissions and driving instructions are in `android/README.md`. The ML speed stage (rung R3) runs in
-Python only; the app runs the R2 pipeline (INS + ESKF + ZUPT/NHC + mount).
+Install, permissions and driving instructions are in `android/README.md`. The app runs rung R3: the R2 pipeline (INS
++ ESKF + ZUPT/NHC + mount) plus the ML speed pseudo-measurement in C++, when the APK carries a model. The trained
+model is not committed; `python -m abraxas export-model-asset` writes `models/speed_q.abxm` and the build packages it
+(without it the app shows "ML: off" and runs R2).
 
 ## Results
 
