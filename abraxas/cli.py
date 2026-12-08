@@ -85,6 +85,13 @@ def _cmd_ablate(a: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_stream_schema(a: argparse.Namespace) -> int:
+    from abraxas.io.schemas import export_schema
+
+    print(f"wrote {export_schema(a.out)}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="abraxas", description="Abraxas DR command-line interface")
     sub = p.add_subparsers(dest="command")
@@ -121,6 +128,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--model", default="models/speed_q.npz")
     sp.add_argument("--out", default="experiments")
     sp.set_defaults(func=_cmd_ablate)
+
+    sp = sub.add_parser("stream-schema", help="export the live stream packet JSON schemas")
+    sp.add_argument("--out", default="docs/STREAM_SCHEMA.json")
+    sp.set_defaults(func=_cmd_stream_schema)
 
     for name, milestone in [("report", "4.5"), ("stream", "5.2")]:
         sp = sub.add_parser(name)

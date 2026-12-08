@@ -1,0 +1,5 @@
+{"type": "imu_batch", "session": "synthetic", "samples": [
+  {"t_ms": 1700000000000.0, "ax": 0.1, "ay": 0.2, "az": 9.8, "alpha": 0.0, "beta": 0.0, "gamma": 0.0, "seq": 0},
+  {"t_ms": 1700000000010.0, "ax": 0.1, "ay": 0.2, "az": 9.8, "alpha": 90.0, "beta": 0.0, "gamma": 0.0, "seq": 1},
+  {"t_ms": 1700000000020.0, "ax": 0.1, "ay": 0.2, "az": 9.8, "alpha": 0.0, "beta": 45.0, "gamma": -45.0, "seq": 2}
+]}

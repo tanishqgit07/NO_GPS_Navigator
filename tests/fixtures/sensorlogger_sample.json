@@ -1,0 +1,14 @@
+{
+  "messageId": 0,
+  "sessionId": "synthetic-0000",
+  "deviceId": "synthetic-device",
+  "payload": [
+    {"name": "totalacceleration", "time": 1700000000000000000, "values": {"x": 0.05, "y": 0.10, "z": 9.79}},
+    {"name": "gyroscope", "time": 1700000000001000000, "values": {"x": 0.001, "y": -0.002, "z": 0.010}},
+    {"name": "totalacceleration", "time": 1700000000010000000, "values": {"x": 0.06, "y": 0.09, "z": 9.80}},
+    {"name": "gyroscope", "time": 1700000000011000000, "values": {"x": 0.002, "y": -0.001, "z": 0.011}},
+    {"name": "accelerometer", "time": 1700000000010000000, "values": {"x": 0.06, "y": 0.09, "z": -0.01}},
+    {"name": "location", "time": 1700000000005000000, "values": {"latitude": 10.0, "longitude": 20.0,
+      "altitude": 50.0, "speed": -1, "bearing": -1, "horizontalAccuracy": 4.5, "verticalAccuracy": 6.0}}
+  ]
+}
