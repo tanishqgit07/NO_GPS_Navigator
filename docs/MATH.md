@@ -114,6 +114,11 @@ Measured: $\tilde f_d=(I+S_a)f_d+b_{a,on}+b_{a,GM}(t)+\nu_d(t)+n_a$ (same form f
 
 Default parameter values are representative consumer-grade orders of magnitude, **not a specific datasheet**.
 
+* Road vibration (body frame, axis weights 0.3/0.3/1.0, AR(2) resonator at 12 Hz) has amplitude
+  $A(v)=A_0(1-e^{-v/v_0})+k_v v$. The low-speed floor $A_0$ makes a slowly moving car distinguishable
+  from an idling one, as on real roads. Below about 0.3 m/s creep the two overlap, a documented detector
+  limitation.
+
 ## §6 Strapdown mechanization
 
 $\bar\omega=\tfrac12(\omega_k+\omega_{k+1})-b_g$, $\ q_{k+1}=\mathrm{normalize}(q_k\otimes\mathrm{Exp}(\bar\omega\Delta t))$
@@ -150,28 +155,64 @@ $K=PH^TS^{-1}$. *Consider* mode zeroes the bias rows of $K$. **Joseph form** $P=
 Inject $p{+}{=}\delta p$, $v{+}{=}\delta v$, $q\leftarrow q\otimes\mathrm{Exp}(\delta\theta)$, biases $+{=}$. Reset
 $P\leftarrow\Gamma P\Gamma^T$, $\Gamma=\mathrm{blkdiag}(I,I,I-\tfrac12[\delta\theta]_\times,I,I)$.
 
-GNSS position: $H=[I\ 0\ 0\ 0\ 0]$, $\sigma_{E}=\sigma_N=\max(\mathrm{acc}/1.5096\cdot k_{acc},\sigma_{floor})$, $\sigma_U=r_v\sigma_E$.
-GNSS velocity: $H=[0\ I\ 0\ 0\ 0]$, used only when the phone reports speed and course.
+**GNSS-error states (indices 15–17).** Phone GNSS position errors are strongly time-correlated: multipath and
+atmospheric wander, modelled in the simulator as GM with $\tau=40$ s. A filter that treats each fix as independent
+averages that wander into velocity and attitude. It then disagrees with GNSS velocity and ZUPT, and becomes
+overconfident at the start of an outage. The state is therefore augmented with $b\in\mathbb R^3$,
+$\dot b=-b/\tau_b+w_b$. The exact discretisation is $\phi=e^{-T/\tau_b}$, $Q_b=\sigma_b^2(1-\phi^2)$. The nominal
+estimate decays as $\hat b\leftarrow\phi\hat b$, so the block propagates independently of the 15 navigation states.
+From the reported 68 % accuracy, the total per-axis sigma is $\sigma=\max(k_{acc}\,\mathrm{acc}/1.5096,\sigma_{floor})$. It is
+split into a correlated part $\sigma_b=\rho\sigma$ and a white part $\sigma_w=\max(\sigma\sqrt{1-\rho^2},\sigma_{w,min})$.
+GNSS position: $z=p+b+n$, $H=[I\ 0\ 0\ 0\ 0\ I]$, $R=\sigma_w^2$. On a hard reset (three consecutive gate
+rejections) the fix is taken as truth up to its own error: $e_p=-(b+n)$, so $P_{pp}=\sigma_w^2+\sigma_b^2$,
+$P_{bb}=\sigma_b^2$, $P_{pb}=-\sigma_b^2$. Without the augmentation, GNSS velocity NIS averaged 5–55 on train seed 0;
+with it, 0.6–1.7.
+GNSS velocity: $H=[0\ I_{2\times3}\ 0\ldots]$ (east/north), used only when the phone reports a course (speed > 0.5 m/s).
 
-Coarse alignment: roll and pitch from the mean specific force while stationary (levelling); heading from the GNSS course once
-speed > 3 m/s; position and velocity from GNSS.
+**Alignment (mount-independent).** (1) *Levelling:* after 2 s of detected standstill, $q_d^{n'}$ maps the mean
+specific force to Up (yaw arbitrary), and $\hat b_g$ is set to the mean gyro reading. (2) *In-motion heading:* the
+attitude in the levelled frame $n'$ is propagated with the gyros. For each GNSS interval, the mean horizontal
+specific force $f'_h$ is paired with the GNSS acceleration $a_h=\Delta v_{GNSS}/\Delta t$; both equal the horizontal
+acceleration, rotated by the unknown heading offset $\alpha$. The least-squares rotation is
+$\alpha=\mathrm{atan2}\big(\sum (f'_h\times a_h)_z,\ \sum f'_h\cdot a_h\big)$, with
+$\sigma_\alpha\approx\sigma_{res}/\sqrt{\sum\|f'_h\|^2}$. The filter starts once $\ge 6$ pairs and $\sum\|a_h\|^2\ge 8$
+are available. This needs no mount knowledge and no GNSS course at the start, and works for any phone orientation.
 
 ## §8 Kinematic constraints and mount alignment
 
 **Stationary detector (hysteresis):** over a causal 0.5 s window, $\sigma_{\|f\|}$ and $\mu_{\|\omega\|}$. Enter after
 $T_{on}$ below $(s_{on},w_{on})$; exit after $T_{off}$ above $(s_{off},w_{off})$ with $s_{off}>s_{on}$, $w_{off}>w_{on}$.
+*Launch exit:* when a car pulls away, $\|f\|$ changes only by $a^2/2g$, but the vector rotates by $a/g$. A standstill
+reference $f_{ref}$ is averaged from 1 s after entry, because the end of braking still decelerates by about
+0.1 m/s². The detector exits when the 0.1 s mean deviates by more than $a_{exit}=0.1$ m/s². Re-entry is then blocked
+until $f$ returns to $f_{ref}$, clear road vibration is seen, or 5 s pass. With the gentle raised-cosine launches
+of the simulator, this exits at about 0.03 m/s instead of about 0.3 m/s. Without it, forced ZUPTs on a moving car
+tilted the filter by about 1.5°.
+*Thresholds (train seeds only):* idle $\sigma_{\|f\|}$ p95 = 0.045 m/s², 2–5 m/s p5 = 0.10 m/s², so
+$s_{on}=0.065$, $s_{off}=0.09$, $T_{on}=0.6$ s. Creep below about 0.5 m/s overlaps idle vibration; this is a documented limitation.
+A ZUPT is gated like any update for its first second and force-accepted after that. A confirmed standstill must
+correct a drifted DR velocity, not be rejected by it.
 
 **ZUPT:** $z=0$, $h=v$, $H=[0\ I\ 0\ 0\ 0]$. **ZARU:** $z=\bar\omega_m$, $h=b_g$, $\nu=\bar\omega_m-\hat b_g$, $H=[0\ 0\ 0\ 0\ I]$.
 
-**NHC:** $v_b=\hat C^Tv$ and, from $C^T=(I-[\delta\theta]_\times)\hat C^T$,
-$v_b\approx\hat v_b+\hat C^T\delta v+[\hat v_b]_\times\delta\theta$. Measure rows y, z with $z=0$:
-$H=\mathrm{rows}_{y,z}[0,\ \hat C^T,\ [\hat v_b]_\times,\ 0,\ 0]$.
-Adaptive: $\sigma_{lat}=\sigma_{lat,0}+k_\omega|\hat\omega_z|$. Bias protection: consider-mode update when $|\hat\omega_z|>\omega_{protect}$.
+**NHC:** the filter attitude is $C=C_d^n$, so $v_d=\hat C^Tv$, and from $C^T=(I-[\delta\theta]_\times)\hat C^T$,
+$v_d\approx\hat v_d+\hat C^T\delta v+[\hat v_d]_\times\delta\theta$. With the mount, $v_b=\hat C_d^b v_d$. Measure rows
+y, z with $z=0$: $H=\mathrm{rows}_{y,z}\big[0,\ \hat C_d^b\hat C^T,\ \hat C_d^b[\hat v_d]_\times,\ 0,\ 0\big]$.
+Adaptive: $\sigma_{lat}=\sigma_{lat,0}+k_\omega|\hat\omega_z|$, where $k_\omega=0.5$ matches the simulator's sideslip
+$v_{lat}\approx k_\beta v^2\omega_z$ on train routes. Bias protection: consider-mode update when $|\hat\omega_z|>\omega_{protect}$.
+NHC runs only in DR (no accepted GNSS for $t_{aid}$). In aided mode, GNSS observes the attitude independently, and
+that attitude is what refines the mount (below). An always-on NHC would read back the mount it imposed: a 0.8° mount
+error became a 0.8° pitch error at 8σ.
 
 **Mount alignment:** down axis in `d`: $z_b^d=-\bar f_d/\|\bar f_d\|$ averaged over stationary windows. Forward axis:
 $x_b^d\propto\sum a_{h,d}\,a_{long}$, where $a_{h,d}$ is the specific force projected perpendicular to $z_b^d$ and $a_{long}$ is the
 GNSS speed derivative, in straight-driving windows only. Then $y_b^d=z_b^d\times x_b^d$, re-orthonormalised (SVD), and
 $C_d^b=[x_b^d\ y_b^d\ z_b^d]^T$.
+
+**Aided refinement (the mount used by NHC once available).** While GNSS-aided, faster than 5 m/s and driving straight,
+the true velocity lies along body x. So $x_b^d\propto\sum\hat C^T\hat v/\|\hat v\|$, and since the vehicle's mean roll
+is zero, $z_b^d\propto\sum\hat C^T[0,0,-1]^T$ orthogonalised against $x_b^d$. After 150 epochs this estimate replaces the
+gravity/acceleration one. Train seeds 0–9: mean 0.36°, max 0.58° (nominal ±15°); mean 0.37°, max 0.71° (random full).
 
 ## §9 Soft map matching
 
