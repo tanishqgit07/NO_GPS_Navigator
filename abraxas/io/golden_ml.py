@@ -63,8 +63,9 @@ def _ctx_cols(c) -> list:
     return [float(c.mount_ok), float(c.zupt_active), c.t_since_gnss_loss_s, c.last_gnss_speed_mps, *C.ravel()]
 
 
-def golden_model(ds, t, f, w):
-    """Fit the golden quantile model on this stream; returns (NumpyQuantileModel, feature rows, contexts)."""
+def golden_model(ds, t, f, w, fixed: bytes | None = None):
+    """Fit the golden quantile model on this stream; returns (NumpyQuantileModel, feature rows, contexts).
+    With ``fixed`` (ABXM bytes) that model is used instead of a new fit (cross-platform check)."""
     from abraxas.ml.features import IDX, extract_batch
     from abraxas.ml.model import NumpyQuantileModel, QuantileSpeedModel
 
@@ -76,6 +77,10 @@ def golden_model(ds, t, f, w):
         return ctx[k]
 
     ks, X = extract_batch(t, f, w, stride=10, contexts=contexts)
+    if fixed is not None:
+        from abraxas.ml.asset import from_bytes
+
+        return from_bytes(fixed), ks, X, [ctx[k] for k in ks]
     Xt = X.copy()
     Xt[:, IDX["dt_jitter_ms"]] = 0.0
     qm = QuantileSpeedModel(seed=SEED, **GOLDEN_MODEL).fit(Xt, ds["truth_v_fwd"][ks].astype(float))
@@ -163,13 +168,13 @@ def source_hash(root: Path | None = None) -> str:
     return h.hexdigest()
 
 
-def generate() -> dict[str, bytes]:
+def generate(fixed_model: bytes | None = None) -> dict[str, bytes]:
     from abraxas.ml.asset import fnv1a64, to_bytes
     from abraxas.ml.features import FEATURE_VERSION, N_FEATURES
 
     cfg = default_config()
     ds, t, f, w, fixes, dt = build_inputs(cfg)
-    model, ks, X, ctxs = golden_model(ds, t, f, w)
+    model, ks, X, ctxs = golden_model(ds, t, f, w, fixed=fixed_model)
     asset = to_bytes(model)
     files: dict[str, bytes] = {"model.abxm": asset}
 
@@ -222,6 +227,18 @@ def generate() -> dict[str, bytes]:
     }
     files["manifest.json"] = (json.dumps(manifest, indent=1, sort_keys=True) + "\n").encode()
     return files
+
+
+def numeric_mismatches(out: Path) -> list[str]:
+    """Cross-platform check of tests/golden/ml when bytes differ. Fitting the fixture model (scikit-learn trees) can
+    differ in the last bits between operating systems, so the trace is regenerated with the *committed* model; every
+    feature, prediction, state, update and gate decision is then compared like the rung-2 golden files."""
+    from abraxas.io.golden import compare_numeric
+
+    out = Path(out)
+    files = {n: b.decode("utf-8") for n, b in generate(fixed_model=(out / "model.abxm").read_bytes()).items()
+             if n != "model.abxm"}
+    return [f"ml/{m}" for m in compare_numeric(files, out)]
 
 
 def export_golden_ml(out: Path, check: bool = False) -> list[str]:

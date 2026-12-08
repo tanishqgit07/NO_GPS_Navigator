@@ -227,8 +227,9 @@ def _cmd_export_golden(a: argparse.Namespace) -> int:
     if a.check:
         if diff:
             from abraxas.io.golden import numeric_mismatches
+            from abraxas.io.golden_ml import numeric_mismatches as ml_numeric_mismatches
 
-            bad = numeric_mismatches(Path(a.out))
+            bad = numeric_mismatches(Path(a.out)) + (ml_numeric_mismatches(Path(a.out) / "ml") if ml else [])
             if bad:
                 print("golden files differ from a fresh export: " + "; ".join(bad[:10]), file=sys.stderr)
                 return 1

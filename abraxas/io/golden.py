@@ -232,6 +232,13 @@ def _num(cell: str) -> float | None:
 def numeric_mismatches(out: Path, rel: float = CROSS_PLATFORM_REL, atol: float = CROSS_PLATFORM_ATOL) -> list[str]:
     """Compare committed golden files with a fresh export cell by cell: numbers within ``rel``/``atol``, everything
     else (modes, gate decisions, counts, names) exactly. Used when bytes differ on another OS."""
+    return compare_numeric(generate(), out, rel, atol)
+
+
+def compare_numeric(files: dict[str, str], out: Path, rel: float = CROSS_PLATFORM_REL,
+                    atol: float = CROSS_PLATFORM_ATOL, ignore_keys: tuple[str, ...] = ()) -> list[str]:
+    """Cell-by-cell comparison of freshly generated text files (CSV or JSON) with the committed ones in ``out``.
+    JSON keys whose dotted path ends with one of ``ignore_keys`` are skipped (byte hashes of other files)."""
     import json
     import math
 
@@ -251,6 +258,8 @@ def numeric_mismatches(out: Path, rel: float = CROSS_PLATFORM_REL, atol: float =
             bad.append(f"{name}:{where}: {x!r} vs {y!r}")
 
     def walk(name: str, where: str, a, b) -> None:
+        if ignore_keys and where.endswith(ignore_keys):
+            return
         if isinstance(a, dict) and isinstance(b, dict):
             if sorted(a) != sorted(b):
                 bad.append(f"{name}:{where}: keys differ")
@@ -263,7 +272,7 @@ def numeric_mismatches(out: Path, rel: float = CROSS_PLATFORM_REL, atol: float =
         else:
             cmp(name, where, str(a), str(b))
 
-    for name, text in generate().items():
+    for name, text in files.items():
         p = Path(out) / name
         if not p.exists():
             bad.append(f"{name}: missing")
