@@ -76,3 +76,27 @@ the fixture if the field names differ.
 Not yet performed. After the run, paste the output of
 `python -m abraxas replay data/sessions/<session>.jsonl` here: measured IMU/GNSS rates, processing latency
 p50/p95 (machine-specific), and the withheld-GNSS errors (`reference=phone_gnss`).
+
+## 6. Implementation notes and deviations from the playbook
+
+- **IMU resampling.** The filter integrates with a fixed step `1/fs`, while phone browsers deliver motion
+  events at an irregular, device-chosen rate (often ~60 Hz). `StreamSession` therefore interpolates the
+  IMU linearly onto a uniform grid at `cfg.sim.imu_rate_hz` (100 Hz, the rate the ML model was trained at),
+  in data time, so replay stays deterministic. Gaps over 0.5 s are bridged and counted on the HUD.
+- **Calibration packet.** The flat-phone step sends `{"type": "calib", "az_mean", "n"}`; the receiver
+  decides `accel_sign` from it (|az| >= 0.7 g) and logs the decision, or logs "inconclusive" and keeps +1.
+- **Token transport.** Pages accept `?token=`; loading a page with a valid token also sets an HttpOnly,
+  SameSite=Strict cookie, so the vendored Leaflet files and the WebSockets work without putting the token
+  in every asset URL. `/healthz` stays open.
+- **One phone session per server start.** Phone reconnects (Wi-Fi drop) continue the same session and
+  recording; a second simultaneous phone is refused with 1008.
+- **Offline test fixture.** On Windows the asyncio event loop builds its self-pipe from a loopback
+  `socketpair`, which the strict `no_network` fixture blocks. The server tests (SV-04, SV-11) use
+  `no_outbound_network`, which blocks every non-loopback connection.
+- **Synthetic fixtures.** `session_small.jsonl` uses the simulator with `outage="none"` and a recorded
+  simulated blackout 45-75 s, IMU decimated to a phone-like 50 Hz. The Sensor Logger sample is synthetic
+  (see section 5).
+- **Screenshots.** `docs/figures/hud_*.png` are headless-browser captures of a replay of the synthetic
+  fixture, not of a live session.
+- **No push or tag** from this branch; merging, pushing and the `phase-5-complete` tag are left to the
+  integrator, after the manual phone tests.

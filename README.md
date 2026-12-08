@@ -17,3 +17,10 @@ python -m pytest -q
 ```
 
 The development plan is in `docs/PLAYBOOK.md`.
+
+## Live demo (Phase 5)
+
+`python run_stream.py --ssl` serves a phone sensor streamer and a cockpit HUD on the LAN; see
+`docs/LIVE_DEMO.md`. Live numbers are labelled **LIVE: reference is phone GNSS, not ground truth** and are
+never mixed into `docs/RESULTS.md`. `python -m abraxas replay tests/fixtures/session_small.jsonl` replays the
+synthetic session without a phone.

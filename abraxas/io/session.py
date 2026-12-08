@@ -123,6 +123,7 @@ class StreamSession:
         self.latency_ms: deque[float] = deque(maxlen=5000)
         self.gate_counts: dict[str, int] = {}
         self.n_outputs = 0
+        self.n_packets = 0  # packets handled (valid or not), for synchronisation and stats
         self.last_output: FusionOutput | None = None
         self._digest = hashlib.sha256()
         self._h_anchor = 0.0
@@ -130,11 +131,16 @@ class StreamSession:
     # ------------------------------------------------------------------ input
     def handle_raw(self, raw: bytes | str, src: str = "ws") -> None:
         """Live path: size cap, JSON, validation, recording, processing. Raises ``PacketError``."""
-        obj = self.rx.decode(raw)
+        try:
+            obj = self.rx.decode(raw)
+        except PacketError:
+            self.n_packets += 1
+            raise
         self.handle_obj(obj, src, record=True)
 
     def handle_obj(self, obj: dict, src: str = "ws", record: bool = False) -> None:
         t0 = time.perf_counter()
+        self.n_packets += 1
         if src == "sensorlogger":
             try:
                 payload = SensorLoggerPayload.model_validate(obj)
