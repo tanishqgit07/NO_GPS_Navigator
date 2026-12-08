@@ -87,6 +87,7 @@ class Hub:
         self.session_id = time.strftime("%Y%m%dT%H%M%S") + "-" + secrets.token_hex(3)
         self._session: StreamSession | None = None
         self.history: deque[list[float]] = deque(maxlen=TRACK_MAX)  # for dashboards that join late
+        self.gnss_history: deque[dict] = deque(maxlen=3000)
         self.replay_task: asyncio.Task | None = None
 
     @property
@@ -102,6 +103,8 @@ class Hub:
     def broadcast(self, msg: dict) -> None:
         if msg.get("type") == "nav" and msg.get("lat") is not None:
             self.history.append([msg["lat"], msg["lon"]])
+        elif msg.get("type") == "gnss":
+            self.gnss_history.append(msg)
         for f in list(self.feeds):
             f.push(msg)
 
@@ -256,7 +259,9 @@ def create_app(scfg: ServerConfig | None = None) -> FastAPI:
         hub.feeds.add(feed)
         s = hub.session
         await ws.send_json({"type": "hello", "label": LIVE_LABEL, "source": s.label, "ml": s.ml_status,
-                            "history": list(hub.history), "status": s.status()})
+                            "history": list(hub.history),
+                            "gnss_history": list(hub.gnss_history), "status": s.status(),
+                            "nav": s.nav_payload(s.last_output) if s.last_output else None})
 
         async def sender():
             period = 1.0 / scfg.dashboard_hz

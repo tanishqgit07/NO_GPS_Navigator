@@ -62,7 +62,7 @@ labelled LIVE.
 | MB-07 | Toggle phone Wi-Fi off for 5 s | reconnects (backoff <= 5 s); drops counted | ⬜ | |
 | MB-08 | iPhone Safari (optional) | `requestPermission` prompt; sign self-check logged | ⬜/⏭ | |
 | MB-09 | Sensor Logger app HTTP push to `https://<ip>:8443/sensor?token=...` | server counts events | ⬜ | |
-| DB-05 | Replay or live: press B then R | banner on/off; mode changes; GNSS dots hollow while withheld | ⬜ | |
+| DB-05 | Replay or live: press B then R | banner on/off; mode changes; GNSS dots hollow while withheld | ⬜ | headless captures of the recorded blackout: `docs/figures/hud_blackout.png`, `hud_recovered.png` (SYNTHETIC replay); key presses still to verify by hand |
 | DB-06 | Wi-Fi off, `replay --serve`, open HUD | dark grid; track and cone render | ⬜ | |
 | LV-07 | 10 min car/walk session, phone in holder, 2 x [B] 60 s | cone grows in blackout, shrinks after; summary saved | ⬜ | see below |
 

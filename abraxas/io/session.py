@@ -242,7 +242,7 @@ class StreamSession:
         if self.engine.ltp is not None and math.isfinite(o.lat):
             for k, name in ((1.0, "ell_1s"), (2.0, "ell_2s")):
                 poly = self.engine.ltp.ellipse_polygon(o.p_enu, P2, k, ELLIPSE_VERTICES)
-                d[name] = np.round(poly, 8).tolist()
+                d[name] = poly.tolist()
         return _jsonable(d)
 
     def status(self) -> dict:

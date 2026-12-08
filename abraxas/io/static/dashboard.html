@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abraxas DR cockpit HUD</title>
+<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<style>
+  :root { color-scheme: dark; --bg: #0b0f14; --panel: rgba(13, 18, 25, .92); --fg: #d8e1ea; --dim: #8b96a3;
+          --green: #3fb950; --red: #f85149; --amber: #d29922; --blue: #58a6ff; }
+  html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg);
+               font: 14px/1.4 system-ui, sans-serif; }
+  #map { position: absolute; inset: 0;
+         background-color: #0d1117;
+         background-image: linear-gradient(#1b2330 1px, transparent 1px),
+                           linear-gradient(90deg, #1b2330 1px, transparent 1px);
+         background-size: 40px 40px; }
+  /* Dark mode on the tile pane only, so the overlays keep their true colours. */
+  .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9); }
+  .leaflet-container { background: transparent; }
+  .leaflet-control-attribution { background: rgba(13, 18, 25, .8) !important; color: var(--dim); }
+  .leaflet-control-attribution a { color: var(--blue); }
+  .panel { position: absolute; z-index: 1000; background: var(--panel); border: 1px solid #263040;
+           border-radius: 8px; padding: .6rem .8rem; }
+  #top { top: .6rem; left: 50%; transform: translateX(-50%); display: flex; gap: .8rem; align-items: center; }
+  #live { color: #ffb347; font-weight: 600; }
+  #badge { font-weight: 700; letter-spacing: .05em; padding: .25rem .7rem; border-radius: 4px; border: 2px solid;
+           min-width: 9rem; text-align: center; }
+  #badge.AIDED { color: var(--green); border-color: var(--green); }
+  #badge.DENIED { color: var(--red); border-color: var(--red); background: rgba(248, 81, 73, .12); }
+  #badge.RECOVERING { color: var(--amber); border-color: var(--amber); }
+  #badge.INIT { color: var(--dim); border-color: var(--dim); }
+  #tele { top: 4rem; right: .6rem; width: 17rem; font-variant-numeric: tabular-nums; }
+  #tele table { width: 100%; border-collapse: collapse; }
+  #tele td { padding: .1rem 0; }
+  #tele td:last-child { text-align: right; }
+  #tele h2 { font-size: .8rem; color: var(--dim); margin: .5rem 0 .2rem; text-transform: uppercase; }
+  #legend { bottom: 1.8rem; left: .6rem; max-width: 22rem; }
+  .sw { display: inline-block; width: 1.2rem; height: .7rem; vertical-align: middle; margin-right: .4rem; }
+  #controls { bottom: 1.8rem; right: .6rem; display: flex; gap: .5rem; }
+  button { font: inherit; font-weight: 600; padding: .6rem 1rem; border-radius: 6px; border: 1px solid #39424d;
+           background: #1d2633; color: var(--fg); cursor: pointer; min-height: 44px; }
+  button:focus-visible { outline: 2px solid var(--blue); }
+  kbd { border: 1px solid #39424d; border-radius: 3px; padding: 0 .3rem; font-size: .85em; }
+  #banner { top: 3.6rem; left: 50%; transform: translateX(-50%); background: #4a1414; border-color: var(--red);
+            color: #ffd7d5; font-weight: 600; display: none; }
+  #banner.on { display: block; }
+  #report { top: 7.5rem; left: 50%; transform: translateX(-50%); display: none; max-width: 30rem; }
+  #report.on { display: block; }
+  #conn { color: var(--dim); }
+</style>
+</head>
+<body>
+<div id="map" role="application" aria-label="map with estimated trajectory and confidence ellipses"></div>
+
+<div id="top" class="panel">
+  <span id="live">LIVE: no ground truth</span>
+  <span id="badge" class="INIT" role="status" aria-live="polite">INIT</span>
+  <span id="src"></span>
+  <span id="conn">connecting...</span>
+</div>
+
+<div id="banner" class="panel" role="alert">SIMULATED BLACKOUT: GNSS withheld from the filter; error shown vs
+  withheld GNSS (&plusmn;accuracy)</div>
+<div id="report" class="panel" aria-live="polite"></div>
+
+<div id="tele" class="panel" aria-label="telemetry">
+  <table>
+    <tr><td>Speed</td><td id="t-speed">-</td></tr>
+    <tr><td>Heading</td><td id="t-heading">-</td></tr>
+    <tr><td>&sigma;<sub>h</sub> (horizontal)</td><td id="t-sigma">-</td></tr>
+    <tr><td>Error vs withheld GNSS</td><td id="t-err">-</td></tr>
+  </table>
+  <h2>Sensor biases</h2>
+  <table>
+    <tr><td>b<sub>a</sub> [m/s&sup2;]</td><td id="t-ba">-</td></tr>
+    <tr><td>b<sub>g</sub> [deg/s]</td><td id="t-bg">-</td></tr>
+    <tr><td>Mount</td><td id="t-mount">-</td></tr>
+  </table>
+  <h2>Stream health (measured)</h2>
+  <table>
+    <tr><td>IMU</td><td id="t-imu">-</td></tr>
+    <tr><td>GNSS</td><td id="t-gnss">-</td></tr>
+    <tr><td>Latency p50 / p95</td><td id="t-lat">-</td></tr>
+    <tr><td>Dropped / rejected</td><td id="t-drop">-</td></tr>
+    <tr><td>Accel sign</td><td id="t-sign">-</td></tr>
+  </table>
+  <h2>ML speed aid</h2>
+  <table>
+    <tr><td>ML</td><td id="t-ml">-</td></tr>
+    <tr><td>Gate decisions</td><td id="t-gate">-</td></tr>
+  </table>
+</div>
+
+<div id="legend" class="panel">
+  <div><span class="sw" style="background:#58a6ff"></span>Estimated trajectory</div>
+  <div><span class="sw" style="background:rgba(255,179,71,.45);border:1px solid #ffb347"></span>1&sigma; ellipse
+    &asymp; 39 % (2-D Gaussian)</div>
+  <div><span class="sw" style="background:rgba(255,179,71,.15);border:1px dashed #ffb347"></span>2&sigma; ellipse
+    &asymp; 86 % (2-D Gaussian)</div>
+  <div><span class="sw" style="background:#3fb950;border-radius:50%"></span>Phone GNSS fix (hollow = withheld)</div>
+</div>
+
+<div id="controls" class="panel">
+  <button id="b-on" title="Start simulated blackout (B)"><kbd>B</kbd> Simulate blackout</button>
+  <button id="b-off" title="Restore GNSS (R)"><kbd>R</kbd> Restore GNSS</button>
+  <button id="b-follow" aria-pressed="true">Follow</button>
+</div>
+
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<script>
+"use strict";
+const TOKEN = new URLSearchParams(location.search).get("token") || "";
+const TRACK_MAX = 5000, GNSS_MAX = 3000;
+const $ = id => document.getElementById(id);
+const MODE_CLASS = { "GNSS-AIDED": "AIDED", "GNSS-DENIED": "DENIED", "RECOVERING": "RECOVERING", "INIT": "INIT" };
+
+const map = L.map("map", { zoomControl: true, preferCanvas: true }).setView([20, 78], 4);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19, attribution: "&copy; OpenStreetMap contributors",
+}).addTo(map);  // only network use of the HUD; if it fails the dark grid stays (offline fallback)
+L.control.scale({ imperial: false }).addTo(map);
+
+const track = L.polyline([], { color: "#58a6ff", weight: 3 }).addTo(map);
+const ell2 = L.polygon([], { color: "#ffb347", weight: 1, dashArray: "4 4", fillOpacity: 0.12 }).addTo(map);
+const ell1 = L.polygon([], { color: "#ffb347", weight: 2, fillOpacity: 0.35 }).addTo(map);
+const here = L.circleMarker([0, 0], { radius: 5, color: "#fff", fillColor: "#58a6ff", fillOpacity: 1 });
+const gnssLayer = L.layerGroup().addTo(map);
+const gnssDots = [];
+let follow = true, centred = false, pending = [], rafQueued = false, ws = null;
+
+function decimate(pts) {
+  if (pts.length <= TRACK_MAX) return pts;
+  return pts.filter((_, i) => i % 2 === 0 || i === pts.length - 1);
+}
+function fmt(v, d) { return (v == null || !Number.isFinite(v)) ? "-" : v.toFixed(d); }
+function vec(a, scale, d) { return a ? a.map(v => fmt(v * scale, d)).join(", ") : "-"; }
+
+function setMode(mode) {
+  const b = $("badge");
+  if (b.textContent !== mode) { b.textContent = mode; b.className = MODE_CLASS[mode] || "INIT"; }
+}
+
+function applyNav(n) {
+  setMode(n.mode);
+  if (n.lat == null) return;
+  const ll = [n.lat, n.lon];
+  if (n.ell_1s) ell1.setLatLngs(n.ell_1s);   // replaced in place, never recreated
+  if (n.ell_2s) ell2.setLatLngs(n.ell_2s);
+  here.setLatLng(ll); if (!map.hasLayer(here)) here.addTo(map);
+  if (!centred) { map.setView(ll, 18); centred = true; }
+  else if (follow) map.panTo(ll, { animate: false });
+  const v = n.v_enu || [];
+  const sp = (v[0] != null && v[1] != null) ? Math.hypot(v[0], v[1]) : null;
+  $("t-speed").textContent = sp == null ? "-" : fmt(sp, 1) + " m/s (" + fmt(sp * 3.6, 0) + " km/h)";
+  $("t-heading").textContent = fmt(n.heading_deg, 0) + " deg";
+  $("t-sigma").textContent = fmt(n.sigma_h_m, 1) + " m";
+  $("t-ba").textContent = vec(n.b_a, 1, 3);
+  $("t-bg").textContent = vec(n.b_g, 180 / Math.PI, 3);
+  $("t-mount").textContent = n.mount_converged ? "converged" : "estimating";
+}
+
+function applyGnss(g) {
+  const m = L.circleMarker([g.lat, g.lon], {
+    radius: 3, color: "#3fb950", weight: 1.5, fillColor: "#3fb950", fillOpacity: g.withheld ? 0 : 0.9,
+  });
+  m.bindTooltip((g.withheld ? "withheld " : "") + "GNSS &plusmn;" + fmt(g.acc, 1) + " m");
+  gnssLayer.addLayer(m); gnssDots.push(m);
+  if (gnssDots.length > GNSS_MAX) gnssLayer.removeLayer(gnssDots.shift());
+}
+
+function applyEvent(e) {
+  if (e.type === "blackout") $("banner").classList.toggle("on", e.on);
+  if (e.type === "blackout_report") {
+    const s = e.summary || {};
+    const r = $("report");
+    r.innerHTML = s.n ? "Blackout over: " + s.n + " withheld fixes. Error vs withheld GNSS (reference = phone " +
+      "GNSS, not ground truth): median " + s.median_m + " m, max " + s.max_m + " m, final " + s.final_m + " m."
+      : "Blackout over: no withheld fixes were evaluated.";
+    r.classList.add("on"); setTimeout(() => r.classList.remove("on"), 15000);
+  }
+  if (e.type === "replay_done") $("conn").textContent = "replay finished";
+}
+
+function applyStatus(s) {
+  $("t-imu").textContent = fmt(s.imu_hz, 1) + " Hz";
+  $("t-gnss").textContent = fmt(s.gnss_hz, 2) + " Hz";
+  $("t-lat").textContent = s.latency_ms_p50 == null ? "-" :
+    fmt(s.latency_ms_p50, 2) + " / " + fmt(s.latency_ms_p95, 2) + " ms";
+  const c = s.counters || {};
+  const rej = (c.rejected_json || 0) + (c.rejected_schema || 0) + (c.rejected_oversize || 0);
+  $("t-drop").textContent = ((c.duplicates || 0) + (c.late_dropped || 0) + (c.rate_limited || 0)) + " / " + rej;
+  $("t-sign").textContent = (s.accel_sign > 0 ? "+1" : "-1") + (s.sign_checked ? " (checked)" : " (unchecked)");
+  $("t-ml").textContent = "ML: " + s.ml;
+  const g = s.gate || {};
+  $("t-gate").textContent = Object.keys(g).length ? Object.entries(g).map(([k, v]) => k + " " + v).join(", ") : "-";
+  const w = s.withheld_errors || {};
+  $("t-err").textContent = w.n ? "median " + w.median_m + " m (n=" + w.n + ")" : "-";
+  $("banner").classList.toggle("on", !!s.blackout);
+  $("src").textContent = s.source === "REPLAY" ? "REPLAY of a recording" : "";
+  setMode(s.mode);
+}
+
+function render() {
+  rafQueued = false;
+  const frames = pending; pending = [];
+  let pts = null, lastNav = null;
+  for (const m of frames) {
+    if (m.type === "hello") {
+      if (m.history && m.history.length) pts = decimate(m.history);
+      (m.gnss_history || []).forEach(applyGnss);
+      if (m.nav) lastNav = m.nav;
+      applyStatus(m.status);
+    } else if (m.type === "status") applyStatus(m);
+    else if (m.type === "frame") {
+      if (m.track.length) { pts = pts || track.getLatLngs().map(p => [p.lat, p.lng]); pts.push(...m.track); }
+      m.gnss.forEach(applyGnss);
+      m.events.forEach(applyEvent);
+      if (m.nav) lastNav = m.nav;
+    }
+  }
+  if (pts) track.setLatLngs(decimate(pts));
+  if (lastNav) applyNav(lastNav);
+}
+
+function connect() {
+  const proto = location.protocol === "https:" ? "wss:" : "ws:";
+  ws = new WebSocket(proto + "//" + location.host + "/ws/dashboard?token=" + encodeURIComponent(TOKEN));
+  ws.onopen = () => { $("conn").textContent = "connected"; };
+  ws.onmessage = ev => {
+    pending.push(JSON.parse(ev.data));
+    if (!rafQueued) { rafQueued = true; requestAnimationFrame(render); }
+  };
+  ws.onclose = ev => {
+    $("conn").textContent = "disconnected (" + ev.code + ")";
+    if (ev.code !== 1008) setTimeout(connect, 2000);
+  };
+}
+
+function blackout(on) {
+  if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ cmd: "blackout", on: on }));
+}
+$("b-on").addEventListener("click", () => blackout(true));
+$("b-off").addEventListener("click", () => blackout(false));
+$("b-follow").addEventListener("click", () => {
+  follow = !follow; $("b-follow").setAttribute("aria-pressed", String(follow));
+});
+document.addEventListener("keydown", ev => {
+  const t = ev.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+  if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  if (ev.key === "b" || ev.key === "B") blackout(true);
+  if (ev.key === "r" || ev.key === "R") blackout(false);
+});
+connect();
+</script>
+</body>
+</html>
