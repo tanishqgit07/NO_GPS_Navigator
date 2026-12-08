@@ -218,6 +218,74 @@ def generate() -> dict[str, str]:
     return files
 
 
+CROSS_PLATFORM_REL = 1e-6  # libm / BLAS last-bit differences between OSes, amplified through 80 s of filtering
+CROSS_PLATFORM_ATOL = 1e-9
+
+
+def _num(cell: str) -> float | None:
+    try:
+        return float.fromhex(cell) if "0x" in cell else float(cell)
+    except ValueError:
+        return None
+
+
+def numeric_mismatches(out: Path, rel: float = CROSS_PLATFORM_REL, atol: float = CROSS_PLATFORM_ATOL) -> list[str]:
+    """Compare committed golden files with a fresh export cell by cell: numbers within ``rel``/``atol``, everything
+    else (modes, gate decisions, counts, names) exactly. Used when bytes differ on another OS."""
+    import json
+    import math
+
+    bad: list[str] = []
+
+    def cmp(name: str, where: str, a: str, b: str) -> None:
+        x, y = _num(a), _num(b)
+        if x is None or y is None:
+            if a != b:
+                bad.append(f"{name}:{where}: {a!r} != {b!r}")
+            return
+        if math.isnan(x) or math.isnan(y):
+            if not (math.isnan(x) and math.isnan(y)):
+                bad.append(f"{name}:{where}: {a} vs {b}")
+            return
+        if abs(x - y) > atol + rel * max(abs(x), abs(y)):
+            bad.append(f"{name}:{where}: {x!r} vs {y!r}")
+
+    def walk(name: str, where: str, a, b) -> None:
+        if isinstance(a, dict) and isinstance(b, dict):
+            if sorted(a) != sorted(b):
+                bad.append(f"{name}:{where}: keys differ")
+                return
+            for k in sorted(a):
+                walk(name, f"{where}.{k}", a[k], b[k])
+        elif isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+            for i, (u, v) in enumerate(zip(a, b, strict=True)):
+                walk(name, f"{where}[{i}]", u, v)
+        else:
+            cmp(name, where, str(a), str(b))
+
+    for name, text in generate().items():
+        p = Path(out) / name
+        if not p.exists():
+            bad.append(f"{name}: missing")
+            continue
+        old = p.read_text(encoding="utf-8")
+        if name.endswith(".json"):
+            walk(name, "", json.loads(old), json.loads(text))
+            continue
+        la, lb = old.splitlines(), text.splitlines()
+        if len(la) != len(lb):
+            bad.append(f"{name}: {len(la)} vs {len(lb)} lines")
+            continue
+        for i, (ra, rb) in enumerate(zip(la, lb, strict=True)):
+            ca, cb = ra.split(","), rb.split(",")
+            if len(ca) != len(cb):
+                bad.append(f"{name}:{i + 1}: column count")
+                continue
+            for j, (u, v) in enumerate(zip(ca, cb, strict=True)):
+                cmp(name, f"{i + 1}:{j + 1}", u, v)
+    return bad
+
+
 def export_golden(out: Path, check: bool = False) -> list[str]:
     """Write the golden files (or, with ``check``, return the names that differ from a fresh export)."""
     files = generate()

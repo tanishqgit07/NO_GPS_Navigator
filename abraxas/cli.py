@@ -209,8 +209,15 @@ def _cmd_export_golden(a: argparse.Namespace) -> int:
     diff = export_golden(Path(a.out), check=a.check)
     if a.check:
         if diff:
-            print("golden files differ from a fresh export: " + ", ".join(diff), file=sys.stderr)
-            return 1
+            from abraxas.io.golden import numeric_mismatches
+
+            bad = numeric_mismatches(Path(a.out))
+            if bad:
+                print("golden files differ from a fresh export: " + "; ".join(bad[:10]), file=sys.stderr)
+                return 1
+            print(f"golden files in {a.out} are not byte-identical on this platform ({', '.join(diff)}) but match "
+                  "numerically within 1e-6 relative, with identical modes and decisions (SIMULATION)")
+            return 0
         print(f"golden files in {a.out} are reproduced byte-for-byte (SIMULATION)")
         return 0
     print(f"wrote golden parity files to {a.out} (SIMULATION)")
