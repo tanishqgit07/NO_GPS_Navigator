@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from enum import IntEnum
 
 import numpy as np
+from scipy.stats import chi2
 
 from abraxas.config import AbraxasConfig, default_config
 from abraxas.frames import C_D2B_NOMINAL, dcm_to_quat, quat_to_dcm
@@ -24,10 +25,14 @@ from abraxas.nav.mount import MountEstimator
 ACC68 = 1.5096  # 68 % horizontal radius per unit per-axis sigma (2-D Gaussian)
 
 
+NIS3_BOUNDS = (float(chi2.ppf(0.025, 3)), float(chi2.ppf(0.975, 3)))  # two-sided 95 % for one 3-D fix
+
+
 class NavMode(IntEnum):
     INIT = 0  # levelling / heading alignment, output is GNSS-only
     AIDED = 1  # GNSS accepted within t_aid
-    DR = 2  # dead reckoning (no accepted GNSS for > t_aid)
+    DR = 2  # dead reckoning, GNSS-DENIED (no accepted GNSS for > t_aid)
+    RECOVERING = 3  # fixes are back after DR; GNSS R is scheduled down until the exit test passes
 
 
 @dataclass
@@ -48,6 +53,8 @@ class NavOptions:
     mount: str = "estimate"  # "estimate" | "nominal" | "true" (oracle, ablation only)
     gnss_velocity: bool = True
     features: bool = False  # keep a causal ML feature extractor fed with every IMU sample
+    estimate_biases: bool = True  # False (ablation R0): IMU biases are never estimated, raw MEMS drift
+    gnss_aiding: bool = True  # False: GNSS only aligns the filter, never updates it (diagnostic)
 
 
 @dataclass
@@ -192,6 +199,12 @@ class Navigator:
         self._mount_resets_seen = 0
         self._nis_ema = 3.0
         self.n_resets = 0
+        self.on_record = None  # optional callback(nav) after every 10 Hz record
+        self.last_fix: GnssFix | None = None
+        self._late_fixes: list[GnssFix] = []
+        self.recovering = False
+        self._rec_i = 0
+        self._rec_good = 0
 
     # ------------------------------------------------------------------ mount
     def _external_mount(self) -> tuple[np.ndarray | None, bool, float]:
@@ -260,19 +273,22 @@ class Navigator:
         q = qmul(q_rot, self._q_rel)
         sh, sv = gnss_sigmas(self.cfg.eskf, fix.acc_h, fix.acc_v)
         v = np.r_[course_to_ven(fix.speed, fix.course_deg), 0.0]
-        x0 = NominalState(fix.p.copy(), v, q, np.zeros(3), self._bg0.copy(), self.t)
+        bg0 = self._bg0.copy() if self.opts.estimate_biases else np.zeros(3)
+        x0 = NominalState(fix.p.copy(), v, q, np.zeros(3), bg0, self.t)
         c = self.cfg.eskf
         P0 = Eskf.default_P0(c)
         P0[0:3, 0:3] = np.diag([sh ** 2, sh ** 2, sv ** 2])
         P0[3:6, 3:6] = np.diag([c.gnss_vel_sigma_mps ** 2] * 2 + [0.5 ** 2])
         P0[8, 8] = max(sig_alpha, math.radians(1.0)) ** 2 + math.radians(1.0) ** 2
-        P0[12:15, 12:15] = np.eye(3) * (5e-4) ** 2
+        if self.opts.estimate_biases:  # static gyro-bias init; R0 keeps the full turn-on uncertainty
+            P0[12:15, 12:15] = np.eye(3) * (5e-4) ** 2
         if c.gnss_bias_states:
             (bh, _), (bv, _) = split_gnss_sigma(c, sh), split_gnss_sigma(c, sv)
             sb2 = np.array([bh, bh, bv]) ** 2
             P0[15:18, 15:18] = np.diag(sb2)
             P0[0:3, 15:18] = P0[15:18, 0:3] = -np.diag(sb2)
         self.eskf = Eskf(c, x0, P0)
+        self.eskf.freeze_biases = not self.opts.estimate_biases
         if c.gnss_bias_states:
             self.eskf.set_gnss_bias_sigma(bh, bv)
         self.align_info = {"t": self.t, "alpha": alpha, "sigma_alpha": sig_alpha, "n_pairs": len(self._aligner.pairs)}
@@ -324,7 +340,8 @@ class Navigator:
         self._log(nhc(e, C_db, omega_z, c))
         self.nhc_applied = True
 
-    def gnss(self, fix: GnssFix, k_sample: int, t_sample: float) -> None:
+    def gnss(self, fix: GnssFix, k_sample: int, t_sample: float, extra_var: float = 0.0) -> None:
+        self.last_fix = fix  # the latest processed fix (causal)
         if self._last_fix_t > -np.inf and fix.t - self._last_fix_t > 1.5:
             self.mount.gnss_gap()
         self._last_fix_t = fix.t
@@ -336,18 +353,37 @@ class Navigator:
             self._align_gnss(fix, k_sample)
             return
         e, c = self.eskf, self.cfg.eskf
+        if not self.opts.gnss_aiding:
+            return
         sh, sv = gnss_sigmas(c, fix.acc_h, fix.acc_v)
         (bh, wh), (bv, wv) = split_gnss_sigma(c, sh), split_gnss_sigma(c, sv)
         if c.gnss_bias_states:
             e.set_gnss_bias_sigma(bh, bv)
         p_at = fix.p + e.x.v * (t_sample - fix.t)  # fix time -> filter sample time (|dt| < 1 IMU sample)
+        fc = self.cfg.fusion
+        after_dr = self._last_gnss_accept_t > -np.inf and fix.t - self._last_gnss_accept_t > fc.t_aid_s
+        if fc.recovery and not self.recovering and after_dr:
+            self.recovering, self._rec_i, self._rec_good = True, 0, 0
+        r_rec = 1.0
+        if self.recovering:  # linear from r_rec0 to 1 over n_rec fixes (MATH.md §7)
+            r_rec = max(1.0, fc.r_rec0 - (fc.r_rec0 - 1.0) * self._rec_i / fc.n_rec)
         r_scale = 1.0
         if c.gnss_adaptive_r:  # innovation-based R inflation (MATH.md §7), never below the reported accuracy
             r_scale = float(np.clip(self._nis_ema / 3.0, 1.0, c.gnss_adaptive_max))
-        r = e.gnss_position(p_at, wh, wv, r_scale=r_scale)
+        if extra_var > 0.0:
+            wh, wv = float(np.hypot(wh, np.sqrt(extra_var))), float(np.hypot(wv, np.sqrt(extra_var)))
+        r = e.gnss_position(p_at, wh, wv, r_scale=r_scale * r_rec)
         if np.isfinite(r.nis):
             a = c.gnss_adaptive_alpha
-            self._nis_ema = (1 - a) * self._nis_ema + a * min(r.nis * r_scale, 50.0)
+            self._nis_ema = (1 - a) * self._nis_ema + a * min(r.nis * r_scale * r_rec, 50.0)
+        if self.recovering:
+            self._rec_i += 1
+            lo, hi = NIS3_BOUNDS
+            good = r.accepted and lo <= r.nis <= hi
+            self._rec_good = self._rec_good + 1 if good else 0
+            sig_h = float(np.sqrt(np.linalg.eigvalsh(e.P[0:2, 0:2]).max()))
+            if self._rec_good >= fc.n_rec and sig_h < fc.sigma_rec_m:
+                self.recovering = False
         self._log(r)
         if r.accepted:
             self._last_gnss_accept_t = fix.t
@@ -397,8 +433,10 @@ class Navigator:
         t_aid = self.cfg.fusion.t_aid_s
         if e is None:
             self.mode = NavMode.INIT
+        elif self.t - self._last_gnss_accept_t > t_aid:
+            self.mode = NavMode.DR
         else:
-            self.mode = NavMode.AIDED if self.t - self._last_gnss_accept_t <= t_aid else NavMode.DR
+            self.mode = NavMode.RECOVERING if self.recovering else NavMode.AIDED
         L.t.append(self.t)
         L.mode.append(int(self.mode))
         L.stationary.append(self.det.stationary)
@@ -427,34 +465,112 @@ class Navigator:
                 L.P_full.append(e.P.copy())
                 L.x_full.append(np.r_[e.x.p, e.x.v, e.x.q, e.x.ba, e.x.bg, e.gb if e.i_gb is not None else []])
         self._tick += 1
+        if self.on_record is not None:
+            self.on_record(self)
+
+    # ------------------------------------------------------------------ dataset driver
+    # ------------------------------------------------------------------ incremental driver
+    def start_stream(self, tick_samples: int | None = None) -> None:
+        """Prepare causal incremental processing (``feed_imu`` / ``feed_gnss`` / ``finish``).
+
+        A block boundary at sample b is decided only once sample b+1 has arrived, so every fix with
+        t_b <= t_fix < t_b+1 is applied at sample b, exactly as a whole-recording replay does.
+        """
+        self._tick_n = tick_samples or max(1, int(round(self.fs / self.cfg.fusion.output_rate_hz)))
+        self._k0 = 0  # global index of the first buffered sample (= the last processed boundary)
+        self._n = 0  # samples received
+        self._bt = np.zeros(0)
+        self._bf = np.zeros((0, 3))
+        self._bw = np.zeros((0, 3))
+        self._wtail = np.zeros((0, 3))  # the last tick samples of w before the buffer start
+        self._pending: list[tuple[float, int, GnssFix]] = []
+        self._seq = 0
+        self._next_tick = self._tick_n
+        self.late_log: list[tuple[float, float, str]] = []  # (fix t, lateness s, action)
+
+    def feed_gnss(self, fix: GnssFix) -> None:
+        import bisect
+
+        # late: its sample (at/before t_fix) is a boundary that was already processed
+        if self._k0 >= 1 and len(self._bt) >= 2 and fix.t < self._bt[1]:
+            lag = max(0.0, float(self._bt[-1] - fix.t))  # behind the newest IMU sample received
+            if lag <= self.cfg.fusion.late_max_s:
+                self.late_log.append((fix.t, lag, "applied"))
+                self._late_fixes.append(fix)
+            else:
+                self.late_log.append((fix.t, lag, "dropped"))
+            return
+        bisect.insort(self._pending, (fix.t, self._seq, fix))
+        self._seq += 1
+
+    def feed_imu(self, t: np.ndarray, f: np.ndarray, w: np.ndarray) -> None:
+        t = np.atleast_1d(np.asarray(t, dtype=float))
+        self._bt = np.concatenate([self._bt, t])
+        self._bf = np.concatenate([self._bf, np.atleast_2d(f)])
+        self._bw = np.concatenate([self._bw, np.atleast_2d(w)])
+        self._n += len(t)
+        self._process(final=False)
+
+    def finish(self) -> NavLog:
+        self._process(final=True)
+        return self.log
+
+    def _fix_sample(self, t_fix: float) -> int:
+        return self._k0 + int(np.searchsorted(self._bt, t_fix, side="right")) - 1
+
+    def _process(self, final: bool) -> None:
+        last = self._n - 1
+        while self._n - self._k0 >= 2:
+            decidable = last if final else last - 1  # boundary b needs sample b+1 (except at the end)
+            while self._pending and self._fix_sample(self._pending[0][0]) < max(self._k0, 1):
+                self._pending.pop(0)  # before the first sample: never applied (as a replay drops it)
+            b_fix = self._fix_sample(self._pending[0][0]) if self._pending else None
+            nt = self._next_multiple()
+            cands = [b for b in (nt, b_fix) if b is not None and b <= decidable]
+            if final and not cands and last > self._k0:
+                cands = [last]
+            if not cands:
+                return
+            b = min(cands)
+            fixes = []
+            while self._pending and self._fix_sample(self._pending[0][0]) == b:
+                fixes.append(self._pending.pop(0)[2])
+            self._block(b, fixes, final and b == last)
+
+    def _next_multiple(self) -> int:
+        k = self._k0 + 1
+        return ((k + self._tick_n - 1) // self._tick_n) * self._tick_n
+
+    def _block(self, b: int, fixes: list[GnssFix], is_last: bool) -> None:
+        r = b - self._k0
+        self.imu_block(self._bf[:r + 1], self._bw[:r + 1], float(self._bt[r]), self._bt[1:r + 1])
+        for fx in self._late_fixes:  # extrapolated by the filter velocity; R inflated by (|v| lag)^2
+            lag = float(self._bt[r] - fx.t)
+            sp = float(np.linalg.norm(self.eskf.x.v)) if self.eskf is not None else 0.0
+            self.gnss(fx, b, float(self._bt[r]), extra_var=(sp * lag) ** 2)
+        self._late_fixes.clear()
+        for fx in fixes:
+            self.gnss(fx, b, float(self._bt[r]))
+        w_hist = np.concatenate([self._wtail, self._bw[1:r + 1]]) if self._k0 > 0 else self._bw[:r + 1]
+        if b >= self._next_tick or is_last:
+            self.constraints_tick(w_hist[-self._tick_n:])
+            for h in self.hooks:
+                h(self, b)
+            self.record()
+            self._next_tick = b + self._tick_n
+        self._wtail = w_hist[-self._tick_n:]
+        self._bt, self._bf, self._bw = self._bt[r:], self._bf[r:], self._bw[r:]
+        self._k0 = b
 
     # ------------------------------------------------------------------ dataset driver
     def run(self, t_imu: np.ndarray, f_d: np.ndarray, w_d: np.ndarray, fixes: list[GnssFix],
             tick_samples: int | None = None) -> NavLog:
-        """Replay recorded streams causally: IMU in ticks of ``1/output_rate`` s, GNSS at the sample at/before t."""
-        n = len(t_imu)
-        tick = tick_samples or max(1, int(round(self.fs / self.cfg.fusion.output_rate_hz)))
-        fix_k = [int(np.searchsorted(t_imu, fx.t, side="right") - 1) for fx in fixes]
-        events: dict[int, list[GnssFix]] = {}
-        for fx, k in zip(fixes, fix_k, strict=True):
-            if k >= 1:
-                events.setdefault(k, []).append(fx)
-        bounds = sorted(set(range(0, n, tick)) | set(events) | {n - 1})
-        k_prev = bounds[0]
-        next_tick = tick
-        for k in bounds[1:]:
-            self.imu_block(f_d[k_prev:k + 1], w_d[k_prev:k + 1], float(t_imu[k]), t_imu[k_prev + 1:k + 1])
-            for fx in events.get(k, []):
-                self.gnss(fx, k, float(t_imu[k]))
-            if k >= next_tick or k == n - 1:
-                lo = max(0, k - tick + 1)
-                self.constraints_tick(w_d[lo:k + 1])
-                for h in self.hooks:
-                    h(self, k)
-                self.record()
-                next_tick = k + tick
-            k_prev = k
-        return self.log
+        """Replay recorded streams causally through the incremental driver."""
+        self.start_stream(tick_samples)
+        for fx in fixes:
+            self.feed_gnss(fx)
+        self.feed_imu(t_imu, f_d, w_d)
+        return self.finish()
 
 
 def fixes_from_dataset(ds) -> list[GnssFix]:

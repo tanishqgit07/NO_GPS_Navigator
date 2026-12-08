@@ -25,6 +25,9 @@ class Case:
     mismatch: bool = False
     nav_opts: dict = field(default_factory=dict)
     cfg_overrides: dict = field(default_factory=dict)  # "section__field": value
+    ml_model: str | None = None  # path of an exported speed model: enables ML speed updates in DR
+    map_match: bool = False  # soft 1-D map matching in DR
+    map_shift_m: float = 0.0  # evaluation only: shift the main road sideways (wrong-map robustness)
 
 
 def _cfg(base: dict | None, overrides: dict) -> AbraxasConfig:
@@ -68,8 +71,44 @@ def run_case(case: Case, base_cfg: dict | None = None) -> dict[str, Any]:
     cfg = _cfg(base_cfg, case.cfg_overrides)
     ds, _ = simulate(case.scenario, case.seed, cfg, outage=case.outage, outage_len=case.outage_len,
                      mismatch=case.mismatch)
-    nav = run_dataset(ds, cfg, NavOptions(**case.nav_opts))
-    return nav_summary(ds, nav)
+    hooks, opts = [], dict(case.nav_opts)
+    aider = None
+    if case.ml_model:
+        from abraxas.ml.gate import MlAider
+
+        aider = MlAider.from_path(case.ml_model, cfg.ml, cfg.fusion.t_aid_s)
+        hooks.append(aider)
+        opts["features"] = True
+    matcher = None
+    if case.map_match:
+        from abraxas.nav.mapmatch import MapMatcher
+
+        net = shifted_network(ds.network, 0, case.map_shift_m) if case.map_shift_m else ds.network
+        matcher = MapMatcher(net, cfg.mapmatch, cfg.fusion.t_aid_s)
+        hooks.append(matcher)
+    nav = run_dataset(ds, cfg, NavOptions(**opts), hooks=hooks)
+    out = nav_summary(ds, nav)
+    if matcher is not None:
+        out["mm"] = matcher.log.arrays()
+    if aider is not None:
+        out["ml"] = aider.log.arrays()
+        out["ml_events"] = list(aider.log.events)
+    return out
+
+
+def shifted_network(network, road_id: int, d: float):
+    """A copy of the map with one road moved ``d`` metres to its right (evaluation only)."""
+    from abraxas.sim.road_network import Road, RoadNetwork
+
+    roads = []
+    for r in network.roads:
+        c = r.centerline.copy()
+        if r.road_id == road_id and len(c) > 1:
+            t = np.gradient(c[:, :2], axis=0)
+            t /= np.linalg.norm(t, axis=1, keepdims=True)
+            c[:, :2] += d * np.column_stack([t[:, 1], -t[:, 0]])
+        roads.append(Road(r.road_id, c, r.half_width, r.two_way, r.tag))
+    return RoadNetwork(roads)
 
 
 def _worker(args):

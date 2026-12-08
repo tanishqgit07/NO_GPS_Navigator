@@ -91,6 +91,23 @@ def binomial_ci(p: float, n: int, z: float = 1.96) -> tuple[float, float]:
     return c - h, c + h
 
 
+def route_blocked_coverage(results: list[dict], thr_m2: float, aided_s: float = 60.0, seed: int = 0,
+                           n_boot: int = 4000) -> tuple[float, float, float]:
+    """DR cone coverage with a route-blocked bootstrap CI (routes resampled whole: epochs within a route are
+    strongly correlated, so a per-epoch binomial interval is far too narrow)."""
+    from abraxas.config import make_rng
+
+    out_len = min(r["outage"][1] - r["outage"][0] for r in results)
+    grid = np.arange(-aided_s, out_len + 1e-9, 1.0)
+    m2 = epoch_table(results, grid)["m2"][:, grid > 0]
+    fin = np.isfinite(m2)
+    num = np.sum(fin & (np.nan_to_num(m2, nan=np.inf) <= thr_m2), axis=1).astype(float)
+    den = fin.sum(axis=1).astype(float)
+    idx = make_rng(seed).integers(0, len(num), size=(n_boot, len(num)))
+    b = num[idx].sum(axis=1) / den[idx].sum(axis=1)
+    return float(num.sum() / den.sum()), float(np.percentile(b, 2.5)), float(np.percentile(b, 97.5))
+
+
 def format_summary(s: dict) -> str:
     lo, hi = s["pos_bounds"]
     lines = [

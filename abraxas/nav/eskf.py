@@ -104,6 +104,7 @@ class Eskf:
         self.x = x0.copy()
         self.P = np.array(P0, dtype=float)
         self.g = g
+        self.freeze_biases = False  # ablation R0: biases never estimated (considered in P)
         self.C = q2dcm(self.x.q)
         self.Qc = process_noise_Qc(cfg)
         # G Qc G^T is diagonal and attitude-independent because the accel noise is isotropic.
@@ -265,7 +266,7 @@ class Eskf:
             return res
         self.consecutive_rejects[name] = 0
         K = np.linalg.solve(Lc.T, np.linalg.solve(Lc, PHt.T)).T  # P H^T S^-1
-        if mode == "consider_biases":
+        if mode == "consider_biases" or self.freeze_biases:
             K[9:15, :] = 0.0
         dx = K @ nu
         IKH = self.I - K @ H

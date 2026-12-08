@@ -117,18 +117,33 @@ def nhc_jacobian(C_dn: np.ndarray, v_n: np.ndarray, C_db: np.ndarray, n: int = 1
     return (C_db @ v_d)[1:3], H[1:3]
 
 
+def body_velocity_jacobian(eskf: Eskf, C_db: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """v_b = C_db C^T v and its (3, n) error-state Jacobian, shared by NHC (rows y, z) and ML speed (row x).
+
+    With mount-misalignment states the filter-owned mount replaces ``C_db`` and the mount columns are
+    ∂v_b/∂ε = -[v̂_b×] (columns ε_y, ε_z).
+    """
+    has_mt = eskf.i_mt is not None and eskf.C_db is not None
+    if has_mt:
+        C_db = eskf.C_db
+    v_d = eskf.C.T @ eskf.x.v
+    H = np.zeros((3, eskf.n))
+    H[:, 3:6] = C_db @ eskf.C.T
+    H[:, 6:9] = C_db @ skew3(v_d)
+    v_b = C_db @ v_d
+    if has_mt:
+        H[:, eskf.i_mt:eskf.i_mt + 2] = (-skew3(v_b))[:, 1:3]
+    return v_b, H
+
+
 def nhc(eskf: Eskf, C_db: np.ndarray, omega_z: float, cfg: ConstraintConfig) -> UpdateResult:
     """Lateral and vertical body velocity are zero; lateral noise grows with the yaw rate (sideslip).
 
     With mount-misalignment states the filter-owned mount is used: C_db_true = (I + [ε×]) Ĉ_db, so
     ∂v_b/∂ε = -[v̂_b×] (rows y, z; columns ε_y, ε_z).
     """
-    if eskf.i_mt is not None and eskf.C_db is not None:
-        C_db = eskf.C_db
-    h, H = nhc_jacobian(eskf.C, eskf.x.v, C_db, eskf.n)
-    if eskf.i_mt is not None and eskf.C_db is not None:
-        v_b = C_db @ (eskf.C.T @ eskf.x.v)
-        H[:, eskf.i_mt:eskf.i_mt + 2] = (-skew3(v_b))[1:3, 1:3]
+    v_b, Hb = body_velocity_jacobian(eskf, C_db)
+    h, H = v_b[1:3], Hb[1:3]
     R = np.diag([nhc_sigma_lat(cfg, omega_z) ** 2, cfg.nhc_sigma_vert_mps ** 2])
     mode = "consider_biases" if cfg.nhc_protect_biases and abs(omega_z) > cfg.nhc_omega_protect_rps else "normal"
     return eskf.update("nhc", -h, H, R, mode=mode)
