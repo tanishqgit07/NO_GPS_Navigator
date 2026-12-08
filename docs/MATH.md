@@ -374,6 +374,43 @@ route-blocked CI above (nominal inside it, and ML within 2 points of no-ML). Not
 
 ## §12 Portability and numerical parity
 
-The C++17 core mirrors §6–§8 statement by statement with the Taylor discretization, built with `-ffp-contract=off`.
-Golden files carry IEEE-754 values as hex floats. Parity tolerances and measured differences are recorded in
-`tests/golden/manifest.json`.
+**Port scope.** The C++17 header-only core (`cpp/include/abraxas/`) mirrors §6–§8 statement by statement: strapdown
+INS (§6), the 20-state ESKF (15 navigation + 3 GNSS-error Gauss-Markov + 2 mount-misalignment states) with the
+Taylor discretization, Joseph update, χ² gate, consider-bias gain and error reset (§7), ZUPT/ZARU/adaptive NHC, the
+stationary detector and the online mount estimator (§8), the GNSS aiding policy (adaptive R, RECOVERING schedule,
+reject-reset, late fixes), levelling + in-motion heading alignment, and the incremental 10 Hz stream driver. Together
+they reproduce `FusionEngine` for `FusionFlags.rung(0..2)`. ML speed aiding (§10) and map matching (§9) stay
+Python-only. `nearest_rotation` uses Newton's polar iteration instead of an SVD; every caller passes a matrix with
+orthonormal rows, where both give the same rotation to rounding. Builds use `-ffp-contract=off -fno-fast-math`, and
+NumPy's pairwise summation is reproduced where a window sum feeds a threshold (stationary detector).
+
+**Golden files.** `python -m abraxas export-golden` writes `tests/golden/` (SIMULATION, urban_canyon seed 7, first
+80 s, 30 s blackout cut into the fix stream at 40–70 s, rung 2). Values are hex floats (`float.hex` with trailing
+zeros removed, exact in Python, C `strtod` and Java `Double.parseDouble`). IMU samples are rounded to float32, as a
+phone delivers them, which keeps the fixture at 0.89 MB (< 1 MB budget); both sides consume exactly these values.
+States are kept every 10th 10 Hz record (1 Hz) plus every record's mode/flags, the full 20×20 P every 20 s, and every
+update's NIS and gate decision. The manifest records the seed, the config hash and a hash of the reference sources,
+not the git commit, so that regeneration is byte-identical (PAR-01).
+
+**Tolerances** (from `manifest.json`): a value passes if |c − py| ≤ r·max(|c|, |py|) + 10⁻¹² with r = 10⁻¹² (one
+INS step), 10⁻⁹ (INS free run, filter state, P). Modes, stationary/NHC/mount flags, update order and every gate
+decision must be identical.
+
+**Measured** (host: MSYS2 UCRT64 g++ 16.1, x86_64, `-O3 -ffp-contract=off`; `ctest -R parity`):
+
+| Quantity | max abs diff | max rel diff |
+|---|---|---|
+| INS single step (p, v, q), 300 values | 0 | 0 |
+| INS free run, 3000 steps (p, v, q) | 7.1e-15 | 1.6e-16 |
+| filter state p, v, q, b_a, b_g, b_gnss (1 Hz) | 2.0e-12 | 2.5e-11 |
+| output lat / lon / h | 0 | 0 |
+| heading [deg] | 1.7e-13 | 4.7e-15 |
+| P diagonal (20 states, 1 Hz) | 9.7e-12 | 1.2e-13 |
+| full P 20×20 (every 20 s) | 6.1e-13 | 1.4e-10 |
+| NIS of 537 updates | 2.2e-13 | 1.3e-11 |
+| modes / flags of 800 records, 537 gate decisions | identical | identical |
+
+The largest relative differences come from entries that pass through zero (a cross-covariance or a velocity
+component); absolute differences stay at the 10⁻¹² level. Perturbing one Jacobian entry by 10⁻⁶ (PAR-04 build)
+fails with relative differences up to 3·10⁻⁴. Bit identity is not claimed across platforms (libm `sin`/`exp`, BLAS
+summation order on the Python side). Per-ABI device numbers are recorded in `android/README.md` (x86_64 emulator, API 35: PASS on all 80 checkpoints, largest relative difference 2.5e-11, in p,v; arm64-v8a not yet measured on hardware).

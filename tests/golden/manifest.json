@@ -1,0 +1,43 @@
+{
+ "anchor_lat_lon_h": [
+  "0x1.4aa518b9ec167p+4",
+  "0x1.3840b62524fddp+6",
+  "0x1.0e15d5d584e81p+9"
+ ],
+ "blackout_s": [
+  40.0,
+  70.0
+ ],
+ "config_hash": "e6366173f923021e1075866a5fa75ce2a2844e0c7d3703c4a9a5cb6a4386ff1b",
+ "discretization": "taylor",
+ "dt": "0x1.47ae147ae147bp-7",
+ "full_p_every_records": 200,
+ "imu_precision": "float32",
+ "imu_rate_hz": 100.0,
+ "ins_segment": {
+  "check_every": 100,
+  "start_sample": 2000,
+  "steps": 3000
+ },
+ "label": "SIMULATION",
+ "measured": "printed by cpp test_parity and recorded in docs/MATH.md \u00a712 (per compiler / ABI)",
+ "n_gnss": 50,
+ "n_imu": 8000,
+ "n_records": 800,
+ "push_order": "fixes with t_fix < t_k are pushed before IMU sample k; one IMU sample per push",
+ "reference_source_sha256": "314bd2bd91bdc5c757359a6ceeea80ca5cbc2561bf253979aacb25e871e9e8d8",
+ "rung": 2,
+ "scenario": "urban_canyon",
+ "seed": 7,
+ "state_every_records": 10,
+ "t_end_s": 80.0,
+ "tolerances": {
+  "P_rel": 1e-09,
+  "atol": 1e-12,
+  "gate_decisions": "identical",
+  "ins_run_rel": 1e-09,
+  "ins_step_rel": 1e-12,
+  "modes": "identical",
+  "state_rel": 1e-09
+ }
+}

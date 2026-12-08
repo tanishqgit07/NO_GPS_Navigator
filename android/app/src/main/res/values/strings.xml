@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Abraxas DR</string>
+    <string name="replay_title">SIMULATION replay self-test (golden trace, C++ engine vs Python reference)</string>
+    <string name="replay_button">Run replay self-test</string>
+    <string name="live_title">LIVE: reference is phone GNSS, not ground truth</string>
+    <string name="live_start">Start LIVE</string>
+    <string name="live_stop">Stop LIVE</string>
+    <string name="live_hint">Mount the phone firmly, keep the vehicle still for a few seconds after starting, then drive. The engine levels at standstill and finds its heading from GNSS speed changes while driving; until then it shows GNSS-only INIT output.</string>
+    <string name="perm_rationale">Precise location (GNSS) is needed for LIVE mode: it aligns the filter and aids it until an outage. Without the permission the sensor service is not started. Replay works without any permission.</string>
+    <string name="notif_channel">Abraxas DR sensors</string>
+    <string name="notif_text">LIVE dead reckoning: IMU + GNSS running</string>
+</resources>
