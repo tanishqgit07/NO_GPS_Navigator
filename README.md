@@ -16,7 +16,8 @@ git config core.hooksPath tools/git-hooks
 python -m pytest -q
 ```
 
-The development plan is in `docs/PLAYBOOK.md`.
+The development plan is in `docs/PLAYBOOK.md`. Start with `docs/HANDOVER.md` for what exists, how to run it and what
+is still open.
 
 ## Reproduce
 
