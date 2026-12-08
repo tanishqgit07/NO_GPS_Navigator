@@ -407,4 +407,4 @@ decision must be identical.
 The largest relative differences come from entries that pass through zero (a cross-covariance or a velocity
 component); absolute differences stay at the 10⁻¹² level. Perturbing one Jacobian entry by 10⁻⁶ (PAR-04 build)
 fails with relative differences up to 3·10⁻⁴. Bit identity is not claimed across platforms (libm `sin`/`exp`, BLAS
-summation order on the Python side). Per-ABI device numbers are recorded in `android/README.md`.
+summation order on the Python side). Per-ABI device numbers are recorded in `android/README.md` (x86_64 emulator, API 35: PASS on all 80 checkpoints, largest relative difference 2.5e-11, in p,v; arm64-v8a not yet measured on hardware).
