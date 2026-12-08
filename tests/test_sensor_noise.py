@@ -88,7 +88,12 @@ def test_sn06_vibration_scales_with_speed():
                          make_rng(6)).f_d
         rms.append(np.std(f[:, 2]))  # device z gets body x / road z components
         rms[-1] = np.std(np.linalg.norm(f, axis=1))
-    assert abs(rms[1] / rms[0] - 2.0) < 0.3
+    cfg0 = ImuNoiseConfig()
+    def amp(v):
+        return (cfg0.road_vib_floor_mps2 * (1 - np.exp(-v / cfg0.road_vib_onset_mps))
+                + cfg0.road_vib_gain_mps2_per_mps * v)
+
+    assert abs(rms[1] / rms[0] - amp(20.0) / amp(10.0)) < 0.1
 
 
 def test_sn07_idle_vibration_at_stop():

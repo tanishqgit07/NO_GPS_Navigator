@@ -13,7 +13,7 @@ from abraxas.config import AbraxasConfig, config_hash, default_config, make_rng,
 from abraxas.frames import LocalTangentPlane
 from abraxas.sim.outage import GnssState, Timeline, controlled_outage, schedule_from_tags
 from abraxas.sim.road_network import RoadNetwork, Route, build_route
-from abraxas.sim.sensor_model import generate_gnss, generate_imu, sample_mount
+from abraxas.sim.sensor_model import generate_gnss, generate_imu, ideal_body, sample_mount
 
 TRUTH_KEYS = ("p", "v", "q_bn", "omega_b", "heading", "pitch", "speed", "v_fwd", "s")
 REQUIRED = ("t_imu", "f_d", "w_d", "t_gnss", "lat", "lon", "h", "acc_h", "acc_v", "gnss_speed", "gnss_course",
@@ -103,6 +103,8 @@ def simulate(scenario: str, seed: int, cfg: AbraxasConfig | None = None, outage:
     t_imu = np.arange(0.0, route.duration, dt)
     truth = route.trajectory.truth(t_imu)
     imu = generate_imu(t_imu, truth, C_db, sim_cfg.imu, st["imu"])
+    f_ideal_b, w_ideal_b = ideal_body(truth)
+    f_ideal_d, w_ideal_d = f_ideal_b @ C_db, w_ideal_b @ C_db
 
     if outage == "natural":
         tl = schedule_from_tags(route.tags, route.duration, st["outage"], cfg.outage,
@@ -129,6 +131,9 @@ def simulate(scenario: str, seed: int, cfg: AbraxasConfig | None = None, outage:
 
     arrays: dict[str, np.ndarray] = {
         "t_imu": t_imu, "f_d": imu.f_d, "w_d": imu.w_d, "true_ba_d": imu.ba_d, "true_bg_d": imu.bg_d,
+        # effective sensor errors (bias + scale x ideal signal): the quantity the filter's bias states observe
+        "true_ba_eff_d": imu.ba_d + imu.S_a * f_ideal_d, "true_bg_eff_d": imu.bg_d + imu.S_g * w_ideal_d,
+        "true_Sa": np.asarray(imu.S_a), "true_Sg": np.asarray(imu.S_g),
         "t_gnss": gnss.t, "lat": gnss.lat, "lon": gnss.lon, "h": gnss.h, "acc_h": gnss.acc_h, "acc_v": gnss.acc_v,
         "gnss_speed": gnss.speed, "gnss_course": gnss.course, "gnss_err_enu": gnss.err_enu,
         "gnss_state": gnss.state.astype(np.int8),

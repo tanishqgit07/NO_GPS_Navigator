@@ -81,3 +81,16 @@ def test_ins08_quaternion_unit():
         w = rng.normal(0, 0.5, 3)
         x, C = ins_step(x, np.zeros(3), w, np.zeros(3), w, 0.01, np.zeros(3), C)
         assert abs(np.linalg.norm(x.q) - 1) < 1e-14
+
+
+def test_ins09_block_equals_steps():
+    from abraxas.nav.ins import propagate_block
+
+    r, t, xt, f, w, C_dn = ideal_device_stream("forest", 0, T=30.0, dt=0.01)
+    x0 = state_from_truth(xt, 0, C_dn)
+    x0.ba, x0.bg = np.array([0.01, 0.02, -0.01]), np.array([1e-3, 0.0, -1e-3])
+    ref = _run(f, w, x0, 0.01)
+    xb = x0.copy()
+    for k0 in range(0, len(f) - 1, 10):
+        xb, _, _ = propagate_block(xb, f[k0:k0 + 11], w[k0:k0 + 11], 0.01)
+    assert np.abs(xb.p - ref.p).max() < 1e-9 and np.abs(xb.q - ref.q).max() < 1e-12

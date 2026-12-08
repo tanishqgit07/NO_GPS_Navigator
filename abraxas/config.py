@@ -53,7 +53,9 @@ class ImuNoiseConfig:
     gyro_turn_on_sigma_rps: float = 0.003
     accel_scale_sigma: float = 0.003
     gyro_scale_sigma: float = 0.002
-    road_vib_gain_mps2_per_mps: float = 0.010
+    road_vib_floor_mps2: float = 0.12  # rough-surface vibration reached at walking pace
+    road_vib_onset_mps: float = 0.8
+    road_vib_gain_mps2_per_mps: float = 0.008
     wheel_vib_gain_mps2_per_mps: float = 0.004
     wheel_radius_m: float = 0.30
     engine_idle_amp_mps2: float = 0.05
@@ -120,6 +122,10 @@ class EskfConfig:
     reject_reset_k: int = 3
     gnss_acc_k: float = 1.5
     gnss_sigma_floor_m: float = 1.0
+    gnss_bias_states: bool = True  # 3 extra GM states for the time-correlated GNSS position error
+    gnss_bias_tau_s: float = 40.0
+    gnss_bias_frac: float = 0.85  # share of the reported sigma that is correlated (rest is white)
+    gnss_white_floor_m: float = 0.3
     gnss_vsigma_ratio: float = 1.6
     gnss_vel_sigma_mps: float = 0.3
     use_gnss_velocity: bool = True
@@ -130,22 +136,26 @@ class EskfConfig:
 @dataclass(frozen=True, slots=True)
 class ConstraintConfig:
     window_s: float = 0.5
-    t_on_s: float = 0.3
+    t_on_s: float = 0.6  # train seeds: 0.3 s entered at 0.12-0.16 m/s end-of-braking creep
     t_off_s: float = 0.1
-    s_on_mps2: float = 0.08
-    s_off_mps2: float = 0.16
+    s_on_mps2: float = 0.065  # train seeds: idle p95 0.045, 2-5 m/s p5 0.10
+    s_off_mps2: float = 0.09
     w_on_rps: float = 0.02
     w_off_rps: float = 0.04
-    gnss_speed_gate_mps: float = 0.3
+    a_exit_mps2: float = 0.10  # exit when mean f (0.1 s) leaves the standstill reference: launch detection
+    gnss_speed_gate_mps: float = 1.0  # GNSS speed noise at rest reaches ~0.4 m/s
     sigma_zupt_mps: float = 0.02
+    zupt_force_after_s: float = 1.0  # confirmed standstill overrides the NIS gate
     sigma_zaru_floor_rps: float = 2.0e-4
     zupt_rate_hz: float = 10.0
     nhc_sigma_lat0_mps: float = 0.10
-    nhc_k_omega: float = 2.0
+    # train seeds 0-2 forest+urban: rms v_lat <= 0.07 m/s at |wz| 0.1-0.2; sideslip model k_beta v^2 ~ 0.45
+    nhc_k_omega: float = 0.5
     nhc_sigma_vert_mps: float = 0.10
     nhc_omega_protect_rps: float = 0.10
     nhc_v_min_mps: float = 1.0
     nhc_rate_hz: float = 10.0
+    nhc_when: str = "dr"  # "dr" (only without GNSS; keeps aided mount refinement independent) | "always"
     enable_zupt: bool = True
     enable_zaru: bool = True
     enable_nhc: bool = True
@@ -162,6 +172,8 @@ class MountEstConfig:
     remount_deg: float = 10.0
     min_stops: int = 1
     use_true_mount: bool = False
+    refine_min_speed_mps: float = 5.0
+    refine_min_epochs: int = 150
 
 
 @dataclass(frozen=True, slots=True)

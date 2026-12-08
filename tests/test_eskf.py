@@ -9,7 +9,7 @@ from abraxas.nav._so3 import qconj, qexp, qlog, qmul, skew3
 from abraxas.nav.eskf import Eskf, discretize_taylor, discretize_van_loan, noise_G, process_noise_Qc
 from abraxas.nav.ins import NominalState, ins_step
 
-CFG = EskfConfig()
+CFG = EskfConfig(gnss_bias_states=False)  # core 15-state filter; augmented tests below
 
 
 def _inject(x, dx):
@@ -149,3 +149,51 @@ def test_ekf09_monte_carlo_propagation_matches_P(stream):
     for blk in (slice(0, 2), slice(3, 5), slice(6, 9)):
         ratio = np.diag(emp)[blk] / np.diag(e.P)[blk]
         assert np.all((ratio > 0.7) & (ratio < 1.4)), (blk, ratio)
+
+
+# ---------------------------------------------------------------- GNSS-error states (indices 15:18)
+CFG18 = EskfConfig()
+
+
+def test_ekf10_augmented_dimensions_and_decay():
+    e = Eskf(CFG18, NominalState(), Eskf.default_P0(CFG18))
+    assert e.n == 18 and e.P.shape == (18, 18)
+    e.gb = np.array([2.0, -1.0, 3.0])
+    e.set_gnss_bias_sigma(2.0, 3.0)
+    f = np.tile([0.0, 0.0, 9.80665], (11, 1))
+    e.predict_block(f, np.zeros((11, 3)), 0.01)
+    phi = np.exp(-0.1 / CFG18.gnss_bias_tau_s)
+    assert np.allclose(e.gb, np.array([2.0, -1.0, 3.0]) * phi)
+
+
+def test_ekf11_gnss_bias_stationary_variance():
+    """Long free propagation drives the bias-state variance to sigma_b^2 (exact GM discretisation)."""
+    e = Eskf(CFG18, NominalState(), Eskf.default_P0(CFG18))
+    e.set_gnss_bias_sigma(2.0, 3.0)
+    f = np.tile([0.0, 0.0, 9.80665], (11, 1))
+    for _ in range(4000):
+        e.predict_block(f, np.zeros((11, 3)), 0.01)
+    assert np.allclose(np.diag(e.P)[15:18], [4.0, 4.0, 9.0], rtol=1e-3)
+
+
+def test_ekf12_position_and_bias_split():
+    """One fix cannot separate position from GNSS bias; their sum is what gets corrected."""
+    P0 = Eskf.default_P0(CFG18)
+    e = Eskf(CFG18, NominalState(), P0)
+    e.set_gnss_bias_sigma(2.0, 3.0)
+    r = e.gnss_position(np.array([3.0, 0.0, 0.0]), 0.5, 0.5)
+    assert r.accepted
+    moved = e.x.p[0] + e.gb[0]
+    assert 2.5 < moved < 3.0 and e.x.p[0] > 0 and e.gb[0] > 0
+    assert np.linalg.eigvalsh(e.P).min() > 0
+
+
+def test_ekf13_reset_restores_bias_block():
+    e = Eskf(CFG18, NominalState(), Eskf.default_P0(CFG18))
+    e.set_gnss_bias_sigma(2.0, 3.0)
+    e.gb = np.array([1.0, 1.0, 1.0])
+    e.reset_position(np.array([10.0, 0, 0]), 0.5, 0.8)
+    assert np.all(e.gb == 0)
+    assert np.allclose(np.diag(e.P)[15:18], [4.0, 4.0, 9.0])
+    assert np.allclose(np.diag(e.P)[0:3], [0.25 + 4, 0.25 + 4, 0.64 + 9])
+    assert np.linalg.eigvalsh(e.P).min() > 0

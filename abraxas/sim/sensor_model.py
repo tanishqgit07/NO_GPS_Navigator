@@ -129,7 +129,10 @@ def generate_imu(t: np.ndarray, truth: TruthState, C_db: np.ndarray, cfg: ImuNoi
     if cfg.enable_vibration:
         v = np.abs(truth.speed)
         road = ar2_bandpass(st["vib.road"], n, 12.0, fs) * np.array([0.3, 0.3, 1.0])
-        vib_b = cfg.road_vib_gain_mps2_per_mps * v[:, None] * road
+        # Road roughness: saturating low-speed floor plus a speed-proportional term (MATH.md §5).
+        road_amp = (cfg.road_vib_floor_mps2 * (1.0 - np.exp(-v / cfg.road_vib_onset_mps))
+                    + cfg.road_vib_gain_mps2_per_mps * v)
+        vib_b = road_amp[:, None] * road
         alpha = truth.s / cfg.wheel_radius_m
         ph = st["vib.wheel"].uniform(0, 2 * np.pi, 3)
         for k in (1, 2, 3):

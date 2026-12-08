@@ -18,7 +18,7 @@ from scipy.stats import chi2
 from abraxas.config import EskfConfig
 from abraxas.frames import G_N
 from abraxas.nav._so3 import q2dcm, qexp, qmul, qnormalize, skew3
-from abraxas.nav.ins import NominalState, ins_step
+from abraxas.nav.ins import NominalState, ins_step, propagate_block
 
 I3 = np.eye(3)
 I15 = np.eye(15)
@@ -106,13 +106,39 @@ class Eskf:
         self.nis_log: deque[UpdateResult] = deque(maxlen=20000)
         self.consecutive_rejects: dict[str, int] = {}
         self.n_predict = 0
+        # optional GNSS-error states (indices 15:18), GM with time constant tau (MATH.md §7)
+        self.n = 18 if cfg.gnss_bias_states else 15
+        if self.P.shape != (self.n, self.n):
+            raise ValueError(f"P0 must be {self.n}x{self.n}, got {self.P.shape}")
+        self.gb = np.zeros(3)
+        self.sig_gb = np.full(3, cfg.init_pos_sigma_m)
+        self.I = np.eye(self.n)
 
     @staticmethod
     def default_P0(cfg: EskfConfig) -> np.ndarray:
         d = np.r_[np.full(3, cfg.init_pos_sigma_m ** 2), np.full(3, cfg.init_vel_sigma_mps ** 2),
                   np.radians([cfg.init_rollpitch_sigma_deg, cfg.init_rollpitch_sigma_deg, cfg.init_yaw_sigma_deg]) ** 2,
                   np.full(3, cfg.init_accel_bias_sigma_mps2 ** 2), np.full(3, cfg.init_gyro_bias_sigma_rps ** 2)]
+        if cfg.gnss_bias_states:
+            d = np.r_[d, np.full(3, cfg.init_pos_sigma_m ** 2)]
         return np.diag(d)
+
+    def _propagate_cov(self, Phi: np.ndarray, Qd: np.ndarray, T: float) -> None:
+        P = self.P
+        if self.n == 15:
+            P = Phi @ P @ Phi.T + Qd
+        else:
+            phi = np.exp(-T / self.cfg.gnss_bias_tau_s)
+            P[:15, :15] = Phi @ P[:15, :15] @ Phi.T + Qd
+            P[:15, 15:] = Phi @ P[:15, 15:] * phi
+            P[15:, :15] = P[:15, 15:].T
+            P[15:, 15:] = P[15:, 15:] * phi * phi + np.diag(self.sig_gb ** 2 * (1.0 - phi * phi))
+            self.gb = self.gb * phi
+        self.P = 0.5 * (P + P.T)
+
+    def set_gnss_bias_sigma(self, sigma_h: float, sigma_v: float) -> None:
+        """Stationary sigma of the GNSS-error states, from the receiver's reported accuracy."""
+        self.sig_gb = np.array([sigma_h, sigma_h, sigma_v])
 
     # ------------------------------------------------------------------ propagation
     def F_matrix(self, f0, w0, f1, w1) -> np.ndarray:
@@ -128,10 +154,43 @@ class Eskf:
             Fdt = F * dt
             Phi = I15 + Fdt + 0.5 * (Fdt @ Fdt)
             Qd = 0.5 * ((Phi * self._gqg_diag) @ Phi.T + np.diag(self._gqg_diag)) * dt
-        self.P = Phi @ self.P @ Phi.T + Qd
-        self.P = 0.5 * (self.P + self.P.T)
+        self._propagate_cov(Phi, Qd, dt)
         self.x, self.C = ins_step(self.x, f0, w0, f1, w1, dt, self.g, self.C)
         self.n_predict += 1
+
+    def predict_block(self, f: np.ndarray, w: np.ndarray, dt: float):
+        """Propagate over samples ``f[0..N]`` with one covariance step of length ``N dt`` (MATH.md §7).
+
+        The nominal state is integrated sample by sample (``propagate_block``). The error-state Jacobian is
+        averaged over the block, ``F_vθ = -mean_k C_k [f̂_k×]`` and ``F_vba = -mean_k C_k``. It is discretized
+        with the second-order Taylor series over ``T = N dt``.
+        """
+        n = len(f) - 1
+        if n < 1:
+            return None
+        T = n * dt
+        x0 = self.x
+        self.x, Cs, hist = propagate_block(x0, f, w, dt, self.g)
+        self.C = Cs[-1]
+        Cm = 0.5 * (Cs[:-1] + Cs[1:])
+        fm = 0.5 * (f[:-1] + f[1:]) - x0.ba
+        w_hat = np.mean(0.5 * (w[:-1] + w[1:]), axis=0) - x0.bg
+        # C_k [f_k x] = [(C_k f_k) x] C_k ; average of the products over the block
+        Cf = np.einsum("nij,nj->ni", Cm, fm)
+        # [a×]B column j = a × B[:, j]  ->  vectorised over the block
+        Fvt = -np.cross(Cf[:, None, :], Cm.transpose(0, 2, 1)).sum(axis=0).T / n
+        F = np.zeros((15, 15))
+        F[0:3, 3:6] = I3
+        F[3:6, 6:9] = Fvt
+        F[3:6, 9:12] = -Cm.mean(axis=0)
+        F[6:9, 6:9] = -skew3(w_hat)
+        F[6:9, 12:15] = -I3
+        Fdt = F * T
+        Phi = I15 + Fdt + 0.5 * (Fdt @ Fdt)
+        Qd = 0.5 * ((Phi * self._gqg_diag) @ Phi.T + np.diag(self._gqg_diag)) * T
+        self._propagate_cov(Phi, Qd, T)
+        self.n_predict += n
+        return hist
 
     # ------------------------------------------------------------------ update
     def update(self, name: str, nu: np.ndarray, H: np.ndarray, R: np.ndarray, gate_prob: float | None = None,
@@ -161,7 +220,7 @@ class Eskf:
         if mode == "consider_biases":
             K[9:15, :] = 0.0
         dx = K @ nu
-        IKH = I15 - K @ H
+        IKH = self.I - K @ H
         self.P = IKH @ self.P @ IKH.T + K @ R @ K.T
         self.P = 0.5 * (self.P + self.P.T)
         self.inject(dx)
@@ -177,6 +236,8 @@ class Eskf:
         x.q = qnormalize(qmul(x.q, qexp(dth)))
         x.ba = x.ba + dx[9:12]
         x.bg = x.bg + dx[12:15]
+        if self.n > 15:
+            self.gb = self.gb + dx[15:18]
         self.C = q2dcm(x.q)
         if math.sqrt(dth @ dth) > 0.0:
             Gm = I3 - 0.5 * skew3(dth)
@@ -188,13 +249,18 @@ class Eskf:
     # ------------------------------------------------------------------ GNSS
     def gnss_position(self, p_meas: np.ndarray, sigma_h: float, sigma_v: float, r_scale: float = 1.0,
                       force: bool = False) -> UpdateResult:
-        H = np.zeros((3, 15))
+        """GNSS position: z = p + b_gnss + white.  ``sigma_*`` are the white-noise parts."""
+        H = np.zeros((3, self.n))
         H[:, 0:3] = I3
+        pred = self.x.p.copy()
+        if self.n > 15:
+            H[:, 15:18] = I3
+            pred += self.gb
         R = np.diag([sigma_h ** 2, sigma_h ** 2, sigma_v ** 2]) * r_scale
-        return self.update("gnss_pos", p_meas - self.x.p, H, R, force=force)
+        return self.update("gnss_pos", p_meas - pred, H, R, force=force)
 
     def gnss_velocity_h(self, v_en: np.ndarray, sigma: float, r_scale: float = 1.0) -> UpdateResult:
-        H = np.zeros((2, 15))
+        H = np.zeros((2, self.n))
         H[0, 3] = 1.0
         H[1, 4] = 1.0
         return self.update("gnss_vel", v_en - self.x.v[:2], H, np.eye(2) * sigma ** 2 * r_scale)
@@ -206,6 +272,14 @@ class Eskf:
         self.P[0:3, :] = 0.0
         self.P[:, 0:3] = 0.0
         self.P[0:3, 0:3] = np.diag([sigma_h ** 2, sigma_h ** 2, sigma_v ** 2])
+        if self.n > 15:  # the new fix's own GNSS error is unknown: e_p = -(b + w)
+            sb2 = self.sig_gb ** 2
+            self.gb = np.zeros(3)
+            self.P[15:18, :] = 0.0
+            self.P[:, 15:18] = 0.0
+            self.P[15:18, 15:18] = np.diag(sb2)
+            self.P[0:3, 15:18] = self.P[15:18, 0:3] = -np.diag(sb2)
+            self.P[0:3, 0:3] += np.diag(sb2)
         if v is not None:
             self.x.v = np.array(v, dtype=float)
             self.P[3:6, :] = 0.0
