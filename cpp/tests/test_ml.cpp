@@ -1,10 +1,6 @@
 // ML speed stage (rung 3): model asset validation, gate rules, and golden parity against the Python reference in
 // tests/golden/ml (written by `python -m abraxas export-golden`): feature rows, model predictions and a full rung-3
 // engine run. Measured maxima are printed and written to <build>/ml_parity_report.txt.
-#if defined(__GNUC__) && !defined(__clang__)
-// GCC 14 -O3 reports a false maybe-uninitialized in StationaryDetector::update once the whole engine is inlined here.
-#pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
-#endif
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
