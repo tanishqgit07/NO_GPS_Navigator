@@ -44,3 +44,10 @@ selection, calibration and test evaluation with existing datasets 7 min 3 s; the
 byte-identical CSVs, model arrays and reports on the same machine in the pinned environment (`requirements.lock`);
 `tests/test_determinism.py` checks this in separate processes (`pytest -m integration`). Across machines or
 library versions, results can differ in the last bits. PNG figures are byte-stable only in the pinned environment.
+
+## Live demo (Phase 5)
+
+`python run_stream.py --ssl` serves a phone sensor streamer and a cockpit HUD on the LAN; see
+`docs/LIVE_DEMO.md`. Live numbers are labelled **LIVE: reference is phone GNSS, not ground truth** and are
+never mixed into `docs/RESULTS.md`. `python -m abraxas replay tests/fixtures/session_small.jsonl` replays the
+synthetic session without a phone.

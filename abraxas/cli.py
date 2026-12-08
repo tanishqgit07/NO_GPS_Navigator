@@ -10,14 +10,6 @@ from pathlib import Path
 from abraxas import __version__
 
 
-def _not_implemented(milestone: str):
-    def run(_args: argparse.Namespace) -> int:
-        print(f"not implemented until Milestone {milestone}", file=sys.stderr)
-        return 2
-
-    return run
-
-
 def _cmd_sim(a: argparse.Namespace) -> int:
     from abraxas.config import SCENARIOS, default_config
     from abraxas.sim.dataset import simulate
@@ -120,6 +112,83 @@ def _cmd_all(a: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_stream_schema(a: argparse.Namespace) -> int:
+    from abraxas.io.schemas import export_schema
+
+    print(f"wrote {export_schema(a.out)}")
+    return 0
+
+
+def _serve(a: argparse.Namespace, replay_path: str | None = None, speed: float | None = 1.0) -> int:
+    import uvicorn
+
+    from abraxas.io.certs import ensure_cert, lan_ipv4
+    from abraxas.io.server import ServerConfig, create_app
+    from abraxas.io.stream_receiver import MAX_MESSAGE_BYTES
+
+    model = a.model if a.model and Path(a.model).exists() else None
+    if a.model and model is None:
+        print(f"model {a.model} not found: running without ML (HUD shows 'ML: off')", file=sys.stderr)
+    scfg = ServerConfig(model_path=model, record_dir=None if a.no_record else a.record, replay_path=replay_path,
+                        replay_speed=speed)
+    app = create_app(scfg)
+    scheme = "https" if a.ssl else "http"
+    kw = {}
+    if a.ssl:
+        cert, key = ensure_cert(a.cert_dir)
+        kw = {"ssl_certfile": str(cert), "ssl_keyfile": str(key)}
+    hosts = lan_ipv4() if a.host == "0.0.0.0" else [a.host]
+    hosts = hosts or ["127.0.0.1"]
+    print("LIVE: reference is phone GNSS, not ground truth")
+    for h in hosts:
+        print(f"  phone:     {scheme}://{h}:{a.port}/mobile?token={scfg.token}")
+    print(f"  dashboard: {scheme}://localhost:{a.port}/dashboard?token={scfg.token}")
+    if a.ssl:
+        print("  (self-signed certificate: accept the browser warning once on each device)")
+    if replay_path:
+        print(f"  replaying {replay_path} (no phone needed)")
+    elif scfg.record_dir:
+        print(f"  recording raw packets to {scfg.record_dir}/<session>.jsonl (gitignored)")
+    sys.stdout.flush()
+    uvicorn.run(app, host=a.host, port=a.port, workers=1, ws_max_size=MAX_MESSAGE_BYTES, log_level="warning",
+                **kw)
+    return 0
+
+
+def _speed(v: str) -> float | None:
+    return None if v == "max" else float(v)
+
+
+def _cmd_stream(a: argparse.Namespace) -> int:
+    return _serve(a, a.replay, _speed(a.speed))
+
+
+def _cmd_replay(a: argparse.Namespace) -> int:
+    if a.serve:
+        return _serve(a, a.file, _speed(a.speed or "1"))
+    from abraxas.io.session import StreamSession, replay
+
+    model = a.model if a.model and Path(a.model).exists() else None
+    s = StreamSession(model_path=model, label="REPLAY")
+    summ = replay(a.file, s, _speed(a.speed or "max"))
+    rows = summ.pop("blackout_errors")
+    print(json.dumps(summ, indent=1))
+    print(f"{len(rows)} withheld-GNSS epochs (reference=phone_gnss, not ground truth)")
+    if a.summary:
+        Path(a.summary).write_text(json.dumps({**summ, "blackout_errors": rows}, indent=1), encoding="utf-8")
+    return 0
+
+
+def _add_server_args(sp: argparse.ArgumentParser) -> None:
+    sp.add_argument("--host", default="0.0.0.0")
+    sp.add_argument("--port", type=int, default=8443)
+    sp.add_argument("--ssl", action="store_true", help="HTTPS/WSS with a self-signed certificate (needed by phones)")
+    sp.add_argument("--cert-dir", default="certs")
+    sp.add_argument("--record", default="data/sessions", help="directory for raw session recordings")
+    sp.add_argument("--no-record", action="store_true")
+    sp.add_argument("--model", default="models/speed_q.npz", help="ML speed model (ML off if missing)")
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="abraxas", description="Abraxas DR command-line interface")
     sub = p.add_subparsers(dest="command")
@@ -185,9 +254,24 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--no-figures", action="store_true")
     sp.set_defaults(func=_cmd_all)
 
-    for name, milestone in [("stream", "5.2")]:
-        sp = sub.add_parser(name)
-        sp.set_defaults(func=_not_implemented(milestone))
+    sp = sub.add_parser("stream-schema", help="export the live stream packet JSON schemas")
+    sp.add_argument("--out", default="docs/STREAM_SCHEMA.json")
+    sp.set_defaults(func=_cmd_stream_schema)
+
+    sp = sub.add_parser("stream", help="live phone stream server + cockpit HUD (LIVE, no ground truth)")
+    _add_server_args(sp)
+    sp.add_argument("--replay", default=None, help="drive the HUD from a recorded session instead of a phone")
+    sp.add_argument("--speed", default="1", help="replay pacing factor, or 'max'")
+    sp.set_defaults(func=_cmd_stream)
+
+    sp = sub.add_parser("replay", help="replay a recorded session through the live code path")
+    sp.add_argument("file")
+    sp.add_argument("--speed", default=None, help="1 = real time, max = fastest (default max; 1 with --serve)")
+    sp.add_argument("--serve", action="store_true", help="serve the HUD and drive it from the recording")
+    sp.add_argument("--summary", default=None, help="write the session summary JSON here")
+    _add_server_args(sp)
+    sp.set_defaults(func=_cmd_replay)
+
     return p
 
 
