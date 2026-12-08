@@ -116,6 +116,40 @@ def schedule_from_tags(tags: list[tuple[float, float, str]], duration: float, rn
     return tl
 
 
+TRAINING_LENGTHS_S = (30.0, 60.0, 90.0, 120.0)
+
+
+def training_outages(tags: list[tuple[float, float, str]], duration: float, rng: np.random.Generator,
+                     cfg: OutageConfig, dropout_rate: float = 0.03,
+                     dropout_len: tuple[float, float] = (1.0, 5.0)) -> Timeline:
+    """Natural availability plus back-to-back injected blackouts (ML training rows; MATH.md §10).
+
+    After the warm-up, blackouts of 30-120 s alternate with 20-60 s of GNSS so the filter re-converges between
+    them and the context features (time since loss, last GNSS speed) take every realistic value.
+    """
+    denied = [(a, b) for a, b, n in tags if n in DENIED_TAGS]
+    degraded = [(a, b) for a, b, n in tags if n in DEGRADED_TAGS]
+    for a, b in degraded:
+        for _ in range(rng.poisson(dropout_rate * (b - a))):
+            t0 = rng.uniform(a, b)
+            denied.append((t0, t0 + rng.uniform(*dropout_len)))
+    t = cfg.min_warmup_s
+    while True:
+        length = float(rng.choice(TRAINING_LENGTHS_S))
+        t0 = t + float(rng.uniform(20.0, 60.0))
+        if t0 + length > duration - 5.0:
+            break
+        denied.append((t0, t0 + length))
+        t = t0 + length
+    denied = _merge_denied(denied)
+    raw = [(a, b, int(GnssState.DEGRADED)) for a, b in degraded]
+    raw += _add_reacquisition(denied, rng, cfg, duration)
+    tl = Timeline(duration, _flatten(raw, duration))
+    if denied:
+        tl.outage = max(denied, key=lambda x: x[1] - x[0])
+    return tl
+
+
 def controlled_outage(tags: list[tuple[float, float, str]], duration: float, start: float, length: float,
                       rng: np.random.Generator, cfg: OutageConfig) -> Timeline:
     """A blackout of exact ``length`` from ``start``; tagged degradation is kept outside it.

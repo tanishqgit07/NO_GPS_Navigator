@@ -11,7 +11,7 @@ import numpy as np
 
 from abraxas.config import SIM_STREAMS, AbraxasConfig, config_hash, default_config, make_rng, streams
 from abraxas.frames import G_N, LocalTangentPlane
-from abraxas.sim.outage import GnssState, Timeline, controlled_outage, schedule_from_tags
+from abraxas.sim.outage import GnssState, Timeline, controlled_outage, schedule_from_tags, training_outages
 from abraxas.sim.road_network import RoadNetwork, Route, build_route
 from abraxas.sim.sensor_model import generate_gnss, generate_imu, ideal_body, sample_mount
 
@@ -113,6 +113,9 @@ def simulate(scenario: str, seed: int, cfg: AbraxasConfig | None = None, outage:
             raise ValueError("controlled outage needs outage_len")
         tl = controlled_outage(route.tags, route.duration, route.feature[0], float(outage_len), st["outage"],
                                cfg.outage)
+    elif outage == "training":
+        tl = training_outages(route.tags, route.duration, st["outage"], cfg.outage,
+                              sim_cfg.gnss.degraded_dropout_rate_per_s, sim_cfg.gnss.degraded_dropout_len_s)
     elif outage == "none":
         tl = Timeline(route.duration, [])
     else:

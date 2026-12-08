@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -46,6 +47,27 @@ def _cmd_sim(a: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_train(a: argparse.Namespace) -> int:
+    from abraxas.config import default_config
+    from abraxas.ml import train as T
+
+    cfg = default_config()
+    data = Path(a.data)
+    if a.build or a.build_only:
+        res = T.build_all(data, cfg)
+        for s, d in res.items():
+            print(f"{s}: {len(d['y'])} rows from {len(d['routes'])} routes -> {data / (s + '.npz')} (SIMULATION)")
+        if a.build_only:
+            return 0
+    try:
+        meta = T.train_and_select(data, Path(a.out), cfg, seed=a.seed, final=a.final)
+    except FileNotFoundError as e:
+        print(f"error: {e}. Run `abraxas train --build-only` (or add --build).", file=sys.stderr)
+        return 2
+    print(json.dumps(meta["summary"], indent=1))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="abraxas", description="Abraxas DR command-line interface")
     sub = p.add_subparsers(dest="command")
@@ -56,7 +78,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("sim", help="simulate routes and sensor streams (SIMULATION datasets)")
     sp.add_argument("--scenario", choices=["tunnel", "underpass", "parking", "urban_canyon", "forest"])
     sp.add_argument("--seed", type=int, default=0)
-    sp.add_argument("--outage", choices=["natural", "controlled", "none"], default="natural")
+    sp.add_argument("--outage", choices=["natural", "controlled", "training", "none"], default="natural")
     sp.add_argument("--blackout", type=float, default=None, help="controlled blackout length [s]")
     sp.add_argument("--mismatch", action="store_true", help="perturb simulator noise vs. filter assumptions")
     sp.add_argument("--batch", action="store_true")
@@ -64,7 +86,16 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--out", default="data/sim")
     sp.set_defaults(func=_cmd_sim)
 
-    for name, milestone in [("train", "3.4"), ("ablate", "4.4"), ("report", "4.5"), ("stream", "5.2")]:
+    sp = sub.add_parser("train", help="build ML datasets, select and calibrate the speed model (SIMULATION)")
+    sp.add_argument("--seed", type=int, default=0)
+    sp.add_argument("--data", default="data/ml", help="dataset directory")
+    sp.add_argument("--out", default="models", help="model output directory")
+    sp.add_argument("--build", action="store_true", help="(re)build the datasets before training")
+    sp.add_argument("--build-only", action="store_true", help="only build the train/val/test datasets")
+    sp.add_argument("--final", action="store_true", help="also evaluate once on the test split")
+    sp.set_defaults(func=_cmd_train)
+
+    for name, milestone in [("ablate", "4.4"), ("report", "4.5"), ("stream", "5.2")]:
         sp = sub.add_parser(name)
         sp.set_defaults(func=_not_implemented(milestone))
     return p
