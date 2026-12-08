@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abraxas DR phone streamer</title>
+<style>
+  :root { color-scheme: dark; }
+  body { background: #0b0f14; color: #d8e1ea; font: 16px/1.45 system-ui, sans-serif; margin: 0; padding: 1rem; }
+  h1 { font-size: 1.2rem; margin: 0 0 .5rem; }
+  button { font: inherit; font-size: 1.2rem; padding: .8rem 1.4rem; border-radius: .5rem; border: 0;
+           background: #2f81f7; color: #fff; width: 100%; margin: .4rem 0; }
+  button:disabled { background: #39424d; color: #8b96a3; }
+  ul { list-style: none; padding: 0; margin: .5rem 0; }
+  li { padding: .3rem 0; border-bottom: 1px solid #1c2430; }
+  .ok::before { content: "\2713  "; color: #3fb950; }
+  .bad::before { content: "\2717  "; color: #f85149; }
+  .wait::before { content: "\2026  "; color: #d29922; }
+  .guide { background: #2d1a1a; border-left: 4px solid #f85149; padding: .5rem .7rem; margin: .5rem 0; }
+  .note { background: #1d2633; border-left: 4px solid #d29922; padding: .5rem .7rem; margin: .5rem 0; }
+  .live { color: #ffb347; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  td { padding: .2rem 0; }
+  td:last-child { text-align: right; }
+  code { word-break: break-all; color: #9ecbff; }
+  #calib { font-size: 1.1rem; text-align: center; padding: .6rem; }
+</style>
+</head>
+<body>
+<h1>Abraxas DR phone streamer</h1>
+<p class="live">LIVE: reference is phone GNSS, not ground truth</p>
+<div class="note">Keep this page in the foreground with the screen on. Browsers throttle or stop sensors in
+  background tabs. A passenger operates the phone; the driver never touches it.</div>
+
+<button id="start">Start</button>
+<button id="stop" disabled>Stop</button>
+<div id="calib" hidden></div>
+<div id="guidance"></div>
+
+<ul id="checks">
+  <li id="c-secure" class="wait">Secure context</li>
+  <li id="c-motion" class="wait">Motion sensors</li>
+  <li id="c-geo" class="wait">Location</li>
+  <li id="c-ws" class="wait">Server connection</li>
+  <li id="c-wake" class="wait">Screen wake lock</li>
+</ul>
+
+<table aria-label="stream statistics">
+  <tr><td>IMU (measured)</td><td id="r-imu">-</td></tr>
+  <tr><td>GNSS (measured)</td><td id="r-gnss">-</td></tr>
+  <tr><td>Last accuracy</td><td id="r-acc">-</td></tr>
+  <tr><td>Packets sent</td><td id="r-sent">0</td></tr>
+  <tr><td>Packets dropped</td><td id="r-drop">0</td></tr>
+  <tr><td>Accel sign self-check</td><td id="r-sign">-</td></tr>
+  <tr><td>Server mode</td><td id="r-mode">-</td></tr>
+</table>
+
+<details>
+  <summary>Sensor Logger app fallback</summary>
+  <p>In the Sensor Logger app, enable HTTP push and paste this URL. Enable the TotalAcceleration,
+    Gyroscope and Location sensors.</p>
+  <p><code id="sl-url"></code></p>
+</details>
+
+<script id="payload-builder">
+// Pure payload builders (no DOM): also run under Node by tests/js/test_payload_builder.mjs (MB-03).
+// IMU time = performance.timeOrigin + event.timeStamp (ms). event.interval is only a hint and is not used.
+function buildImuSample(ev, seq, timeOrigin) {
+  const a = ev.accelerationIncludingGravity, r = ev.rotationRate;
+  if (!a || !r || a.x == null || a.y == null || a.z == null) return null;  // unsupported: never send zeros
+  const vals = [a.x, a.y, a.z, r.alpha, r.beta, r.gamma];
+  if (vals.some(v => v == null || !Number.isFinite(v))) return null;
+  return { t_ms: timeOrigin + ev.timeStamp, ax: a.x, ay: a.y, az: a.z,
+           alpha: r.alpha, beta: r.beta, gamma: r.gamma, seq: seq };
+}
+function buildImuBatch(session, samples) {
+  return { type: "imu_batch", session: session, samples: samples.slice(0, 200) };
+}
+function buildGnssFix(pos, seq) {
+  const c = pos.coords;
+  const opt = v => (v == null || !Number.isFinite(v)) ? null : v;
+  let heading = opt(c.heading);
+  if (heading != null && (heading < 0 || heading >= 360)) heading = null;
+  let speed = opt(c.speed);
+  if (speed != null && speed < 0) speed = null;
+  return { type: "gnss", t_ms: pos.timestamp, lat: c.latitude, lon: c.longitude, alt: opt(c.altitude),
+           accuracy: c.accuracy, altitude_accuracy: opt(c.altitudeAccuracy), speed: speed, heading: heading,
+           seq: seq };
+}
+function buildClockSync(timeOrigin, perfNow, epochNow) {
+  return { type: "clock", perf_now_ms: timeOrigin + perfNow, epoch_ms: epochNow };
+}
+function buildCalibration(azValues) {
+  const n = azValues.length;
+  const mean = azValues.reduce((s, v) => s + v, 0) / Math.max(n, 1);
+  return { type: "calib", az_mean: mean, n: n };
+}
+if (typeof module !== "undefined") {
+  module.exports = { buildImuSample, buildImuBatch, buildGnssFix, buildClockSync, buildCalibration };
+}
+</script>
+
+<script>
+"use strict";
+const params = new URLSearchParams(location.search);
+const TOKEN = params.get("token") || "";
+const SESSION = "web-" + Date.now().toString(36);
+const QUEUE_MAX = 400;           // bounded local queue: drop oldest, count drops
+const BATCH_MS = 50;
+const CLOCK_MS = 5000;
+const CALIB_MS = 3000;
+const $ = id => document.getElementById(id);
+
+let ws = null, running = false, backoff = 250, wakeLock = null;
+let imuSeq = 0, gnssSeq = 0, imuBuf = [], queue = [];
+let sent = 0, dropped = 0, imuCount = 0, gnssCount = 0, t0 = 0, firstMotion = false;
+let calibAz = null, geoWatch = null, timers = [];
+
+function setCheck(id, state, text) {
+  const el = $(id); el.className = state; if (text) el.textContent = text;
+}
+function guide(html) {
+  const d = document.createElement("div"); d.className = "guide"; d.innerHTML = html; $("guidance").appendChild(d);
+}
+
+const proto = location.protocol === "https:" ? "wss:" : "ws:";
+$("sl-url").textContent = location.origin + "/sensor?token=" + TOKEN;
+
+if (window.isSecureContext) setCheck("c-secure", "ok", "Secure context (https)");
+else {
+  setCheck("c-secure", "bad", "Not a secure context");
+  guide("Not a secure context: open the <b>https://</b> URL printed by the server and accept the certificate " +
+        "warning (Advanced &rarr; Proceed). Phone browsers only give sensor access over https.");
+}
+
+function send(obj) {
+  queue.push(JSON.stringify(obj));
+  while (queue.length > QUEUE_MAX) { queue.shift(); dropped++; }
+  flush();
+}
+function flush() {
+  while (ws && ws.readyState === WebSocket.OPEN && queue.length) {
+    if (ws.bufferedAmount > 1 << 20) return;  // back-pressure: keep it queued (bounded above)
+    ws.send(queue.shift()); sent++;
+  }
+}
+
+function connect() {
+  if (!running) return;
+  setCheck("c-ws", "wait", "Server connection: connecting...");
+  ws = new WebSocket(proto + "//" + location.host + "/ws/sensor?token=" + encodeURIComponent(TOKEN));
+  ws.onopen = () => { backoff = 250; setCheck("c-ws", "ok", "Server connection: open"); flush(); };
+  ws.onmessage = ev => {
+    try {
+      const m = JSON.parse(ev.data);
+      if (m.type === "server_stats") $("r-mode").textContent = m.mode;
+      if (m.type === "error" || m.type === "warning") console.warn("server:", m.detail);
+    } catch (e) { /* ignore */ }
+  };
+  ws.onclose = ev => {
+    setCheck("c-ws", "bad", "Server connection: closed (" + ev.code + ")" + (running ? ", retrying" : ""));
+    if (ev.code === 1008) {
+      guide("The server refused the connection (code 1008): the token is wrong or another phone is streaming. " +
+            "Open the exact URL printed by the server.");
+      return;
+    }
+    if (running) { setTimeout(connect, backoff); backoff = Math.min(backoff * 2, 5000); }
+  };
+}
+
+function onMotion(ev) {
+  if (!firstMotion) {
+    firstMotion = true;
+    if (!ev.accelerationIncludingGravity || ev.accelerationIncludingGravity.x == null) {
+      setCheck("c-motion", "bad", "Motion sensors: accelerationIncludingGravity unsupported");
+      guide("This device/browser does not report accelerationIncludingGravity. Try Chrome on Android, " +
+            "or use the Sensor Logger app fallback below.");
+    } else if (!ev.rotationRate || ev.rotationRate.alpha == null) {
+      setCheck("c-motion", "bad", "Motion sensors: gyroscope (rotationRate) unsupported");
+      guide("No gyroscope data from this browser. Dead reckoning needs it; try another browser or the app fallback.");
+    } else setCheck("c-motion", "ok", "Motion sensors: streaming");
+  }
+  const s = buildImuSample(ev, imuSeq, performance.timeOrigin);
+  if (!s) return;
+  if (calibAz) { calibAz.push(s.az); return; }
+  imuSeq++; imuCount++;
+  imuBuf.push(s);
+}
+
+function onPosition(pos) {
+  setCheck("c-geo", "ok", "Location: streaming");
+  gnssCount++;
+  $("r-acc").textContent = pos.coords.accuracy.toFixed(1) + " m";
+  if (calibAz) return;
+  send(buildGnssFix(pos, gnssSeq++));
+}
+function onGeoError(err) {
+  if (err.code === err.PERMISSION_DENIED) {
+    setCheck("c-geo", "bad", "Location: permission denied");
+    guide("Location permission denied. Re-enable it in the browser's site settings (lock icon &rarr; " +
+          "Permissions &rarr; Location), then reload. IMU keeps streaming meanwhile.");
+  } else setCheck("c-geo", "bad", "Location: " + err.message);
+}
+
+async function requestMotion() {
+  if (typeof DeviceMotionEvent === "undefined") return "unsupported";
+  if (typeof DeviceMotionEvent.requestPermission === "function") {  // iOS: must be inside the click handler
+    try { return await DeviceMotionEvent.requestPermission(); } catch (e) { return "denied"; }
+  }
+  return "granted";
+}
+
+async function requestWake() {
+  if (!("wakeLock" in navigator)) { setCheck("c-wake", "bad", "Screen wake lock: unsupported (keep screen on)"); return; }
+  try {
+    wakeLock = await navigator.wakeLock.request("screen");
+    setCheck("c-wake", "ok", "Screen wake lock: on");
+    wakeLock.addEventListener("release", () => setCheck("c-wake", "bad", "Screen wake lock: released"));
+  } catch (e) { setCheck("c-wake", "bad", "Screen wake lock: " + e.message); }
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && running) requestWake();
+});
+
+function calibrate() {
+  return new Promise(resolve => {
+    calibAz = [];
+    const box = $("calib"); box.hidden = false;
+    let left = CALIB_MS / 1000;
+    box.textContent = "Place the phone flat, screen up, and keep it still: " + left + " s";
+    const iv = setInterval(() => {
+      left--; box.textContent = "Place the phone flat, screen up, and keep it still: " + left + " s";
+      if (left <= 0) {
+        clearInterval(iv);
+        const az = calibAz; calibAz = null;
+        if (az.length) {
+          const c = buildCalibration(az);
+          send(c);
+          $("r-sign").textContent = c.az_mean >= 6.9 ? "+1 (az " + c.az_mean.toFixed(2) + ")"
+            : c.az_mean <= -6.9 ? "-1 (az " + c.az_mean.toFixed(2) + ")" : "inconclusive (not flat?)";
+        } else $("r-sign").textContent = "no samples";
+        box.textContent = "Calibration done: mount the phone and go.";
+        setTimeout(() => { box.hidden = true; }, 3000);
+        resolve();
+      }
+    }, 1000);
+  });
+}
+
+$("start").addEventListener("click", async () => {
+  $("start").disabled = true;
+  const perm = await requestMotion();
+  if (perm !== "granted") {
+    setCheck("c-motion", "bad", "Motion sensors: " + perm);
+    guide("Motion permission " + perm + ". On iOS: Settings &rarr; Safari &rarr; Motion &amp; Orientation Access. " +
+          "On Android: site settings &rarr; Motion sensors &rarr; Allow. Then reload.");
+  } else {
+    setCheck("c-motion", "wait", "Motion sensors: waiting for events...");
+    window.addEventListener("devicemotion", onMotion);
+    setTimeout(() => {
+      if (!firstMotion) {
+        setCheck("c-motion", "bad", "Motion sensors: no events within 2 s");
+        guide("No devicemotion events within 2 s: this device or browser does not provide motion sensors. " +
+              "Try Chrome on Android or the Sensor Logger fallback.");
+      }
+    }, 2000);
+  }
+  if ("geolocation" in navigator) {
+    geoWatch = navigator.geolocation.watchPosition(onPosition, onGeoError,
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 });
+  } else setCheck("c-geo", "bad", "Location: unsupported");
+  running = true;
+  await requestWake();
+  connect();
+  send(buildClockSync(performance.timeOrigin, performance.now(), Date.now()));
+  if (perm === "granted") await calibrate();
+  t0 = performance.now(); imuCount = 0; gnssCount = 0;
+  timers.push(setInterval(() => {
+    if (imuBuf.length) { send(buildImuBatch(SESSION, imuBuf)); imuBuf = imuBuf.slice(200); }
+  }, BATCH_MS));
+  timers.push(setInterval(() => send(buildClockSync(performance.timeOrigin, performance.now(), Date.now())),
+                          CLOCK_MS));
+  timers.push(setInterval(() => {
+    const el = (performance.now() - t0) / 1000;  // measured rate = packetCount / elapsed
+    if (el > 0) {
+      $("r-imu").textContent = (imuCount / el).toFixed(1) + " Hz";
+      $("r-gnss").textContent = (gnssCount / el).toFixed(2) + " Hz";
+    }
+    $("r-sent").textContent = sent; $("r-drop").textContent = dropped;
+  }, 500));
+  $("stop").disabled = false;
+});
+
+$("stop").addEventListener("click", () => {
+  running = false;
+  timers.forEach(clearInterval); timers = [];
+  window.removeEventListener("devicemotion", onMotion);
+  if (geoWatch != null) navigator.geolocation.clearWatch(geoWatch);
+  if (wakeLock) wakeLock.release();
+  if (ws) ws.close();
+  $("stop").disabled = true; $("start").disabled = false;
+});
+</script>
+</body>
+</html>
