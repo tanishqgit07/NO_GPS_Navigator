@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: install test test-all lint sim train ablate report all stream replay golden cpp clean
+.PHONY: install test test-all lint sim train ablate report all quick stream replay golden cpp clean
 
 install:
 	$(PY) -m pip install -e ".[dev]"
@@ -18,7 +18,7 @@ sim:
 	$(PY) -m abraxas sim --batch --out data/sim
 
 train:
-	$(PY) -m abraxas train --out models
+	$(PY) -m abraxas train --build --final --out models
 
 ablate:
 	$(PY) -m abraxas ablate
@@ -28,6 +28,9 @@ report:
 
 all:
 	$(PY) -m abraxas all
+
+quick:
+	$(PY) -m abraxas all --quick
 
 stream:
 	$(PY) run_stream.py --ssl
