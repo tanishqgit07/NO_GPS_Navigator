@@ -118,8 +118,17 @@ def nhc_jacobian(C_dn: np.ndarray, v_n: np.ndarray, C_db: np.ndarray, n: int = 1
 
 
 def nhc(eskf: Eskf, C_db: np.ndarray, omega_z: float, cfg: ConstraintConfig) -> UpdateResult:
-    """Lateral and vertical body velocity are zero; lateral noise grows with the yaw rate (sideslip)."""
+    """Lateral and vertical body velocity are zero; lateral noise grows with the yaw rate (sideslip).
+
+    With mount-misalignment states the filter-owned mount is used: C_db_true = (I + [ε×]) Ĉ_db, so
+    ∂v_b/∂ε = -[v̂_b×] (rows y, z; columns ε_y, ε_z).
+    """
+    if eskf.i_mt is not None and eskf.C_db is not None:
+        C_db = eskf.C_db
     h, H = nhc_jacobian(eskf.C, eskf.x.v, C_db, eskf.n)
+    if eskf.i_mt is not None and eskf.C_db is not None:
+        v_b = C_db @ (eskf.C.T @ eskf.x.v)
+        H[:, eskf.i_mt:eskf.i_mt + 2] = (-skew3(v_b))[1:3, 1:3]
     R = np.diag([nhc_sigma_lat(cfg, omega_z) ** 2, cfg.nhc_sigma_vert_mps ** 2])
     mode = "consider_biases" if cfg.nhc_protect_biases and abs(omega_z) > cfg.nhc_omega_protect_rps else "normal"
     return eskf.update("nhc", -h, H, R, mode=mode)

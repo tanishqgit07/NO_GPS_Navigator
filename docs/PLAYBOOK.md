@@ -943,7 +943,7 @@ Error-state convention (fixed for the whole project): **local (body-frame) attit
 |---|---|---|---|---|---|
 | INS-01 | Stationary hold (positive) | ideal IMU at rest, level, correct biases | 600 s at 100 Hz | `‖p‖ < 1e-9 m` (rounding only) | ⬜ Pending |
 | INS-02 | Constant-rate rotation exact (validation) | constant ω, zero f except gravity-consistent | 10 s | attitude error `< 1e-12 rad` | ⬜ Pending |
-| INS-03 | 2nd-order convergence (validation, P-06b) | noise-free sim, 60 s, dt ∈ {0.04, 0.02, 0.01, 0.005} | final position error `e(dt)` | `e(dt)/e(dt/2)` within [3.5, 4.5] | ⬜ Pending |
+| INS-03 | 2nd-order convergence (validation, P-06b) | noise-free sim, 60 s, dt ∈ {0.04, 0.02, 0.01, 0.005} | 30 s error `e(dt)` = position + 30 s × velocity, dt down to 0.0025 | log-log slope of `e(dt)` within [1.8, 2.3] (revised in 2.7: single-halving ratios at the 1e-5 m level are dominated by the phase of curvature transitions relative to the step grid, not by the order) | ⬜ Pending |
 | INS-04 | Absolute noise-free drift at 100 Hz (validation, measured) | each scenario, 60 s | final error | recorded in the commit body; asserted only against a loose regression bound set after the first measurement | ⬜ Pending |
 | INS-05 | Bias compensation (positive) | known constant biases injected, set in the state | 60 s | matches the no-bias run within 1e-9 | ⬜ Pending |
 | INS-06 | Wrong gravity sign (negative) | `g_n = +9.80665 ẑ` | 10 s at rest | vertical error ≈ ½·2g·t² (proves sensitivity) | ⬜ Pending |

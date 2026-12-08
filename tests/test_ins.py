@@ -31,15 +31,18 @@ def test_ins02_constant_rate_rotation_exact():
     assert quat_angle(x.q, quat_exp(w[0] * 10.0)) < 1e-12
 
 
-def test_ins03_second_order_convergence():
+@pytest.mark.parametrize("scenario", ["forest", "urban_canyon", "parking"])
+def test_ins03_second_order_convergence(scenario):
+    """Log-log slope of the 30 s error (position + 30 s x velocity) over five step sizes."""
+    dts = (0.04, 0.02, 0.01, 0.005, 0.0025)
     errs = []
-    for dt in (0.04, 0.02, 0.01, 0.005):
-        r, t, xt, f, w, C_dn = ideal_device_stream("forest", 0, T=60.0, dt=dt)
+    for dt in dts:
+        r, t, xt, f, w, C_dn = ideal_device_stream(scenario, 0, T=30.0, dt=dt)
         x = _run(f, w, state_from_truth(xt, 0, C_dn), dt)
-        errs.append(np.linalg.norm(x.p - xt.p[-1]))
-    ratios = [errs[i] / errs[i + 1] for i in range(3)]
-    print("INS-03 errors", errs, "ratios", ratios)
-    assert all(3.5 <= rr <= 4.5 for rr in ratios), ratios
+        errs.append(np.linalg.norm(x.p - xt.p[-1]) + 30.0 * np.linalg.norm(x.v - xt.v[-1]))
+    slope = np.polyfit(np.log(dts), np.log(errs), 1)[0]
+    print(f"INS-03 {scenario}: slope {slope:.2f}, errors {errs}")
+    assert 1.8 <= slope <= 2.3
 
 
 @pytest.mark.parametrize("scenario", ["tunnel", "urban_canyon", "parking"])

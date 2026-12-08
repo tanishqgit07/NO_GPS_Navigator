@@ -93,6 +93,12 @@ def discretize_taylor(F: np.ndarray, G: np.ndarray, Qc: np.ndarray, dt: float) -
 
 
 class Eskf:
+    """15 navigation error states, optionally followed by 3 GNSS-error states and 2 mount-misalignment states.
+
+    Layout: [dp, dv, dθ, dba, dbg | db_gnss (i_gb) | dε_mount y,z (i_mt)].  The extra blocks propagate
+    independently of the navigation block: the GNSS error is GM, the mount misalignment a random constant.
+    """
+
     def __init__(self, cfg: EskfConfig, x0: NominalState, P0: np.ndarray, g: np.ndarray = G_N):
         self.cfg = cfg
         self.x = x0.copy()
@@ -106,13 +112,23 @@ class Eskf:
         self.nis_log: deque[UpdateResult] = deque(maxlen=20000)
         self.consecutive_rejects: dict[str, int] = {}
         self.n_predict = 0
-        # optional GNSS-error states (indices 15:18), GM with time constant tau (MATH.md §7)
-        self.n = 18 if cfg.gnss_bias_states else 15
+        self.i_gb, self.i_mt, self.n = self.layout(cfg)
         if self.P.shape != (self.n, self.n):
             raise ValueError(f"P0 must be {self.n}x{self.n}, got {self.P.shape}")
         self.gb = np.zeros(3)
         self.sig_gb = np.full(3, cfg.init_pos_sigma_m)
+        self.C_db: np.ndarray | None = None  # filter-owned mount (rows = body axes in d), set by set_mount
         self.I = np.eye(self.n)
+
+    @staticmethod
+    def layout(cfg: EskfConfig) -> tuple[int | None, int | None, int]:
+        n = 15
+        i_gb = i_mt = None
+        if cfg.gnss_bias_states:
+            i_gb, n = n, n + 3
+        if cfg.mount_states:
+            i_mt, n = n, n + 2
+        return i_gb, i_mt, n
 
     @staticmethod
     def default_P0(cfg: EskfConfig) -> np.ndarray:
@@ -121,6 +137,8 @@ class Eskf:
                   np.full(3, cfg.init_accel_bias_sigma_mps2 ** 2), np.full(3, cfg.init_gyro_bias_sigma_rps ** 2)]
         if cfg.gnss_bias_states:
             d = np.r_[d, np.full(3, cfg.init_pos_sigma_m ** 2)]
+        if cfg.mount_states:
+            d = np.r_[d, np.full(2, np.radians(cfg.mount_sigma0_deg) ** 2)]
         return np.diag(d)
 
     def _propagate_cov(self, Phi: np.ndarray, Qd: np.ndarray, T: float) -> None:
@@ -128,17 +146,43 @@ class Eskf:
         if self.n == 15:
             P = Phi @ P @ Phi.T + Qd
         else:
-            phi = np.exp(-T / self.cfg.gnss_bias_tau_s)
+            d = np.ones(self.n - 15)
+            q = np.zeros(self.n - 15)
+            if self.i_gb is not None:
+                phi = np.exp(-T / self.cfg.gnss_bias_tau_s)
+                j = self.i_gb - 15
+                d[j:j + 3] = phi
+                q[j:j + 3] = self.sig_gb ** 2 * (1.0 - phi * phi)
+                self.gb = self.gb * phi
+            if self.i_mt is not None:
+                j = self.i_mt - 15
+                q[j:j + 2] = np.radians(self.cfg.mount_rw_deg_per_rt_s) ** 2 * T
             P[:15, :15] = Phi @ P[:15, :15] @ Phi.T + Qd
-            P[:15, 15:] = Phi @ P[:15, 15:] * phi
+            P[:15, 15:] = (Phi @ P[:15, 15:]) * d[None, :]
             P[15:, :15] = P[:15, 15:].T
-            P[15:, 15:] = P[15:, 15:] * phi * phi + np.diag(self.sig_gb ** 2 * (1.0 - phi * phi))
-            self.gb = self.gb * phi
+            P[15:, 15:] = d[:, None] * P[15:, 15:] * d[None, :] + np.diag(q)
         self.P = 0.5 * (P + P.T)
+
+    def _scale_q(self, w_hat: np.ndarray, T: float) -> np.ndarray:
+        """Attitude noise for the unmodelled gyro scale factor: PSD (s_g w)^2 tau_c (MATH.md §7)."""
+        return (self.cfg.gyro_scale_q * w_hat) ** 2 * self.cfg.scale_corr_s * T
+
+    def _accel_scale_q(self, a_n: np.ndarray, T: float) -> np.ndarray:
+        """Velocity noise for the unmodelled accel scale factor times the vehicle acceleration (MATH.md §7)."""
+        return (self.cfg.accel_scale_q * a_n) ** 2 * self.cfg.scale_corr_s * T
 
     def set_gnss_bias_sigma(self, sigma_h: float, sigma_v: float) -> None:
         """Stationary sigma of the GNSS-error states, from the receiver's reported accuracy."""
         self.sig_gb = np.array([sigma_h, sigma_h, sigma_v])
+
+    def set_mount(self, C_db: np.ndarray, sigma_rad: float) -> None:
+        """Adopt a mount estimate; the misalignment states restart at zero with the given uncertainty."""
+        self.C_db = np.array(C_db, dtype=float)
+        if self.i_mt is not None:
+            i = self.i_mt
+            self.P[i:i + 2, :] = 0.0
+            self.P[:, i:i + 2] = 0.0
+            self.P[i:i + 2, i:i + 2] = np.eye(2) * sigma_rad ** 2
 
     # ------------------------------------------------------------------ propagation
     def F_matrix(self, f0, w0, f1, w1) -> np.ndarray:
@@ -154,6 +198,8 @@ class Eskf:
             Fdt = F * dt
             Phi = I15 + Fdt + 0.5 * (Fdt @ Fdt)
             Qd = 0.5 * ((Phi * self._gqg_diag) @ Phi.T + np.diag(self._gqg_diag)) * dt
+        w_hat = 0.5 * (w0 + w1) - self.x.bg
+        Qd[6:9, 6:9] += np.diag(self._scale_q(w_hat, dt))
         self._propagate_cov(Phi, Qd, dt)
         self.x, self.C = ins_step(self.x, f0, w0, f1, w1, dt, self.g, self.C)
         self.n_predict += 1
@@ -188,6 +234,8 @@ class Eskf:
         Fdt = F * T
         Phi = I15 + Fdt + 0.5 * (Fdt @ Fdt)
         Qd = 0.5 * ((Phi * self._gqg_diag) @ Phi.T + np.diag(self._gqg_diag)) * T
+        Qd[6:9, 6:9] += np.diag(self._scale_q(w_hat, T))
+        Qd[3:6, 3:6] += np.diag(self._accel_scale_q(Cf.mean(axis=0) + self.g, T))
         self._propagate_cov(Phi, Qd, T)
         self.n_predict += n
         return hist
@@ -236,8 +284,12 @@ class Eskf:
         x.q = qnormalize(qmul(x.q, qexp(dth)))
         x.ba = x.ba + dx[9:12]
         x.bg = x.bg + dx[12:15]
-        if self.n > 15:
-            self.gb = self.gb + dx[15:18]
+        if self.i_gb is not None:
+            self.gb = self.gb + dx[self.i_gb:self.i_gb + 3]
+        if self.i_mt is not None and self.C_db is not None:
+            # C_db_true = (I + [ε×]) C_db_hat  ->  fold the estimate into the filter-owned mount, reset ε to 0
+            eps = np.array([0.0, dx[self.i_mt], dx[self.i_mt + 1]])
+            self.C_db = q2dcm(qexp(eps)) @ self.C_db
         self.C = q2dcm(x.q)
         if math.sqrt(dth @ dth) > 0.0:
             Gm = I3 - 0.5 * skew3(dth)
@@ -253,8 +305,8 @@ class Eskf:
         H = np.zeros((3, self.n))
         H[:, 0:3] = I3
         pred = self.x.p.copy()
-        if self.n > 15:
-            H[:, 15:18] = I3
+        if self.i_gb is not None:
+            H[:, self.i_gb:self.i_gb + 3] = I3
             pred += self.gb
         R = np.diag([sigma_h ** 2, sigma_h ** 2, sigma_v ** 2]) * r_scale
         return self.update("gnss_pos", p_meas - pred, H, R, force=force)
@@ -272,13 +324,14 @@ class Eskf:
         self.P[0:3, :] = 0.0
         self.P[:, 0:3] = 0.0
         self.P[0:3, 0:3] = np.diag([sigma_h ** 2, sigma_h ** 2, sigma_v ** 2])
-        if self.n > 15:  # the new fix's own GNSS error is unknown: e_p = -(b + w)
+        if self.i_gb is not None:  # the new fix's own GNSS error is unknown: e_p = -(b + w)
+            i = self.i_gb
             sb2 = self.sig_gb ** 2
             self.gb = np.zeros(3)
-            self.P[15:18, :] = 0.0
-            self.P[:, 15:18] = 0.0
-            self.P[15:18, 15:18] = np.diag(sb2)
-            self.P[0:3, 15:18] = self.P[15:18, 0:3] = -np.diag(sb2)
+            self.P[i:i + 3, :] = 0.0
+            self.P[:, i:i + 3] = 0.0
+            self.P[i:i + 3, i:i + 3] = np.diag(sb2)
+            self.P[0:3, i:i + 3] = self.P[i:i + 3, 0:3] = -np.diag(sb2)
             self.P[0:3, 0:3] += np.diag(sb2)
         if v is not None:
             self.x.v = np.array(v, dtype=float)

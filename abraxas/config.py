@@ -20,6 +20,8 @@ from typing import Any
 
 import numpy as np
 
+# Seeds whose results were used to choose filter/detector parameters (must never overlap the test split).
+TUNING_SEEDS: tuple[int, int] = (0, 30)
 SIM_LABEL = "SIMULATION"
 LIVE_LABEL = "LIVE"
 SCENARIOS = ("tunnel", "underpass", "parking", "urban_canyon", "forest")
@@ -110,24 +112,34 @@ class EskfConfig:
     # Filter noise assumptions (may differ from the simulator in the mismatch world).
     accel_vrw_mps2_per_rthz: float = 0.0025
     gyro_arw_rps_per_rthz: float = 2.0e-4
-    accel_bias_gm_sigma_mps2: float = 0.005
+    accel_bias_gm_sigma_mps2: float = 0.01  # filter assumption, 2x the simulator (absorbs scale x gravity)
     accel_bias_tau_s: float = 300.0
     gyro_bias_gm_sigma_rps: float = 1.0e-4
     gyro_bias_tau_s: float = 300.0
     init_accel_bias_sigma_mps2: float = 0.05
     init_gyro_bias_sigma_rps: float = 0.003
-    q_accel_inflation: float = 4.0
-    q_gyro_inflation: float = 2.0
+    # Tuned on TRAIN seeds 0-29 only (Milestone 2.7, 150 runs, 60 s blackouts); see config.TUNING_SEEDS.
+    q_accel_inflation: float = 6.0
+    q_gyro_inflation: float = 3.0
     gate_prob: float = 0.99
     reject_reset_k: int = 3
-    gnss_acc_k: float = 1.5
+    gnss_acc_k: float = 1.0  # take the receiver's reported accuracy at face value
     gnss_sigma_floor_m: float = 1.0
     gnss_bias_states: bool = True  # 3 extra GM states for the time-correlated GNSS position error
     gnss_bias_tau_s: float = 40.0
-    gnss_bias_frac: float = 0.85  # share of the reported sigma that is correlated (rest is white)
+    gnss_bias_frac: float = 0.95  # correlated share of the reported sigma (train seeds 0-29: aided ANEES 1.06)
     gnss_white_floor_m: float = 0.3
+    gnss_adaptive_r: bool = True  # inflate R by the recent mean NIS/3 (receivers under-report multipath)
+    gnss_adaptive_alpha: float = 0.1
+    gnss_adaptive_max: float = 10.0
+    mount_states: bool = True  # 2 states: residual mount pitch/yaw, observed by NHC (MATH.md §8)
+    mount_sigma0_deg: float = 1.0
+    mount_rw_deg_per_rt_s: float = 0.0
+    gyro_scale_q: float = 0.002  # unmodelled gyro scale factor -> state-dependent attitude noise
+    accel_scale_q: float = 0.003  # unmodelled accel scale factor x vehicle acceleration -> velocity noise
+    scale_corr_s: float = 10.0
     gnss_vsigma_ratio: float = 1.6
-    gnss_vel_sigma_mps: float = 0.3
+    gnss_vel_sigma_mps: float = 0.2
     use_gnss_velocity: bool = True
     align_speed_mps: float = 3.0
     dt_gap_s: float = 0.1
@@ -148,14 +160,14 @@ class ConstraintConfig:
     zupt_force_after_s: float = 1.0  # confirmed standstill overrides the NIS gate
     sigma_zaru_floor_rps: float = 2.0e-4
     zupt_rate_hz: float = 10.0
-    nhc_sigma_lat0_mps: float = 0.10
+    nhc_sigma_lat0_mps: float = 0.05
     # train seeds 0-2 forest+urban: rms v_lat <= 0.07 m/s at |wz| 0.1-0.2; sideslip model k_beta v^2 ~ 0.45
     nhc_k_omega: float = 0.5
-    nhc_sigma_vert_mps: float = 0.10
+    nhc_sigma_vert_mps: float = 0.05
     nhc_omega_protect_rps: float = 0.10
     nhc_v_min_mps: float = 1.0
     nhc_rate_hz: float = 10.0
-    nhc_when: str = "dr"  # "dr" (only without GNSS; keeps aided mount refinement independent) | "always"
+    nhc_when: str = "always"  # "always" (mount-misalignment states make aided NHC non-circular) | "dr"
     enable_zupt: bool = True
     enable_zaru: bool = True
     enable_nhc: bool = True
@@ -314,11 +326,24 @@ def config_hash(cfg: AbraxasConfig) -> str:
 # --------------------------------------------------------------------------- RNG
 
 
-def make_rng(seed: int) -> np.random.Generator:
-    """The single sanctioned constructor of a random generator (G2)."""
+def make_rng(seed: int, scenario: str | None = None) -> np.random.Generator:
+    """The single sanctioned constructor of a random generator (G2).
+
+    With ``scenario`` the root is ``SeedSequence([seed, 1 + index(scenario)])``. Runs of different scenarios
+    with the same seed then get independent sensor, mount and GNSS realisations, which keeps Monte-Carlo
+    samples across scenarios independent.
+    """
     if isinstance(seed, bool) or not isinstance(seed, (int, np.integer)) or seed < 0:
         raise ValueError(f"seed must be a non-negative int, got {seed!r}")
-    return np.random.Generator(np.random.PCG64(int(seed)))
+    if scenario is None:
+        return np.random.Generator(np.random.PCG64(int(seed)))
+    if scenario not in SCENARIOS:
+        raise ValueError(f"unknown scenario {scenario!r}")
+    return np.random.Generator(np.random.PCG64(np.random.SeedSequence([int(seed), 1 + SCENARIOS.index(scenario)])))
+
+
+# Fixed order of the simulator's top-level streams (shared by simulate() and standalone build_route()).
+SIM_STREAMS: tuple[str, ...] = ("route", "mount", "imu", "gnss", "outage", "gnss_grid", "mismatch")
 
 
 def child_rng(rng: np.random.Generator, tag: str = "") -> np.random.Generator:

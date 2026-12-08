@@ -9,7 +9,7 @@ from abraxas.nav._so3 import qconj, qexp, qlog, qmul, skew3
 from abraxas.nav.eskf import Eskf, discretize_taylor, discretize_van_loan, noise_G, process_noise_Qc
 from abraxas.nav.ins import NominalState, ins_step
 
-CFG = EskfConfig(gnss_bias_states=False)  # core 15-state filter; augmented tests below
+CFG = EskfConfig(gnss_bias_states=False, mount_states=False)  # core 15-state filter; augmented tests below
 
 
 def _inject(x, dx):
@@ -152,7 +152,7 @@ def test_ekf09_monte_carlo_propagation_matches_P(stream):
 
 
 # ---------------------------------------------------------------- GNSS-error states (indices 15:18)
-CFG18 = EskfConfig()
+CFG18 = EskfConfig(mount_states=False)
 
 
 def test_ekf10_augmented_dimensions_and_decay():

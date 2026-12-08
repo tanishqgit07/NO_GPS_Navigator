@@ -182,16 +182,36 @@ class Navigator:
         self.t = 0.0
         self.nhc_applied = False
         self._stat_time = 0.0
+        self._mount_resets_seen = 0
+        self._nis_ema = 3.0
         self.n_resets = 0
 
     # ------------------------------------------------------------------ mount
-    def mount_C_db(self) -> tuple[np.ndarray | None, bool]:
+    def _external_mount(self) -> tuple[np.ndarray | None, bool, float]:
+        """(mount, usable, 1-sigma [rad]) from the configured source."""
         o = self.opts.mount
         if o == "true":
-            return self.C_db_true, True
+            return self.C_db_true, self.C_db_true is not None, math.radians(0.01)  # oracle, ablation only
         if o == "nominal":
-            return C_D2B_NOMINAL, True
-        return self.mount.best
+            return C_D2B_NOMINAL, True, math.radians(5.0)
+        C, ok = self.mount.best
+        sig = self.cfg.eskf.mount_sigma0_deg if self.mount.refined is not None else 2.0 * self.cfg.eskf.mount_sigma0_deg
+        return C, ok and C is not None, math.radians(sig)
+
+    def mount_C_db(self) -> tuple[np.ndarray | None, bool]:
+        e = self.eskf
+        if e is None or e.i_mt is None:
+            C, ok, _ = self._external_mount()
+            return C, ok
+        if self.mount.n_resets != self._mount_resets_seen:  # re-mount detected: drop the filter's mount
+            self._mount_resets_seen = self.mount.n_resets
+            e.C_db = None
+        if e.C_db is None:
+            C, ok, sig = self._external_mount()
+            if not ok:
+                return None, False
+            e.set_mount(C, sig)
+        return e.C_db, True
 
     # ------------------------------------------------------------------ alignment
     def _align_imu(self, f: np.ndarray, w: np.ndarray) -> None:
@@ -311,7 +331,13 @@ class Navigator:
         if c.gnss_bias_states:
             e.set_gnss_bias_sigma(bh, bv)
         p_at = fix.p + e.x.v * (t_sample - fix.t)  # fix time -> filter sample time (|dt| < 1 IMU sample)
-        r = e.gnss_position(p_at, wh, wv)
+        r_scale = 1.0
+        if c.gnss_adaptive_r:  # innovation-based R inflation (MATH.md §7), never below the reported accuracy
+            r_scale = float(np.clip(self._nis_ema / 3.0, 1.0, c.gnss_adaptive_max))
+        r = e.gnss_position(p_at, wh, wv, r_scale=r_scale)
+        if np.isfinite(r.nis):
+            a = c.gnss_adaptive_alpha
+            self._nis_ema = (1 - a) * self._nis_ema + a * min(r.nis * r_scale, 50.0)
         self._log(r)
         if r.accepted:
             self._last_gnss_accept_t = fix.t
@@ -341,14 +367,15 @@ class Navigator:
         L.mode.append(int(self.mode))
         L.stationary.append(self.det.stationary)
         L.nhc_on.append(self.nhc_applied)
-        L.mount_ok.append(self.mount_C_db()[1] and self.mount_C_db()[0] is not None)
+        L.mount_ok.append(bool(self.eskf.C_db is not None) if (self.eskf is not None and self.eskf.i_mt is not None)
+                          else bool(self._external_mount()[1]))
         if e is None:
             nan3 = np.full(3, np.nan)
             L.p.append(nan3)
             L.v.append(nan3)
             L.q.append(np.full(4, np.nan))
             L.P_pos.append(np.full((3, 3), np.nan))
-            L.P_diag.append(np.full(18 if self.cfg.eskf.gnss_bias_states else 15, np.nan))
+            L.P_diag.append(np.full(Eskf.layout(self.cfg.eskf)[2], np.nan))
             L.ba.append(nan3)
             L.bg.append(nan3)
         else:
@@ -362,7 +389,7 @@ class Navigator:
             if self._tick % self.log_full_every == 0:
                 L.t_full.append(self.t)
                 L.P_full.append(e.P.copy())
-                L.x_full.append(np.r_[e.x.p, e.x.v, e.x.q, e.x.ba, e.x.bg, e.gb if e.n > 15 else []])
+                L.x_full.append(np.r_[e.x.p, e.x.v, e.x.q, e.x.ba, e.x.bg, e.gb if e.i_gb is not None else []])
         self._tick += 1
 
     # ------------------------------------------------------------------ dataset driver
@@ -417,6 +444,8 @@ def truth_error_state(ds, nav: Navigator) -> tuple[np.ndarray, np.ndarray, np.nd
         xs = L.x_full[j]
         q_true = dcm_to_quat(quat_to_dcm(ds["truth_q_bn"][k]) @ ds["C_db"])  # C_d^n = C_b^n C_d^b
         dth = qlog(qmul(qconj(xs[6:10]), q_true))
+        # accel: bias + scale x gravity reaction (persistent; the bias state absorbs it); the scale x vehicle
+        # acceleration part is modelled as velocity noise. gyro: pure bias (scale part = attitude noise).
         errs.append(np.r_[ds["truth_p"][k] - xs[0:3], ds["truth_v"][k] - xs[3:6], dth,
-                          ds["true_ba_eff_d"][k] - xs[10:13], ds["true_bg_eff_d"][k] - xs[13:16]])
+                          ds["true_ba_grav_d"][k] - xs[10:13], ds["true_bg_d"][k] - xs[13:16]])
     return t, np.array(errs), np.array(L.P_full)

@@ -146,6 +146,39 @@ outage. For consistency the error bias is a random walk driven by the GM-equival
 $Q_c=\mathrm{diag}(k_a N_a^2 I, k_g N_g^2 I, 2\sigma_{ba}^2/\tau_a I, 2\sigma_{bg}^2/\tau_g I)$, where $k_a,k_g$ are inflation factors tuned on training seeds.
 $G$ has $-\hat C$ in the $\delta v$ rows, $-I$ in the $\delta\theta$ rows, and $I$ in the bias rows.
 
+**Unmodelled scale factors.** The simulator applies per-axis scale errors $S_a,S_g$ (about 0.1–0.3 %), which have
+no states of their own. Each one is split into a persistent part and a motion-driven part:
+
+- *Accel, persistent:* $S_a\cdot$(gravity reaction) is nearly constant while the vehicle stays level, so the
+  accelerometer-bias state absorbs it. The filter's bias sigma is therefore $2\times$ the simulator's.
+- *Accel, motion-driven:* the term $S_a\cdot a_{veh}$ enters as extra white velocity noise, with per-block
+  variance $(s_a\,\bar a_n)^2\tau_c T$.
+- *Gyro:* the term $S_g\omega$ enters as extra attitude noise, $(s_g\hat\omega)^2\tau_c T$.
+
+Here $s_a=0.003$, $s_g=0.002$, $\tau_c=10$ s is the correlation time of a manoeuvre, $\bar a_n$ is the block-mean
+vehicle acceleration and $T$ is the block length. For the NEES truth, $\delta b_a$ is the bias plus the
+scale-times-gravity term, and $\delta b_g$ is the pure gyro bias.
+
+**Mount-misalignment states (indices 18–19).** The constraints use a mount estimate $\hat C_d^b$. The true mount is
+$C_d^b=(I+[\varepsilon]_\times)\hat C_d^b$ with $\varepsilon=[0,\varepsilon_y,\varepsilon_z]$ (pitch and yaw of the
+phone relative to the car; roll is unobservable by NHC and harmless to it).
+
+- The states are a random constant with prior $\sigma=1°$. They are seeded each time the external estimator (§8)
+  hands over or replaces $\hat C_d^b$.
+- On injection, $\varepsilon$ is folded in: $\hat C_d^b\leftarrow\mathrm{Exp}(\varepsilon)\hat C_d^b$, and $\varepsilon$ is zeroed.
+
+Without these states, a residual 0.3–0.5° mount pitch error turned into an NHC vertical-velocity bias. That error
+was invisible to $P$: the DR vertical velocity had a normalised squared error of 30 in forest. With the states, the
+filter estimates and inflates it.
+
+**Adaptive GNSS R.** Phones under-report multipath, so the reported accuracy is scaled by
+$r=\mathrm{clip}(\overline{\mathrm{NIS}}/3,\,1,\,10)$. Here $\overline{\mathrm{NIS}}$ is an exponential mean
+($\alpha=0.1$) of the de-scaled position NIS. $R$ is only ever inflated, never shrunk below the reported value.
+
+**State vector (default).** There are $n=20$ states: 15 navigation, then 3 GNSS-error (15–17), then 2 mount (18–19).
+Either augmentation can be turned off, and `Eskf.layout(cfg)` gives the indices. Propagation is block-diagonal:
+$\Phi_{nav}$, $\phi I_3$ for the GNSS block, and $I_2$ for the mount block.
+
 Discretization: **Van Loan** $A=\begin{bmatrix}-F & GQ_cG^T\\0&F^T\end{bmatrix}\Delta t$, $B=e^A$, $\Phi=B_{22}^T$, $Q_d=\Phi B_{12}$;
 **Taylor** $\Phi=I+F\Delta t+\tfrac12(F\Delta t)^2$, $Q_d=\tfrac12(\Phi GQ_cG^T\Phi^T+GQ_cG^T)\Delta t$. $F$ uses the mean of the
 start and end IMU samples. The Taylor form is the default and the C++ parity reference.
@@ -197,12 +230,15 @@ correct a drifted DR velocity, not be rejected by it.
 
 **NHC:** the filter attitude is $C=C_d^n$, so $v_d=\hat C^Tv$, and from $C^T=(I-[\delta\theta]_\times)\hat C^T$,
 $v_d\approx\hat v_d+\hat C^T\delta v+[\hat v_d]_\times\delta\theta$. With the mount, $v_b=\hat C_d^b v_d$. Measure rows
-y, z with $z=0$: $H=\mathrm{rows}_{y,z}\big[0,\ \hat C_d^b\hat C^T,\ \hat C_d^b[\hat v_d]_\times,\ 0,\ 0\big]$.
+y, z with $z=0$: $H=\mathrm{rows}_{y,z}\big[0,\ \hat C_d^b\hat C^T,\ \hat C_d^b[\hat v_d]_\times,\ 0,\ 0,\ 0,\ H_\varepsilon\big]$.
+The mount block follows from $v_b=(I+[\varepsilon]_\times)\hat v_b=\hat v_b-[\hat v_b]_\times\varepsilon$:
+$H_\varepsilon=\mathrm{rows}_{y,z}\,\mathrm{cols}_{y,z}(-[\hat v_b]_\times)$.
 Adaptive: $\sigma_{lat}=\sigma_{lat,0}+k_\omega|\hat\omega_z|$, where $k_\omega=0.5$ matches the simulator's sideslip
 $v_{lat}\approx k_\beta v^2\omega_z$ on train routes. Bias protection: consider-mode update when $|\hat\omega_z|>\omega_{protect}$.
-NHC runs only in DR (no accepted GNSS for $t_{aid}$). In aided mode, GNSS observes the attitude independently, and
-that attitude is what refines the mount (below). An always-on NHC would read back the mount it imposed: a 0.8° mount
-error became a 0.8° pitch error at 8σ.
+NHC runs in every mode (`nhc_when="always"`). An earlier build without mount states limited NHC to DR. That was
+necessary because an always-on NHC would read back the mount it imposed: a 0.8° mount error became a 0.8° pitch
+error at 8σ. With $\varepsilon$ in the state, the mount error is estimated instead of being forced into attitude. NHC
+sigmas: $\sigma_{lat,0}=\sigma_{vert}=0.05$ m/s.
 
 **Mount alignment:** down axis in `d`: $z_b^d=-\bar f_d/\|\bar f_d\|$ averaged over stationary windows. Forward axis:
 $x_b^d\propto\sum a_{h,d}\,a_{long}$, where $a_{h,d}$ is the specific force projected perpendicular to $z_b^d$ and $a_{long}$ is the
@@ -242,6 +278,40 @@ TTR = time from the first post-outage fix until $e_h\le5$ m and mode = AIDED, bo
 NIS mean and the fraction inside the two-sided 95 % $\chi^2$ interval; cone coverage = fraction of epochs with
 $e^TP^{-1}e\le k^2$ (k = 1, 2) and $\le\chi^2_2(0.95)$; NEES $=e^TP^{-1}e$ with the attitude error from $\mathrm{Log}$.
 CIs are seeded percentile bootstraps, paired across rungs.
+
+**Consistency protocol (Milestone 2.7).**
+
+- *Runs:* N independent runs per scenario. The run seed $s$ and the scenario index seed one root `SeedSequence([s, 1+i])`.
+  Without the scenario index, the same seed would reuse its IMU, mount and GNSS realisations in all five scenarios,
+  and the N×5 runs would not be independent.
+- *Epochs:* a common 1 Hz grid relative to the start of the outage. The aided window is the 60 s before it; the DR
+  window is the outage itself.
+- *Average NEES:* per epoch, $\bar\epsilon=\frac1N\sum_i e_i^TP_i^{-1}e_i$, tested against the two-sided 95 % bounds
+  $[\chi^2_{dN}(0.025)/N,\ \chi^2_{dN}(0.975)/N]$.
+- *NIS:* the mean over all accepted and rejected GNSS position updates; expected value 3.
+- *Coverage:* the 2-D horizontal Mahalanobis distance against $k=1$ (39.35 %), $k=2$ (86.47 %) and $\chi^2_2(0.95)$.
+  Wilson intervals understate the true width here, because the epochs are serially correlated.
+
+*Tuning.* Filter parameters were chosen on train seeds 0–29 only (`config.TUNING_SEEDS`):
+$k_a=6$, $k_g=3$, $k_{acc}=1$, $\rho=0.95$, $\sigma_{v,GNSS}=0.2$ m/s, $\sigma_{ba}=0.01$ m/s², NHC 0.05 m/s.
+
+*Measured, SIMULATION.* N = 50 seeds × 5 scenarios, 60 s blackout, matched noise model:
+
+| Quantity | Aided | DR | Expected |
+|---|---|---|---|
+| Position ANEES / dof | 1.066 | 1.033 | 1 (bounds 0.901–1.104) |
+| 15-state navigation ANEES / dof | 0.916 | 1.025 | 1 |
+| Coverage, k = 1 | 0.373 | 0.440 | 0.3935 |
+| Coverage, k = 2 | 0.871 | 0.889 | 0.8647 |
+| Coverage, 95 % | 0.947 | 0.965 | 0.95 |
+
+GNSS position NIS averaged 3.24 (expected 3), and GNSS velocity NIS 2.21 (expected 2). Mean end-of-outage
+horizontal error was 6.97 m.
+
+In the mismatch world (simulator noise ±50 %, 20 seeds × 5 scenarios), position ANEES / dof was 1.075 aided and
+1.176 DR, and DR 95 % coverage was 0.961. Run-level outliers remain: on some seeds the DR position NEES / dof is
+2–5, mostly in forest, driven by unmodelled scale-factor and vibration interactions. Results are produced by
+`pytest -m slow tests/test_consistency.py`.
 
 ## §12 Portability and numerical parity
 

@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from abraxas.config import SCENARIOS, AbraxasConfig, default_config, make_rng, streams
+from abraxas.config import SCENARIOS, SIM_STREAMS, AbraxasConfig, default_config, make_rng, streams
 from abraxas.sim.trajectory import RouteBuilder, Trajectory
 
 FEATURE_MIN_S = 130.0
@@ -338,7 +338,8 @@ def build_route(scenario: str, seed: int, cfg: AbraxasConfig | None = None,
     if scenario not in _FEATURES:
         raise ValueError(f"unknown scenario {scenario!r}; choose from {SCENARIOS}")
     cfg = cfg or default_config()
-    rng = rng if rng is not None else make_rng(seed)
+    if rng is None:  # same stream simulate() uses, so build_route(s, k) is the route of simulate(s, k)
+        rng = streams(make_rng(seed, scenario), SIM_STREAMS)["route"]
     st = streams(rng, ("route", "map", "anchor"))
     r = st["route"]
     rb = RouteBuilder(psi0=r.uniform(-np.pi, np.pi), v0=0.0, a_lat_max=cfg.sim.a_lat_max_mps2,

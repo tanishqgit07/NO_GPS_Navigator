@@ -9,8 +9,8 @@ from typing import Any
 
 import numpy as np
 
-from abraxas.config import AbraxasConfig, config_hash, default_config, make_rng, streams
-from abraxas.frames import LocalTangentPlane
+from abraxas.config import SIM_STREAMS, AbraxasConfig, config_hash, default_config, make_rng, streams
+from abraxas.frames import G_N, LocalTangentPlane
 from abraxas.sim.outage import GnssState, Timeline, controlled_outage, schedule_from_tags
 from abraxas.sim.road_network import RoadNetwork, Route, build_route
 from abraxas.sim.sensor_model import generate_gnss, generate_imu, ideal_body, sample_mount
@@ -94,8 +94,7 @@ def simulate(scenario: str, seed: int, cfg: AbraxasConfig | None = None, outage:
              outage_len: float | None = None, mismatch: bool = False) -> tuple[SimDataset, Route]:
     """Simulate one route.  ``outage``: ``natural`` (from tags) or ``controlled`` (exact length at feature start)."""
     cfg = cfg or default_config()
-    rng = make_rng(seed)
-    st = streams(rng, ("route", "mount", "imu", "gnss", "outage", "gnss_grid", "mismatch"))
+    st = streams(make_rng(seed, scenario), SIM_STREAMS)
     route = build_route(scenario, seed, cfg, rng=st["route"])
     sim_cfg = perturb_noise(cfg, st["mismatch"], cfg.eval.mismatch_factor) if mismatch else cfg
     C_db = sample_mount(st["mount"], cfg.mount)
@@ -134,6 +133,8 @@ def simulate(scenario: str, seed: int, cfg: AbraxasConfig | None = None, outage:
         # effective sensor errors (bias + scale x ideal signal): the quantity the filter's bias states observe
         "true_ba_eff_d": imu.ba_d + imu.S_a * f_ideal_d, "true_bg_eff_d": imu.bg_d + imu.S_g * w_ideal_d,
         "true_Sa": np.asarray(imu.S_a), "true_Sg": np.asarray(imu.S_g),
+        # bias + scale x gravity reaction (persistent): the part an accelerometer-bias state can track
+        "true_ba_grav_d": imu.ba_d + imu.S_a * np.einsum("nji,j->ni", truth.C_bn @ C_db, -G_N),
         "t_gnss": gnss.t, "lat": gnss.lat, "lon": gnss.lon, "h": gnss.h, "acc_h": gnss.acc_h, "acc_v": gnss.acc_v,
         "gnss_speed": gnss.speed, "gnss_course": gnss.course, "gnss_err_enu": gnss.err_enu,
         "gnss_state": gnss.state.astype(np.int8),
