@@ -15,6 +15,52 @@ mount estimation) through JNI (`cpp/src/jni_bridge.cpp`, library `libabraxas_jni
   (`ImuResampler`), because the engine integrates with a fixed dt. Rates are measured and shown. There is no
   INTERNET permission, and nothing leaves the phone.
 
+## Demo screen
+
+One screen, dark theme (colors from the web HUD in `abraxas/io/static/dashboard.html`):
+
+- **Track view** (`TrackView`, plain Canvas): estimated ENU track (blue, amber underlay while GNSS-DENIED), GNSS
+  fixes (green dots; hollow = withheld from the engine), the current 95 % confidence ellipse (from `P_pos`,
+  k = sqrt(chi2_2(0.95)) = 2.448), follow camera that zooms to keep the last 20 s and the ellipse in view, scale bar,
+  north arrow (north is up).
+- **Mode badge**: INIT grey, GNSS-AIDED green, GNSS-DENIED (DR) amber, RECOVERING blue. Readouts: speed, heading,
+  1-sigma horizontal (largest axis), time in the current DR stretch.
+- **SIMULATION**: "Run replay self-test" (PASS/FAIL text as before) and "Play SIMULATION 1x / 10x", which runs the
+  same golden trace (synthetic urban canyon, outage 40-70 s) and plays it on the track view, labelled SIMULATION.
+- **LIVE**, labelled "LIVE: reference is phone GNSS, not ground truth". "Simulate GNSS blackout" keeps receiving
+  phone fixes but withholds them from the engine. While it is on, each withheld fix is compared with the DR
+  estimate (moved to the fix time with its velocity, gap clamped to 2 s) and the banner shows "error vs phone GNSS
+  (not ground truth)": now and max for the window. This is not a ground-truth error; phone GNSS itself is off by
+  metres.
+- **Session CSV**: every LIVE session is written to
+  `Android/data/org.abraxas.dr/files/sessions/session_<date>.csv` (5 Hz `est` rows: mode, lat/lon/h, ENU, velocity,
+  heading, sigma_h, horizontal P; `fix` rows: raw phone fix, `withheld` flag, `err_vs_phone_m`). "Share session CSV"
+  sends the newest file through the Android share sheet (own read-only `SessionFileProvider`, no AndroidX, no
+  INTERNET permission).
+- The screen stays on during LIVE; the foreground notification stays. The track lives in the process (survives
+  rotation); after process death the service is gone too and the CSV on disk is what remains.
+
+![SIMULATION playback during the 40-70 s outage](../docs/figures/android_replay_simulation.png)
+![LIVE blackout on the emulator with mock fixes](../docs/figures/android_live_blackout_emulator.png)
+
+The second picture is the emulator with `adb emu geo fix` mock fixes and a static emulated IMU: the engine never
+leaves INIT (no motion to align heading), so the estimate stays put while the withheld fixes move on, and the
+"error" is just the distance driven by the mock. It shows the UI path, not DR accuracy.
+
+## How to demo in a car (passenger operates the phone)
+
+1. Mount the phone firmly (cradle, not loose on a seat). Driver drives; the passenger handles the phone.
+2. Open the app, tap **Play 10x** once to show the SIMULATION run (outage 40-70 s, ellipse grows, then RECOVERING).
+3. Tap **Start LIVE**, grant precise location and notifications. Keep the car still for ~10 s.
+4. Drive with a few speed changes on a straight road until the badge turns **GNSS-AIDED** green.
+5. On a straight or gently curving road, tap **Simulate GNSS blackout**. The badge turns **GNSS-DENIED** amber,
+   hollow green dots show where the phone says you are, the blue track is DR, the ellipse grows, and the banner
+   counts the error vs phone GNSS.
+6. After **60 s**, tap the button again to release. Watch **RECOVERING** blue, then **GNSS-AIDED** green.
+7. Drive a minute aided, then do a second **60 s** blackout (ideally with a turn in it) and release.
+8. Tap **Stop LIVE**, then **Share session CSV** to send the file to a laptop (Quick Share, Drive, mail).
+   Say clearly that the error is against phone GNSS, not ground truth.
+
 ## Versions
 
 AGP 8.7.3, Gradle 8.10.2 (wrapper), Kotlin 1.9.24, JDK 17, compileSdk/targetSdk 35, minSdk 26,
@@ -65,6 +111,8 @@ but no ARM device or ARM emulator image was available on the build machine.
 
 ## Limitations
 
+- **Blackout error is against phone GNSS.** The "error vs phone GNSS" includes the phone fix error and the
+  time alignment; it is a demo indicator, not a ground-truth accuracy figure.
 - **LIVE accuracy is unverified.** Its reference is the phone's own GNSS, so LIVE numbers are not
   ground-truth errors.
 - **Only rung 2 runs on the phone.** The learned speed model (rung 3) is Python-only.
