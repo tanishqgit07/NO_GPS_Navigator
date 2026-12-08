@@ -65,6 +65,23 @@ def _cmd_train(a: argparse.Namespace) -> int:
         print(f"error: {e}. Run `abraxas train --build-only` (or add --build).", file=sys.stderr)
         return 2
     print(json.dumps(meta["summary"], indent=1))
+    if a.final:
+        print(f"wrote {T.export_eval(meta, Path(a.exp) / 'ml_eval.json', cfg)} (SIMULATION)")
+    return 0
+
+
+def _cmd_ablate(a: argparse.Namespace) -> int:
+    from abraxas.eval.ablation import AblationError, run_ablation
+    from abraxas.ml.train import LeakageError
+
+    rungs = tuple(int(x) for x in a.rungs.split(","))
+    worlds = tuple(a.worlds.split(","))
+    try:
+        p, s = run_ablation(a.out, a.model, rungs=rungs, worlds=worlds, workers=a.workers, quick=a.quick)
+    except (AblationError, LeakageError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    print(f"wrote {p} and {s} (SIMULATION)")
     return 0
 
 
@@ -93,9 +110,19 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--build", action="store_true", help="(re)build the datasets before training")
     sp.add_argument("--build-only", action="store_true", help="only build the train/val/test datasets")
     sp.add_argument("--final", action="store_true", help="also evaluate once on the test split")
+    sp.add_argument("--exp", default="experiments", help="where --final writes ml_eval.json (committed)")
     sp.set_defaults(func=_cmd_train)
 
-    for name, milestone in [("ablate", "4.4"), ("report", "4.5"), ("stream", "5.2")]:
+    sp = sub.add_parser("ablate", help="five-rung ablation ladder over the test split (SIMULATION)")
+    sp.add_argument("--workers", type=int, default=None)
+    sp.add_argument("--quick", action="store_true", help="1 scenario x 1 outage x 2 seeds")
+    sp.add_argument("--rungs", default="0,1,2,3,4")
+    sp.add_argument("--worlds", default="matched,mismatch")
+    sp.add_argument("--model", default="models/speed_q.npz")
+    sp.add_argument("--out", default="experiments")
+    sp.set_defaults(func=_cmd_ablate)
+
+    for name, milestone in [("report", "4.5"), ("stream", "5.2")]:
         sp = sub.add_parser(name)
         sp.set_defaults(func=_not_implemented(milestone))
     return p
