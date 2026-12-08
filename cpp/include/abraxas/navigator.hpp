@@ -1,5 +1,6 @@
 // Causal INS/GNSS navigator: alignment, ESKF, GNSS updates, ZUPT/ZARU/NHC, online mount and the incremental
-// stream driver (port of abraxas/nav/navigator.py, MATH.md §6–§8). ML speed aiding and map matching are not ported.
+// stream driver (port of abraxas/nav/navigator.py, MATH.md §6–§8). The ML speed aider (ml_gate.hpp) plugs in through
+// the tick hook and the causal feature extractor kept here; map matching is not ported.
 //
 // The navigator consumes only what a phone provides (device-frame IMU at a fixed rate, GNSS fixes with reported
 // accuracy). All buffers are fixed-capacity members: nothing is allocated per sample.
@@ -14,6 +15,7 @@
 #include "abraxas/constraints.hpp"
 #include "abraxas/eskf.hpp"
 #include "abraxas/ins.hpp"
+#include "abraxas/ml_features.hpp"
 #include "abraxas/mount.hpp"
 #include "abraxas/types.hpp"
 
@@ -38,9 +40,11 @@ struct NavOptions {
   bool gnss_velocity = true;
   bool estimate_biases = true;
   bool gnss_aiding = true;
+  bool features = false;  // keep the causal ML feature extractor fed with every IMU sample (rung 3)
 };
 
-// FusionFlags.rung(k) for the ported rungs 0-2 (rung 3/4 need ML / map matching, Python-only).
+// FusionFlags.rung(k).nav_options() for rungs 0-3 (rung 3 = rung 2 + ML features; the ML aider itself is attached
+// by the engine). Rung 4 needs map matching, Python-only.
 inline bool nav_options_for_rung(int k, NavOptions& o) {
   o = NavOptions{};
   if (k == 0) {
@@ -54,7 +58,8 @@ inline bool nav_options_for_rung(int k, NavOptions& o) {
     o.mount = MountSource::Nominal;
     return true;
   }
-  return k == 2;
+  o.features = k == 3;
+  return k == 2 || k == 3;
 }
 
 struct NavUpdate {  // one entry of the Python NavLog.updates list
@@ -172,6 +177,7 @@ class Navigator {
 
   using RecordFn = void (*)(void* ctx, const Navigator& nav);
   using UpdateFn = void (*)(void* ctx, const NavUpdate& u);
+  using TickFn = void (*)(void* ctx, Navigator& nav);  // Python Navigator.hooks: after the constraints, before record
 
   NavConfig cfg;
   NavOptions opts;
@@ -195,6 +201,9 @@ class Navigator {
   RecordFn on_record = nullptr;
   UpdateFn on_update = nullptr;
   void* cb_ctx = nullptr;
+  TickFn on_tick = nullptr;
+  void* tick_ctx = nullptr;
+  MlFeatureExtractor features;  // fed only when opts.features
 
   Navigator(const NavConfig& c, const NavOptions& o)
       : cfg(c),
@@ -250,6 +259,43 @@ class Navigator {
     double sig;
     return external_mount(C, sig);
   }
+
+  // Python mount_snapshot() before its (C, ok) pair is collapsed: returns whether any mount matrix exists and sets
+  // ``ok`` to whether it is usable. The ML aider down-weights on an existing but unconverged mount.
+  bool mount_snapshot_ml(Mat3& C, bool& ok) const {
+    if (has_eskf && eskf.has_C_db) {
+      C = eskf.C_db;
+      ok = true;
+      return true;
+    }
+    if (opts.mount != MountSource::Estimate) {
+      double sig;
+      ok = external_mount(C, sig);
+      return true;
+    }
+    bool conv = false;
+    const bool have = mount.best(C, conv);
+    ok = conv && have;
+    return have;
+  }
+
+  // Causal navigator state for the ML features (Navigator.context()).
+  MlContext ml_context() const {
+    MlContext c;
+    const double since = t - last_gnss_accept_t;
+    c.t_since_gnss_loss_s = pymin(since, mlc::t_since_loss_cap_s);
+    c.last_gnss_speed_mps = last_accept_speed_;
+    c.zupt_active = det.stationary;
+    bool ok = false;
+    c.has_C_db = mount_snapshot_ml(c.C_db, ok);
+    c.mount_ok = ok;
+    return c;
+  }
+
+  double last_accept_speed() const { return last_accept_speed_; }
+
+  // Report an update applied by a hook (Python nav._log).
+  void log_update(const UpdateResult& r) { log(r); }
 
   // ------------------------------------------------------------------------------------- alignment
   void align_imu(const Vec3* f, const Vec3* w, std::size_t n_samples) {
@@ -364,8 +410,13 @@ class Navigator {
   }
 
   // ------------------------------------------------------------------------------------- main steps
-  // Samples f[0..N] (f[0] = last sample of the previous block).
-  void imu_block(const Vec3* f, const Vec3* w, std::size_t n_samples, double t_end) {
+  // Samples f[0..N] (f[0] = last sample of the previous block); ``ts``: times of f[1..N] (default: the dt grid).
+  void imu_block(const Vec3* f, const Vec3* w, std::size_t n_samples, double t_end, const double* ts = nullptr) {
+    if (opts.features) {
+      const std::size_t nn = n_samples > 0 ? n_samples - 1 : 0;
+      for (std::size_t i = 0; i < nn; ++i)
+        features.push(ts ? ts[i] : t_end - static_cast<double>(nn - 1 - i) * dt, f[1 + i], w[1 + i]);
+    }
     const bool has_speed = has_last_speed_ && (t_end - last_fix_t_ < 1.5);
     const std::size_t n_new = n_samples > 0 ? n_samples - 1 : 0;
     const bool stationary = det.update(f + 1, w + 1, n_new, has_speed, last_speed_);
@@ -689,7 +740,7 @@ class Navigator {
 
   void block(long b, const GnssFix* fixes, std::size_t nf, bool is_last) {
     const std::size_t r = static_cast<std::size_t>(b - k0_);
-    imu_block(bf_, bw_, r + 1, bt_[r]);
+    imu_block(bf_, bw_, r + 1, bt_[r], bt_ + 1);
     for (std::size_t i = 0; i < nlate_; ++i) {  // extrapolated by the filter velocity; R inflated by (|v| lag)^2
       const double lag = bt_[r] - late_[i].t;
       const double sp = has_eskf ? norm3(eskf.x.v) : 0.0;
@@ -710,6 +761,7 @@ class Navigator {
     const Vec3* tail = whist_ + (nh - ntail);
     if (b >= next_tick_ || is_last) {
       constraints_tick(tail, ntail);
+      if (on_tick) on_tick(tick_ctx, *this);
       record();
       next_tick_ = b + static_cast<long>(tick_n_);
     }

@@ -102,6 +102,23 @@ inline constexpr double fusion_output_rate_hz = 0x1.4000000000000p+3;  // 10.0
 inline constexpr double fusion_late_max_s = 0x1.999999999999ap-3;  // 0.2
 inline constexpr bool fusion_recovery = true;
 
+// [ml]
+inline constexpr double ml_windows_s[3] = {0x1.0000000000000p-1, 0x1.0000000000000p+0, 0x1.0000000000000p+1};  // (0.5, 1.0, 2.0)
+inline constexpr double ml_stride_s = 0x1.999999999999ap-4;  // 0.1
+inline constexpr double ml_quantiles[3] = {0x1.999999999999ap-4, 0x1.0000000000000p-1, 0x1.ccccccccccccdp-1};  // (0.1, 0.5, 0.9)
+inline constexpr int ml_n_estimators = 200;
+inline constexpr double ml_learning_rate = 0x1.999999999999ap-5;  // 0.05
+inline constexpr int ml_max_depth = 3;
+inline constexpr double ml_subsample = 0x1.999999999999ap-1;  // 0.8
+inline constexpr int ml_min_samples_leaf = 20;
+inline constexpr double ml_spread_reject_mps = 0x1.0000000000000p+3;  // 8.0
+inline constexpr double ml_spread_downweight_mps = 0x1.0000000000000p+2;  // 4.0
+inline constexpr double ml_k_downweight = 0x1.0000000000000p+2;  // 4.0
+inline constexpr double ml_r_inflation = 0x1.0000000000000p+2;  // 4.0
+inline constexpr double ml_rate_hz = 0x1.0000000000000p+0;  // 1.0
+inline constexpr bool ml_enabled = true;
+inline constexpr int ml_max_train_rows = 40000;
+
 // [class and module constants]
 inline constexpr double gravity_up_mps2 = 0x1.39d013a92a305p+3;  // 9.80665
 inline constexpr double acc68 = 0x1.827525460aa65p+0;  // 1.5096

@@ -1,0 +1,57 @@
+{
+ "anchor_lat_lon_h": [
+  "0x1.4aa518b9ec167p+4",
+  "0x1.3840b62524fddp+6",
+  "0x1.0e15d5d584e81p+9"
+ ],
+ "config_hash": "da20de599357cf4fcfde5ddd542fffecca1a46a2e32bc1314f84ac02d506053d",
+ "dt": "0x1.47ae147ae147bp-7",
+ "feature_version": "2",
+ "imu_rate_hz": 100.0,
+ "inputs": "../imu.csv and ../gnss.csv (the rung-2 golden stream)",
+ "jitter_samples": 1500,
+ "jitter_stride": 100,
+ "label": "SIMULATION",
+ "ml_decisions": {
+  "accept": 28,
+  "downweight": 1,
+  "reject": 0
+ },
+ "model": {
+  "abxm_bytes": 24879,
+  "abxm_fnv1a64": "dddeb379912c20d7",
+  "cqr_q": 0.15,
+  "n_nodes": 853,
+  "params": {
+   "learning_rate": 0.1,
+   "max_depth": 3,
+   "min_samples_leaf": 10,
+   "n_estimators": 25,
+   "subsample": 0.8
+  },
+  "what": "golden test fixture fitted on this stream only; not the production model"
+ },
+ "n_feature_rows": 78,
+ "n_gnss": 50,
+ "n_imu": 8000,
+ "n_jitter_rows": 13,
+ "n_ml": 29,
+ "n_records": 800,
+ "push_order": "fixes with t_fix < t_k are pushed before IMU sample k; one IMU sample per push",
+ "reference_source_sha256": "10ceef057b1c1f2fc34a037c12acc1ae7e71ceb799a5d57b7dfc1196dc477e34",
+ "rung": 3,
+ "seed": 7,
+ "state_every_records": 10,
+ "tolerances": {
+  "P_rel": 1e-09,
+  "atol": 1e-12,
+  "feature_atol": 1e-12,
+  "feature_rel": 1e-09,
+  "gate_decisions": "identical",
+  "ml_decisions": "identical",
+  "ml_q_rel": 1e-09,
+  "modes": "identical",
+  "prediction": "identical (given the Python feature row)",
+  "state_rel": 1e-09
+ }
+}

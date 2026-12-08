@@ -93,12 +93,23 @@ struct FusionConfig {
   bool recovery = cfg::fusion_recovery;
 };
 
+// ML speed pseudo-measurement gate (abraxas/ml/gate.py); the training-only fields are not mirrored.
+struct MlConfig {
+  double spread_reject_mps = cfg::ml_spread_reject_mps;
+  double spread_downweight_mps = cfg::ml_spread_downweight_mps;
+  double k_downweight = cfg::ml_k_downweight;
+  double r_inflation = cfg::ml_r_inflation;
+  double rate_hz = cfg::ml_rate_hz;
+  bool enabled = cfg::ml_enabled;
+};
+
 struct NavConfig {
   double imu_rate_hz = cfg::sim_imu_rate_hz;
   EskfConfig eskf{};
   ConstraintConfig constraints{};
   MountEstConfig mount_est{};
   FusionConfig fusion{};
+  MlConfig ml{};
 };
 
 }  // namespace abraxas

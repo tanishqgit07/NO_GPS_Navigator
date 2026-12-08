@@ -37,5 +37,10 @@
             android:authorities="org.abraxas.dr.sessions"
             android:exported="false"
             android:grantUriPermissions="true" />
+        <!-- Loads the ML speed model asset (if packaged) before any engine is created; no data, not exported. -->
+        <provider
+            android:name=".MlModelInitProvider"
+            android:authorities="${applicationId}.mlmodel"
+            android:exported="false" />
     </application>
 </manifest>

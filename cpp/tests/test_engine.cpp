@@ -29,8 +29,16 @@ TEST(jni03_bad_params_rejected) {
   p[P_VERSION] = 99;
   CHECK(e.configure(p, N_PARAMS) == Status::BadInput);
   default_params(p);
-  p[P_RUNG] = 3;  // ML rung is Python-only
+  p[P_RUNG] = 4;  // map matching is Python-only
   CHECK(e.configure(p, N_PARAMS) == Status::BadInput);
+  p[P_RUNG] = 3;  // ML speed: ok without a model (runs as rung 2, ML off)
+  CHECK(e.configure(p, N_PARAMS) == Status::Ok);
+  CHECK(e.ml_status() == ML_OFF_NO_MODEL);
+  p[P_ML_OFF] = 2;
+  CHECK(e.configure(p, N_PARAMS) == Status::BadInput);
+  p[P_ML_OFF] = 1;
+  CHECK(e.configure(p, N_PARAMS) == Status::Ok);
+  CHECK(e.ml_status() == ML_OFF_FLAG);
   default_params(p);
   p[P_MOUNT_SOURCE] = 2;
   p[P_MOUNT_SIGMA_DEG] = 1.0;  // C_db all zero: not a rotation
@@ -46,7 +54,7 @@ TEST(jni04_state_layout_is_contiguous_and_complete) {
   CHECK(S_PE + 3 == S_VE && S_VE + 3 == S_HEADING && S_HEADING + 1 == S_PPOS && S_PPOS + 9 == S_MODE);
   CHECK(S_MODE + 1 == S_BA && S_BA + 3 == S_BG && S_BG + 3 == S_SIGMA_H && S_SIGMA_H + 1 == S_RECORDS);
   CHECK(S_RECORDS + 1 == S_MOUNT_OK && S_MOUNT_OK + 1 == N_STATE && N_STATE == 30);
-  CHECK(P_CDB0 + 9 == P_MOUNT_SIGMA_DEG && P_RESERVED + 1 == N_PARAMS);
+  CHECK(P_CDB0 + 9 == P_MOUNT_SIGMA_DEG && P_ML_OFF + 1 == N_PARAMS);
   static Engine e;
   double p[N_PARAMS];
   default_params(p);

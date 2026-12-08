@@ -30,6 +30,18 @@ object JniBridge {
     external fun nativeGetState(h: Long, out: DoubleArray): Int
     external fun nativeGetDiag(h: Long, out: DoubleArray): Int
 
+    /**
+     * ML speed model (ABXM asset bytes, `python -m abraxas export-model-asset`) for every engine created afterwards;
+     * null clears it. Returns an [EngineLayout] MODEL_* code: anything but MODEL_OK leaves ML off (rung 3 = rung 2).
+     */
+    external fun nativeLoadModel(bytes: ByteArray?): Int
+
+    /** Replaces the model of one engine (replay / tests). Returns a MODEL_* code, or R_INVALID_HANDLE. */
+    external fun nativeSetModel(h: Long, bytes: ByteArray?): Int
+
+    /** ML speed aider status, counts and last prediction; layout [EngineLayout] M_*, size N_ML. */
+    external fun nativeGetMl(h: Long, out: DoubleArray): Int
+
     /** JNI-06 check only: forces a C++ exception inside the engine; must surface as IllegalStateException. */
     external fun nativeForceError(h: Long): Int
     external fun nativeDestroy(h: Long): Int

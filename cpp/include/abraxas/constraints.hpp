@@ -43,7 +43,8 @@ class StationaryDetector {
     }
     if (count_ < n_win || n == 0) return stationary;
     // window in insertion order (oldest first), as the Python deque
-    double fw[kMaxWin], ww[kMaxWin];
+    double* fw = fw_;  // member scratch: no per-tick stack arrays (and no false maybe-uninitialized under GCC)
+    double* ww = ww_;
     for (std::size_t i = 0; i < n_win; ++i) {
       const std::size_t j = (head_ + i) % n_win;
       fw[i] = fn_[j];
@@ -112,6 +113,8 @@ class StationaryDetector {
  private:
   double fn_[kMaxWin] = {};
   double wn_[kMaxWin] = {};
+  double fw_[kMaxWin] = {};  // window scratch of update()
+  double ww_[kMaxWin] = {};
   std::size_t head_ = 0;   // next write slot == oldest element once full
   std::size_t count_ = 0;
   Vec3 ref_sum_{};

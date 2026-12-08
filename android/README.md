@@ -77,6 +77,13 @@ cd android
 
 `local.properties` (gitignored) needs `sdk.dir=C:/Android/sdk`, or set ANDROID_HOME.
 
+ML speed model (rung 3): the Gradle task `modelAsset` packages `models/speed_q.abxm` as `assets/ml/speed_q.abxm`.
+Create it with `python -m abraxas export-model-asset` after training, or pass `-Pabraxas.python=<python with
+abraxas>` and Gradle exports it from `models/speed_q.npz`. Without a model the APK still builds; the engine then
+reports "ML: off (no model)" through `nativeGetMl` and runs exactly as rung 2. APK size (debug, both ABIs): 2.35 MB
+before the ML port, 2.78 MB with the ML code and the rung-3 replay set, 3.10 MB with the 708 kB model asset
+(321 kB compressed).
+
 ## Measured replay parity per ABI
 
 The tolerance is rel 1e-9 plus abs 1e-12 (from `tests/golden/manifest.json`). There are 80 checkpoints at 1 Hz.
@@ -85,6 +92,11 @@ The tolerance is rel 1e-9 plus abs 1e-12 (from `tests/golden/manifest.json`). Th
 |---|---|---|---|---|---|---|---|---|
 | x86_64 | emulator, API 35, 2026-12-08 | PASS 80/80, 0 mode mismatches | 3.6e-15 | 9.3e-10 (rel 1.8e-12) | 2.0e-12 (rel 2.5e-11) | 1.7e-13 deg | 9.7e-12 | 7.8e-15 |
 | arm64-v8a | not measured yet | press "Run replay self-test" on a phone and record it here | | | | | | |
+| x86_64, rung 3 | emulator, API 35, 2026-12-08 | PASS 80/80, 29/29 ML decisions identical | 3.6e-15 | 9.3e-10 | 3.2e-12 | 3.4e-13 deg | 3.3e-12 | 7.4e-15 |
+
+The rung-3 row (`MlReplayParityTest`, golden model from `tests/golden/ml`) also compares every ML prediction:
+q10/q50/q90, sigma and NIS within rel 2.0e-12. With the production model on the same stream (SIMULATION, no
+reference): 29 predictions, 21 accepted, 8 down-weighted.
 
 The table gives max absolute differences, with relative differences where they are informative. The x86_64
 row was produced by `ReplayParityTest` (logcat tag `AbraxasParity`). The arm64 library is built and packaged,
@@ -115,7 +127,8 @@ but no ARM device or ARM emulator image was available on the build machine.
   time alignment; it is a demo indicator, not a ground-truth accuracy figure.
 - **LIVE accuracy is unverified.** Its reference is the phone's own GNSS, so LIVE numbers are not
   ground-truth errors.
-- **Only rung 2 runs on the phone.** The learned speed model (rung 3) is Python-only.
+- **The ML model is trained on SIMULATION data.** Rung 3 runs on the phone when the model asset is packaged, but its
+  speed predictions have not been validated on real drives.
 - **Tilted mounts converge slowly.** The online mount estimate needs stops and straight-line accelerations.
   Until it converges, NHC stays off (`mount ok false`).
 - **Phone GNSS can be noisy or late.** The engine gates fixes with a chi-square test, adapts R, and handles

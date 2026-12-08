@@ -33,6 +33,7 @@ class LayoutConstantsTest {
         val p = EngineLayout.defaultParams()
         assertEquals(EngineLayout.N_PARAMS, p.size)
         assertEquals(EngineLayout.PARAMS_VERSION.toDouble(), p[EngineLayout.P_VERSION], 0.0)
-        assertEquals(2.0, p[EngineLayout.P_RUNG], 0.0)
+        assertEquals(3.0, p[EngineLayout.P_RUNG], 0.0)  // rung 3: ML speed when a model is loaded, else rung 2
+        assertEquals(0.0, p[EngineLayout.P_ML_OFF], 0.0)
     }
 }

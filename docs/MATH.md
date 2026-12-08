@@ -395,8 +395,9 @@ INS (§6), the 20-state ESKF (15 navigation + 3 GNSS-error Gauss-Markov + 2 moun
 Taylor discretization, Joseph update, χ² gate, consider-bias gain and error reset (§7), ZUPT/ZARU/adaptive NHC, the
 stationary detector and the online mount estimator (§8), the GNSS aiding policy (adaptive R, RECOVERING schedule,
 reject-reset, late fixes), levelling + in-motion heading alignment, and the incremental 10 Hz stream driver. Together
-they reproduce `FusionEngine` for `FusionFlags.rung(0..2)`. ML speed aiding (§10) and map matching (§9) stay
-Python-only. `nearest_rotation` uses Newton's polar iteration instead of an SVD; every caller passes a matrix with
+they reproduce `FusionEngine` for `FusionFlags.rung(0..3)`: the ML speed pseudo-measurement of §10 (feature
+extractor, quantile-tree inference, gate) is ported too (`ml_features.hpp`, `ml_model.hpp`, `ml_gate.hpp`, see "ML
+stage" below). Map matching (§9) stays Python-only. `nearest_rotation` uses Newton's polar iteration instead of an SVD; every caller passes a matrix with
 orthonormal rows, where both give the same rotation to rounding. Builds use `-ffp-contract=off -fno-fast-math`, and
 NumPy's pairwise summation is reproduced where a window sum feeds a threshold (stationary detector).
 
@@ -430,3 +431,33 @@ The largest relative differences come from entries that pass through zero (a cro
 component); absolute differences stay at the 10⁻¹² level. Perturbing one Jacobian entry by 10⁻⁶ (PAR-04 build)
 fails with relative differences up to 3·10⁻⁴. Bit identity is not claimed across platforms (libm `sin`/`exp`, BLAS
 summation order on the Python side). Per-ABI device numbers are recorded in `android/README.md` (x86_64 emulator, API 35: PASS on all 80 checkpoints, largest relative difference 2.5e-11, in p,v; arm64-v8a not yet measured on hardware).
+
+**ML stage (rung 3).** The model reaches C++ as an ABXM asset (`python -m abraxas export-model-asset`: flat
+little-endian trees, feature version, FNV-1a hash of the 67 feature names, FNV-1a checksum); the reader refuses any
+mismatch and rung 3 then runs exactly as rung 2 ("ML: off"). The production model is never committed, so
+`tests/golden/ml` holds a *golden model* fitted on the golden stream only (25 trees of depth 3 per quantile, a test
+fixture without accuracy claims), the feature rows it is evaluated on (1 Hz, plus 13 rows of the same IMU with
+timestamps jittered by up to ±2 ms, which takes the resampling path) and a full rung-3 run with every ML decision.
+The time and |f|, |ω| statistics replicate NumPy's pairwise summation and `numpy.interp` and are bit-identical. The
+spectrum cannot be: NumPy removes the line with a BLAS projector and transforms with pocketfft, C++ uses the
+closed-form line fit and a direct real DFT on an exact twiddle table (N = 100, 200). Tolerance: rel 10⁻⁹ + abs
+10⁻¹² per feature. Predictions given the same feature row must be identical (float32 input rounding, stage-order
+accumulation); a C++ feature row could only change a prediction if a rounding difference crossed a float32
+rounding boundary.
+
+| Quantity (host as above, `test_ml`) | max abs diff | max rel diff |
+|---|---|---|
+| features: \|f\|, \|ω\|, jerk statistics, context (78 rows) | 0 | 0 |
+| features: band powers, f_dom, f_cent | 2.5e-13 | 5.5e-13 |
+| features: peak frequency / peak-to-median ratio | 8.1e-11 | 5.0e-13 |
+| features: body-frame means / std (mount) | 4.4e-16 | 7.4e-14 |
+| features: jittered-timestamp rows (all 67) | 8.4e-11 | 1.1e-12 |
+| model raw quantiles and calibrated interval (Python rows and C++ rows) | 0 | 0 |
+| rung 3: 29 ML predictions q10/q50/q90 | 0 | 0 |
+| rung 3: ML sigma, NIS | 8.6e-14 | 2.0e-12 |
+| rung 3: filter state (1 Hz) / P diagonal | 3.9e-12 / 4.5e-12 | 2.9e-12 / 3.6e-12 |
+| rung 3: 800 records, 566 updates (29 `ml_speed`), 29 ML decisions (28 accept, 1 down-weight) | identical | identical |
+
+On the x86_64 emulator (API 35) the rung-3 replay passes 80/80 checkpoints and 29/29 ML decisions with the same
+maxima (ML q, sigma, NIS rel 2.0e-12). The golden ML files may differ in the last bits when regenerated on another
+platform (libm, BLAS and the scikit-learn fit), like the rung-2 set.

@@ -12,6 +12,8 @@ interface ReplayApi {
     fun finish(h: Long): Int
     fun getState(h: Long, out: DoubleArray): Int
     fun destroy(h: Long): Int
+    fun setModel(h: Long, bytes: ByteArray?): Int = EngineLayout.MODEL_NONE
+    fun getMl(h: Long, out: DoubleArray): Int = EngineLayout.R_INVALID_HANDLE
 
     object Native : ReplayApi {
         override fun create(params: DoubleArray) = JniBridge.nativeCreate(params)
@@ -22,6 +24,8 @@ interface ReplayApi {
         override fun finish(h: Long) = JniBridge.nativeFinish(h)
         override fun getState(h: Long, out: DoubleArray) = JniBridge.nativeGetState(h, out)
         override fun destroy(h: Long) = JniBridge.nativeDestroy(h)
+        override fun setModel(h: Long, bytes: ByteArray?) = JniBridge.nativeSetModel(h, bytes)
+        override fun getMl(h: Long, out: DoubleArray) = JniBridge.nativeGetMl(h, out)
     }
 }
 
@@ -58,10 +62,14 @@ class ReplayResult(
     val badStatus: Int,
     val elapsedMs: Long,
     val finalState: DoubleArray,
+    val mlCompared: Int = 0,
+    val mlExpected: Int = 0,
+    val mlMismatches: Int = 0,
 ) {
     fun summary(): String = buildString {
         append(if (pass) "PASS" else "FAIL")
         append("  rows %d/%d  mode mismatches %d  bad status %d  %d ms\n".format(comparedRows, expectedRows, modeMismatches, badStatus, elapsedMs))
+        if (mlExpected > 0) append("  ML predictions %d/%d  decision mismatches %d\n".format(mlCompared, mlExpected, mlMismatches))
         groups.forEach { append(it).append('\n') }
     }
 }
@@ -69,9 +77,10 @@ class ReplayResult(
 /**
  * Streams the golden trace through the native engine in the same event order as the Python reference (fixes with
  * t_fix < t_k before IMU sample k, one sample per call) and compares every 1 Hz checkpoint (PAR-03 on the device).
+ * For the rung-3 trace pass its golden [model] (ABXM bytes); every ML prediction and gate decision is compared too.
  * Call from a background thread: it parses ~0.7 MB and makes ~16 000 JNI calls.
  */
-class ReplayManager(private val api: ReplayApi = ReplayApi.Native) {
+class ReplayManager(private val api: ReplayApi = ReplayApi.Native, private val model: ByteArray? = null) {
     /** [onState] (optional) sees the state array after every IMU sample, read-only; used by the visual replay. */
     fun run(trace: GoldenTrace, progress: (Int) -> Unit = {}, onState: ((DoubleArray) -> Unit)? = null): ReplayResult {
         val t0 = System.nanoTime()
@@ -84,6 +93,13 @@ class ReplayManager(private val api: ReplayApi = ReplayApi.Native) {
         }
         val h = api.create(params)
         if (h == 0L) throw ReplayFormatException("native engine refused the replay parameters")
+        if (trace.ml != null) {
+            val st = api.setModel(h, model)
+            if (st != EngineLayout.MODEL_OK) {
+                api.destroy(h)
+                throw ReplayFormatException("rung-3 replay: golden model ${EngineLayout.MODEL_NAMES[st] ?: "status $st"}")
+            }
+        }
         val expectedByT = HashMap<Double, DoubleArray>()
         for (row in trace.states) expectedByT[row[1]] = row
         val recordByT = HashMap<Double, IntArray>()
@@ -102,8 +118,27 @@ class ReplayManager(private val api: ReplayApi = ReplayApi.Native) {
         var modeMismatch = 0
         var bad = 0
         val compared_t = HashSet<Double>()
+        val gMl = ParityGroup("ML q,sigma,nis")
+        val ml = DoubleArray(EngineLayout.N_ML)
+        var mlCompared = 0
+        var mlMismatch = 0
+
+        fun checkMl() {
+            val exp = trace.ml ?: return
+            if (api.getMl(h, ml) != 0) { bad++; return }
+            val n = ml[EngineLayout.M_N_PRED].toInt()
+            if (n == mlCompared) return
+            if (n != mlCompared + 1 || n > exp.size) { mlMismatch++; mlCompared = n; return }
+            val e = exp[n - 1]
+            if (ml[EngineLayout.M_LAST_T] != e[0] || ml[EngineLayout.M_LAST_DECISION] != e[6] || ml[EngineLayout.M_LAST_REASON] != e[7]) mlMismatch++
+            for (j in 0..2) gMl.add(ml[EngineLayout.M_LAST_Q + j], e[1 + j], trace.mlRel, trace.atol)
+            gMl.add(ml[EngineLayout.M_LAST_SIGMA], e[4], trace.mlRel, trace.atol)
+            gMl.add(ml[EngineLayout.M_LAST_NIS], e[5], trace.mlRel, trace.atol)
+            mlCompared = n
+        }
 
         fun check() {
+            checkMl()
             api.getState(h, st)
             onState?.invoke(st)
             val rec = st[EngineLayout.S_RECORDS]
@@ -155,9 +190,14 @@ class ReplayManager(private val api: ReplayApi = ReplayApi.Native) {
         check()
         api.getState(h, st)
         api.destroy(h)
-        val groups = listOf(gLl, gH, gPv, gHd, gP, gB)
-        val pass = compared == expectedRows && expectedRows > 0 && modeMismatch == 0 && bad == 0 && groups.all { it.fails == 0 }
+        val groups = if (trace.ml != null) listOf(gLl, gH, gPv, gHd, gP, gB, gMl) else listOf(gLl, gH, gPv, gHd, gP, gB)
+        val mlExpected = trace.ml?.size ?: 0
+        val pass = compared == expectedRows && expectedRows > 0 && modeMismatch == 0 && bad == 0 && groups.all { it.fails == 0 } &&
+            mlCompared == mlExpected && mlMismatch == 0
         progress(100)
-        return ReplayResult(pass, groups, compared, expectedRows, modeMismatch, bad, (System.nanoTime() - t0) / 1_000_000, st.copyOf())
+        return ReplayResult(
+            pass, groups, compared, expectedRows, modeMismatch, bad, (System.nanoTime() - t0) / 1_000_000, st.copyOf(),
+            mlCompared, mlExpected, mlMismatch,
+        )
     }
 }
