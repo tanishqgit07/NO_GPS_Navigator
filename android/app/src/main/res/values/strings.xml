@@ -12,8 +12,9 @@
     <string name="mode_idle">IDLE</string>
     <string name="blackout_off">Simulate GNSS blackout</string>
     <string name="blackout_on">BLACKOUT ON (release)</string>
-    <string name="share">Share session CSV</string>
-    <string name="play_1x">Play SIMULATION 1x</string>
+    <string name="share">Share CSV</string>
+    <string name="selftest_short">Self-test</string>
+    <string name="play_1x">Play 1x</string>
     <string name="play_10x">Play 10x</string>
     <string name="details">Details</string>
     <string name="no_session">No LIVE session recorded yet.</string>

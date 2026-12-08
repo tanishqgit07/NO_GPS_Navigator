@@ -78,41 +78,27 @@
                 android:textSize="13sp"
                 android:visibility="gone" />
 
-            <HorizontalScrollView
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <Button android:id="@+id/btn_live_start" style="@style/BtnW" android:text="@string/live_start" />
+                <Button android:id="@+id/btn_live_stop" style="@style/BtnW" android:text="@string/live_stop" />
+                <Button android:id="@+id/btn_share" style="@style/BtnW" android:text="@string/share" />
+            </LinearLayout>
+
+            <ToggleButton
+                android:id="@+id/btn_blackout"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:textSize="14sp"
+                android:textOff="@string/blackout_off"
+                android:textOn="@string/blackout_on" />
 
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <Button android:id="@+id/btn_live_start" style="@style/Btn" android:text="@string/live_start" />
-                    <Button android:id="@+id/btn_live_stop" style="@style/Btn" android:text="@string/live_stop" />
-                    <ToggleButton
-                        android:id="@+id/btn_blackout"
-                        style="@style/Btn"
-                        android:textOff="@string/blackout_off"
-                        android:textOn="@string/blackout_on" />
-                    <Button android:id="@+id/btn_share" style="@style/Btn" android:text="@string/share" />
-                </LinearLayout>
-            </HorizontalScrollView>
-
-            <HorizontalScrollView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <Button android:id="@+id/btn_replay" style="@style/Btn" android:text="@string/replay_button" />
-                    <Button android:id="@+id/btn_play1" style="@style/Btn" android:text="@string/play_1x" />
-                    <Button android:id="@+id/btn_play10" style="@style/Btn" android:text="@string/play_10x" />
-                    <Button android:id="@+id/btn_details" style="@style/Btn" android:text="@string/details" />
-                </LinearLayout>
-            </HorizontalScrollView>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <Button android:id="@+id/btn_replay" style="@style/BtnW" android:text="@string/selftest_short" />
+                <Button android:id="@+id/btn_play1" style="@style/BtnW" android:text="@string/play_1x" />
+                <Button android:id="@+id/btn_play10" style="@style/BtnW" android:text="@string/play_10x" />
+                <Button android:id="@+id/btn_details" style="@style/BtnW" android:text="@string/details" />
+            </LinearLayout>
 
             <ScrollView
                 android:id="@+id/scroll_details"
