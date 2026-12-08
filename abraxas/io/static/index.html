@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abraxas DR live</title>
+<style>
+  body { background: #0b0f14; color: #d8e1ea; font: 16px/1.5 system-ui, sans-serif; margin: 2rem; }
+  a { color: #6cc4ff; font-size: 1.2rem; }
+  li { margin: .6rem 0; }
+  .live { color: #ffb347; }
+</style>
+</head>
+<body>
+<h1>Abraxas DR</h1>
+<p class="live">LIVE: reference is phone GNSS, not ground truth</p>
+<ul>
+  <li><a id="m" href="/mobile">Phone sensor streamer</a> (open on the phone)</li>
+  <li><a id="d" href="/dashboard">Cockpit HUD</a> (open on the laptop)</li>
+</ul>
+<script>
+  // carry the token along so the links also work when cookies are blocked
+  const tok = new URLSearchParams(location.search).get("token");
+  if (tok) for (const id of ["m", "d"]) {
+    const a = document.getElementById(id);
+    a.href = a.getAttribute("href") + "?token=" + encodeURIComponent(tok);
+  }
+</script>
+</body>
+</html>
