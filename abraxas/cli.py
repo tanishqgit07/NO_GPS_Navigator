@@ -203,6 +203,18 @@ def _cmd_export_cpp_constants(a: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_export_model_asset(a: argparse.Namespace) -> int:
+    from abraxas.ml.asset import export_asset
+
+    try:
+        out = export_asset(Path(a.model), Path(a.out) if a.out else None)
+    except (ValueError, FileNotFoundError) as e:
+        print(f"cannot export {a.model}: {e}", file=sys.stderr)
+        return 1
+    print(f"wrote {out} ({out.stat().st_size} bytes; ABXM model asset for the C++ core / Android, SIMULATION-trained)")
+    return 0
+
+
 def _cmd_export_golden(a: argparse.Namespace) -> int:
     from abraxas.io.golden import export_golden
 
@@ -309,6 +321,11 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--out", default="tests/golden")
     sp.add_argument("--check", action="store_true", help="regenerate in memory and compare byte-for-byte")
     sp.set_defaults(func=_cmd_export_golden)
+
+    sp = sub.add_parser("export-model-asset", help="speed model .npz -> binary ABXM asset for the C++ core / Android")
+    sp.add_argument("--model", default="models/speed_q.npz")
+    sp.add_argument("--out", default=None, help="default: the model path with suffix .abxm")
+    sp.set_defaults(func=_cmd_export_model_asset)
 
     return p
 
