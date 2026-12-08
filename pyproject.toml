@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abraxas-dr"
+version = "0.1.0"
+description = "AI/ML-based intelligent dead reckoning for seamless vehicle navigation (SIH 2026, PS 26168)"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "Proprietary - Team Abraxas" }
+dependencies = [
+  "numpy==2.5.5",
+  "scipy==1.18.1",
+  "scikit-learn==1.9.1",
+  "matplotlib==3.11.2",
+  "fastapi==0.165.2",
+  "uvicorn[standard]==0.56.0",
+  "pydantic==2.14.4",
+  "cryptography==51.0.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "pytest-cov==7.1.0", "ruff==0.17.6", "httpx==0.29.0"]
+onnx = ["skl2onnx==1.20.0", "onnxruntime==1.32.0"]
+
+[project.scripts]
+abraxas = "abraxas.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["abraxas*"]
+
+[tool.setuptools.package-data]
+"abraxas.io" = ["static/*.html", "static/vendor/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers -m 'not slow'"
+markers = [
+  "slow: long statistical or Monte-Carlo runs (run with -m slow)",
+  "integration: end-to-end pipeline tests",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E741", "E731"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
