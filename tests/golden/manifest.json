@@ -8,7 +8,7 @@
   40.0,
   70.0
  ],
- "config_hash": "e6366173f923021e1075866a5fa75ce2a2844e0c7d3703c4a9a5cb6a4386ff1b",
+ "config_hash": "da20de599357cf4fcfde5ddd542fffecca1a46a2e32bc1314f84ac02d506053d",
  "discretization": "taylor",
  "dt": "0x1.47ae147ae147bp-7",
  "full_p_every_records": 200,
@@ -25,7 +25,7 @@
  "n_imu": 8000,
  "n_records": 800,
  "push_order": "fixes with t_fix < t_k are pushed before IMU sample k; one IMU sample per push",
- "reference_source_sha256": "568b03dce67c497dc07ab170c14cb8e0682cc2519c8578e4b9f96b8349ec455e",
+ "reference_source_sha256": "7651a41fff4eeb43142f342a7e857c5f52b20ad2a06538ca674712ee3c530d09",
  "rung": 2,
  "scenario": "urban_canyon",
  "seed": 7,

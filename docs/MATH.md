@@ -231,8 +231,24 @@ of the simulator, this exits at about 0.03 m/s instead of about 0.3 m/s. Without
 tilted the filter by about 1.5°.
 *Thresholds (train seeds only):* idle $\sigma_{\|f\|}$ p95 = 0.045 m/s², 2–5 m/s p5 = 0.10 m/s², so
 $s_{on}=0.065$, $s_{off}=0.09$, $T_{on}=0.6$ s. Creep below about 0.5 m/s overlaps idle vibration; this is a documented limitation.
-A ZUPT is gated like any update for its first second and force-accepted after that. A confirmed standstill must
-correct a drifted DR velocity, not be rejected by it.
+ZUPT starts only after the standstill has lasted `zupt_delay_s` = 1 s, and is force-accepted from then on. A
+confirmed standstill must correct a drifted DR velocity, not be rejected by it.
+
+*Why the hold-off.* The detector enters during the last metres of braking. On train seeds 0–29 (611 stops), the true
+speed at entry has median 0.046 m/s and p95 0.19 m/s, and decays with a time constant of about 0.45 s; at 1.0 s the
+p95 is 0.018 m/s, the size of $\sigma_{ZUPT}$. Applying $z=0$ with $\sigma=0.02$ m/s to a car still creeping at
+0.2 m/s is a 9σ-wrong measurement, repeated at 10 Hz. After a long outage position and velocity errors are strongly
+correlated, so each such update moved the position by about 1 m and shrank its σ: on an urban-canyon run σ_h fell
+from 15 m to 4 m in one second while the error rose to 15 m. The ablation found this as overconfident 120 s cones
+(urban canyon 95 % coverage 0.68 on test). The fix was chosen on train seeds 0–29 (all scenarios, R2):
+
+| | 60 s cov95 | 60 s median end error | 120 s cov95 | 120 s median end error |
+|---|---|---|---|---|
+| ZUPT from entry | 0.971 | 5.39 m | 0.950 | 7.88 m |
+| hold-off 1.0 s | 0.981 | 4.26 m | 0.980 | 5.99 m |
+| σ ramp 0.20·e^{−t/0.45} m/s | 0.981 | 4.30 m | 0.977 | 6.12 m |
+
+The hold-off was kept (simplest, same result); the σ-ramp option remains in the config at 0.
 
 **ZUPT:** $z=0$, $h=v$, $H=[0\ I\ 0\ 0\ 0]$. **ZARU:** $z=\bar\omega_m$, $h=b_g$, $\nu=\bar\omega_m-\hat b_g$, $H=[0\ 0\ 0\ 0\ I]$.
 

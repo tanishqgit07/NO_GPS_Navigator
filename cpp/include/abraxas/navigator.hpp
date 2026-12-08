@@ -390,7 +390,11 @@ class Navigator {
     for (int i = 0; i < 3; ++i) w_mean[i] = ws[i] / static_cast<double>(n);
     if (det.stationary) {
       stat_time_ += static_cast<double>(n) * dt;
-      if (opts.zupt && c.enable_zupt) log(zupt(e, c.sigma_zupt_mps, stat_time_ >= c.zupt_force_after_s));
+      if (opts.zupt && c.enable_zupt && stat_time_ >= c.zupt_delay_s) {
+        // end-of-braking creep: no ZUPT until it has decayed (MATH.md section 8)
+        const double creep = c.zupt_creep_sigma_mps * std::exp(-stat_time_ / c.zupt_creep_tau_s);
+        log(zupt(e, std::hypot(c.sigma_zupt_mps, creep), stat_time_ >= c.zupt_force_after_s));
+      }
       if (opts.zaru && c.enable_zaru) {
         const double arw = cfg.eskf.gyro_arw_rps_per_rthz;
         const double sig = pymax(c.sigma_zaru_floor_rps, arw / std::sqrt(static_cast<double>(n) * dt));

@@ -320,8 +320,10 @@ class Navigator:
         self.nhc_applied = False
         if self.det.stationary:
             self._stat_time += len(w_block) * self.dt
-            if self.opts.zupt and c.enable_zupt:
-                self._log(zupt(e, c.sigma_zupt_mps, force=self._stat_time >= c.zupt_force_after_s))
+            if self.opts.zupt and c.enable_zupt and self._stat_time >= c.zupt_delay_s:
+                creep = c.zupt_creep_sigma_mps * math.exp(-self._stat_time / c.zupt_creep_tau_s)
+                sig = math.hypot(c.sigma_zupt_mps, creep)
+                self._log(zupt(e, sig, force=self._stat_time >= c.zupt_force_after_s))
             if self.opts.zaru and c.enable_zaru:
                 arw = self.cfg.eskf.gyro_arw_rps_per_rthz
                 sig = max(c.sigma_zaru_floor_rps, arw / math.sqrt(len(w_block) * self.dt))

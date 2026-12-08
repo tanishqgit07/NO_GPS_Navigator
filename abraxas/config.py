@@ -167,6 +167,9 @@ class ConstraintConfig:
     gnss_speed_gate_mps: float = 1.0  # GNSS speed noise at rest reaches ~0.4 m/s
     sigma_zupt_mps: float = 0.02
     zupt_force_after_s: float = 1.0  # confirmed standstill overrides the NIS gate
+    zupt_delay_s: float = 1.0  # end-of-braking creep: train seeds p95 0.19 m/s at onset, 0.018 at 1.0 s
+    zupt_creep_sigma_mps: float = 0.0  # extra ZUPT noise at onset, decaying with zupt_creep_tau_s
+    zupt_creep_tau_s: float = 0.45
     sigma_zaru_floor_rps: float = 2.0e-4
     zupt_rate_hz: float = 10.0
     nhc_sigma_lat0_mps: float = 0.05

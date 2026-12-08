@@ -55,6 +55,9 @@ struct ConstraintConfig {
   double gnss_speed_gate_mps = cfg::constraints_gnss_speed_gate_mps;
   double sigma_zupt_mps = cfg::constraints_sigma_zupt_mps;
   double zupt_force_after_s = cfg::constraints_zupt_force_after_s;
+  double zupt_delay_s = cfg::constraints_zupt_delay_s;
+  double zupt_creep_sigma_mps = cfg::constraints_zupt_creep_sigma_mps;
+  double zupt_creep_tau_s = cfg::constraints_zupt_creep_tau_s;
   double sigma_zaru_floor_rps = cfg::constraints_sigma_zaru_floor_rps;
   double nhc_sigma_lat0_mps = cfg::constraints_nhc_sigma_lat0_mps;
   double nhc_k_omega = cfg::constraints_nhc_k_omega;
