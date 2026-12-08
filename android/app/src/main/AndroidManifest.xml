@@ -31,5 +31,10 @@
             android:name=".SensorService"
             android:exported="false"
             android:foregroundServiceType="location" />
+        <!-- Loads the ML speed model asset (if packaged) before any engine is created; no data, not exported. -->
+        <provider
+            android:name=".MlModelInitProvider"
+            android:authorities="${applicationId}.mlmodel"
+            android:exported="false" />
     </application>
 </manifest>
