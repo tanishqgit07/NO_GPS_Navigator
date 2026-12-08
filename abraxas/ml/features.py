@@ -17,11 +17,13 @@ from dataclasses import dataclass
 
 import numpy as np
 
-FEATURE_VERSION = "1"
+FEATURE_VERSION = "2"
 FS_NOMINAL = 100.0
 WINDOWS_S = (0.5, 1.0, 2.0)
 SPECTRAL_WINDOWS_S = (1.0, 2.0)
 BANDS_HZ = ((0.0, 2.0), (2.0, 5.0), (5.0, 10.0), (10.0, 20.0), (20.0, 35.0), (35.0, 50.0))
+PEAK_WINDOW_S = 2.0
+PEAK_BANDS_HZ = ((2.0, 10.0), (10.0, 25.0), (25.0, 50.0))
 BODY_WINDOW_S = 1.0
 T_SINCE_LOSS_CAP_S = 600.0
 UNIFORM_TOL_S = 1e-6  # timestamps within this of the nominal grid are used without resampling
@@ -42,6 +44,8 @@ def _names() -> tuple[str, ...]:
         s = _wname(w)
         out += [f"band_{int(lo)}_{int(hi)}_{s}" for lo, hi in BANDS_HZ]
         out += [f"fdom_{s}", f"fcent_{s}"]
+    for lo, hi in PEAK_BANDS_HZ:
+        out += [f"pk_f_{int(lo)}_{int(hi)}", f"pk_r_{int(lo)}_{int(hi)}"]
     out += ["fbx_mean", "fby_mean", "wbz_mean", "fbz_std", "mount_ok"]
     out += ["t_since_gnss_loss_s", "last_gnss_speed_mps", "zupt_active", "dt_jitter_ms"]
     return tuple(out)
@@ -83,16 +87,45 @@ class _Spectrum:
             m[0] = False  # the DC bin carries no vibration information after detrending
             self.masks.append(m)
 
-    def __call__(self, x: np.ndarray) -> np.ndarray:
+        self.peak_idx = []
+        for lo, hi in PEAK_BANDS_HZ:
+            m = (self.freqs >= lo) & (self.freqs < hi) if hi < nyq else (self.freqs >= lo)
+            self.peak_idx.append(np.flatnonzero(m))
+
+    def power(self, x: np.ndarray) -> np.ndarray:
         X = np.fft.rfft(self.detrend @ x * self.win)
         P = (X.real ** 2 + X.imag ** 2) / self.n
         P[0] = 0.0
+        return P
+
+    def __call__(self, x: np.ndarray, P: np.ndarray | None = None) -> np.ndarray:
+        P = self.power(x) if P is None else P
         out = [float(P[m].sum()) for m in self.masks]
         tot = float(P.sum())
         if tot <= 1e-20:
             return np.array(out + [0.0, 0.0])
         out += [float(self.freqs[int(np.argmax(P))]), float((self.freqs * P).sum() / tot)]
         return np.array(out)
+
+    def peaks(self, P: np.ndarray) -> list[float]:
+        """Per sub-band: log-parabola-interpolated peak frequency and peak-to-median power ratio."""
+        out: list[float] = []
+        df = self.freqs[1] - self.freqs[0]
+        for idx in self.peak_idx:
+            Pb = P[idx]
+            med = float(np.median(Pb))
+            j = int(np.argmax(Pb))
+            if Pb[j] <= 1e-20:
+                out += [0.0, 0.0]
+                continue
+            i = int(idx[j])
+            d = 0.0
+            if 0 < i < len(P) - 1 and P[i - 1] > 0 and P[i + 1] > 0:
+                a, b, c = np.log(P[i - 1]), np.log(P[i]), np.log(P[i + 1])
+                den = a - 2 * b + c
+                d = float(np.clip(0.5 * (a - c) / den, -0.5, 0.5)) if den < 0 else 0.0
+            out += [float(self.freqs[i] + d * df), float(Pb[j] / med) if med > 1e-20 else 0.0]
+        return out
 
 
 def _stats(x: np.ndarray) -> list[float]:
@@ -171,9 +204,12 @@ class FeatureExtractor:
             row += _stats(fn[-m:]) + _stats(wn[-m:])
             j = jerk[-m:]
             row += [float(j.std()), float(np.sqrt((j * j).mean()))]
+        powers = {}
         for ws in SPECTRAL_WINDOWS_S:
             sp = self._spec[ws]
-            row += list(sp(fn[-sp.n:]))
+            powers[ws] = sp.power(fn[-sp.n:])
+            row += list(sp(fn[-sp.n:], powers[ws]))
+        row += self._spec[PEAK_WINDOW_S].peaks(powers[PEAK_WINDOW_S])
         mb = int(round(BODY_WINDOW_S * self.fs))
         if ctx.mount_ok and ctx.C_db is not None:
             fb = f[-mb:] @ ctx.C_db.T

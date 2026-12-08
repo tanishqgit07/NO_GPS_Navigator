@@ -61,7 +61,16 @@ class ImuNoiseConfig:
     wheel_vib_gain_mps2_per_mps: float = 0.004
     wheel_radius_m: float = 0.30
     engine_idle_amp_mps2: float = 0.05
-    engine_idle_hz: float = 28.0
+    # Engine-order vibration (MATH.md §5): 4-cylinder firing frequency rpm/30 through a 5-speed gearbox with shift
+    # hysteresis; above the IMU anti-alias corner it is attenuated and folds back below Nyquist.
+    engine_idle_rpm: float = 800.0
+    engine_cylinders: int = 4
+    gear_ratios: tuple[float, ...] = (3.6, 2.1, 1.4, 1.0, 0.8)
+    final_drive: float = 4.1
+    upshift_rpm: float = 2600.0
+    downshift_rpm: float = 1300.0
+    clutch_speed_mps: float = 1.5  # below this the clutch slips and the engine holds idle
+    imu_lpf_hz: float = 40.0  # phone IMU anti-alias corner (2nd order)
     gyro_vib_gain_rps_per_mps: float = 2.0e-4
     enable_white: bool = True
     enable_bias: bool = True
@@ -201,10 +210,10 @@ class MlConfig:
     spread_reject_mps: float = 8.0
     spread_downweight_mps: float = 4.0
     k_downweight: float = 4.0
-    r_inflation: float = 1.0
+    r_inflation: float = 4.0  # val seeds 30-39: ML errors are correlated for ~10 s; x1 gave DR ANEES 1.49, x4 1.03
     rate_hz: float = 1.0
     enabled: bool = True
-    max_train_rows: int = 120000
+    max_train_rows: int = 40000  # sklearn exact GBT: ~1 s per depth-4 tree at 40k rows; rows overlap at 10 Hz
 
 
 @dataclass(frozen=True, slots=True)
@@ -213,7 +222,7 @@ class MapMatchConfig:
     kappa_amb: float = 2.0
     sigma_map_m: float = 0.75
     rate_hz: float = 1.0
-    vertical_gate_m: float = 3.0
+    vertical_gate_m: float = 1.5  # half a parking-level height; +3 sigma_U is added at run time
     enabled: bool = True
     use_when_aided: bool = False
 
@@ -226,6 +235,7 @@ class FusionConfig:
     sigma_rec_m: float = 8.0
     output_rate_hz: float = 10.0
     late_max_s: float = 0.2
+    recovery: bool = True  # RECOVERING mode: GNSS R x r_rec(i), decaying from r_rec0 to 1 over n_rec fixes
 
 
 @dataclass(frozen=True, slots=True)

@@ -83,7 +83,8 @@ def perturb_noise(cfg: AbraxasConfig, rng: np.random.Generator, factor: float) -
         upd = {}
         for f in dataclasses.fields(section):
             v = getattr(section, f.name)
-            if isinstance(v, float) and not f.name.endswith(("_tau_s", "radius_m", "_hz")) and v > 0:
+            if (isinstance(v, float) and not f.name.endswith(("_tau_s", "radius_m", "_hz", "_rpm", "_mps"))
+                    and f.name != "final_drive" and v > 0):
                 upd[f.name] = v * float(rng.uniform(1 - factor, 1 + factor))
         return dataclasses.replace(section, **upd)
 

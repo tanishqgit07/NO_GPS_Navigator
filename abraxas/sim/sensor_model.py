@@ -100,6 +100,34 @@ class ImuSamples:
     S_g: np.ndarray
 
 
+def engine_rpm(v: np.ndarray, cfg: ImuNoiseConfig) -> tuple[np.ndarray, np.ndarray]:
+    """Engine speed [rpm] and gear (1-based) along a speed profile: shift up above ``upshift_rpm``, down below
+    ``downshift_rpm``; the clutch slips (idle) below ``clutch_speed_mps``."""
+    k_rpm = np.array(cfg.gear_ratios) * cfg.final_drive * 60.0 / (2.0 * np.pi * cfg.wheel_radius_m)  # rpm per m/s
+    n_g = len(k_rpm)
+    rpm = np.empty(len(v))
+    gear = np.empty(len(v), dtype=np.int8)
+    g = 0
+    for i, vi in enumerate(np.abs(v)):
+        r = vi * k_rpm[g]
+        while g < n_g - 1 and r > cfg.upshift_rpm:
+            g += 1
+            r = vi * k_rpm[g]
+        while g > 0 and r < cfg.downshift_rpm:
+            g -= 1
+            r = vi * k_rpm[g]
+        if vi < cfg.clutch_speed_mps:
+            g, r = 0, cfg.engine_idle_rpm
+        rpm[i] = max(r, cfg.engine_idle_rpm)
+        gear[i] = g + 1
+    return rpm, gear
+
+
+def imu_lowpass_gain(f_hz: np.ndarray, cfg: ImuNoiseConfig) -> np.ndarray:
+    """Magnitude of the IMU's 2nd-order anti-alias filter (applied before sampling, so lines above it alias)."""
+    return 1.0 / np.sqrt(1.0 + (np.asarray(f_hz) / cfg.imu_lpf_hz) ** 4)
+
+
 def generate_imu(t: np.ndarray, truth: TruthState, C_db: np.ndarray, cfg: ImuNoiseConfig,
                  rng: np.random.Generator) -> ImuSamples:
     """Measured device-frame IMU on the grid ``t`` (uniform spacing)."""
@@ -140,10 +168,13 @@ def generate_imu(t: np.ndarray, truth: TruthState, C_db: np.ndarray, cfg: ImuNoi
             taper = np.clip((0.45 * fs - fk) / (0.05 * fs), 0.0, 1.0)
             amp = cfg.wheel_vib_gain_mps2_per_mps * v / k * taper
             vib_b += (amp * np.sin(k * alpha + ph[k - 1]))[:, None] * np.array([0.5, 0.2, 1.0])
-        fe = np.minimum(cfg.engine_idle_hz + 0.6 * v, 0.45 * fs)
-        phase = 2 * np.pi * np.cumsum(fe) * dt + st["vib.engine"].uniform(0, 2 * np.pi)
+        rpm, _ = engine_rpm(v, cfg)
+        fe = rpm * cfg.engine_cylinders / 120.0  # firing frequency of a 4-stroke engine
+        phase = 2 * np.pi * np.cumsum(fe) * dt + st["vib.engine"].uniform(0, 2 * np.pi)  # sampled: folds if > fs/2
+        mount_gain = st["vib.engine"].uniform(0.5, 1.5)  # vehicle- and mount-specific coupling
+        e_amp = cfg.engine_idle_amp_mps2 * mount_gain * np.sqrt(rpm / cfg.engine_idle_rpm) * imu_lowpass_gain(fe, cfg)
         edir = np.array([0.4, 0.3, 1.0]) / np.linalg.norm([0.4, 0.3, 1.0])
-        vib_b += (cfg.engine_idle_amp_mps2 * np.sin(phase))[:, None] * edir
+        vib_b += (e_amp * np.sin(phase))[:, None] * edir
         gvib = ar2_bandpass(st["vib.gyro"], n, 12.0, fs) * cfg.gyro_vib_gain_rps_per_mps * v[:, None]
         fm = fm + vib_b @ C_db
         wm = wm + gvib @ C_db

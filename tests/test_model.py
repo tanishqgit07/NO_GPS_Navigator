@@ -61,7 +61,7 @@ def test_mdl04_feature_version_mismatch(data, trained):
     _, va = data
     nm = NumpyQuantileModel.load(trained[1])
     with pytest.raises(ValueError, match="features v"):
-        nm.predict(va["X"][:5], feature_version="2")
+        nm.predict(va["X"][:5], feature_version="0")
     with pytest.raises(ValueError, match="features"):
         nm.predict(va["X"][:5, :-1])
 

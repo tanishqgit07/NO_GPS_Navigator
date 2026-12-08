@@ -50,6 +50,7 @@ def test_ml02_known_spectrum():
         assert x[IDX[f"band_10_20_{s}"]] > 0.95 * bands.sum(), (s, bands)
         assert abs(x[IDX[f"fdom_{s}"]] - 12.0) <= 0.5
         assert 10.0 < x[IDX[f"fcent_{s}"]] < 14.0
+    assert abs(x[IDX["pk_f_10_25"]] - 12.0) < 0.1 and x[IDX["pk_r_10_25"]] > 100
 
 
 def test_ml03_no_lookahead():
@@ -128,7 +129,7 @@ def test_ft04_constant_input():
                                                              last_gnss_speed_mps=0.0))
     assert np.all(np.isfinite(X))
     for n in FEATURE_NAMES:
-        if "_std_" in n or n.startswith(("band_", "fdom_", "fcent_", "jerk_")) or "_range_" in n:
+        if "_std_" in n or n.startswith(("band_", "fdom_", "fcent_", "jerk_", "pk_")) or "_range_" in n:
             assert np.all(np.abs(X[:, IDX[n]]) < 1e-9), n
 
 
