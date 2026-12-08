@@ -12,6 +12,9 @@ import android.content.ClipData
 import android.graphics.Color
 import android.net.Uri
 import android.os.SystemClock
+import android.text.SpannableString
+import android.text.style.ForegroundColorSpan
+import android.text.style.RelativeSizeSpan
 import android.view.View
 import android.view.WindowManager
 import android.widget.Button
@@ -173,10 +176,17 @@ class MainActivity : Activity() {
     }
 
     private fun setReadouts(speed: Double, heading: Double, sigma: Double, dr: Double) {
-        rSpeed.text = if (speed.isFinite()) "%.1f\nkm/h".format(speed * 3.6) else "--\nkm/h"
-        rHeading.text = if (heading.isFinite()) "%03.0f\u00B0\nheading".format(heading) else "--\nheading"
-        rSigma.text = if (sigma.isFinite()) "%.1f m\n1\u03C3 horiz".format(sigma) else "--\n1\u03C3 horiz"
-        rDr.text = "%.0f s\nin DR".format(dr)
+        rSpeed.text = readout(if (speed.isFinite()) "%.1f".format(speed * 3.6) else "--", "km/h")
+        rHeading.text = readout(if (heading.isFinite() && speed.isFinite()) "%03.0f°".format(heading) else "--", "heading")
+        rSigma.text = readout(if (sigma.isFinite()) "%.1f m".format(sigma) else "--", "1σ horizontal")
+        rDr.text = readout("%.0f s".format(dr), "time in DR")
+    }
+
+    private fun readout(value: String, label: String): CharSequence {
+        val sp = SpannableString("$value\n$label")
+        sp.setSpan(RelativeSizeSpan(0.5f), value.length + 1, sp.length, 0)
+        sp.setSpan(ForegroundColorSpan(Color.parseColor("#8b96a3")), value.length + 1, sp.length, 0)
+        return sp
     }
 
     private fun drawReplay() {

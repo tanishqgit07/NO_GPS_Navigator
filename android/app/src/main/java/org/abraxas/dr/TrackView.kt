@@ -60,10 +60,13 @@ class TrackView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? = n
         val cur = track.lastOrNull()
         val cx0 = cur?.e ?: 0.0
         val cy0 = cur?.n ?: 0.0
-        // auto-zoom: keep the recent track (last 600 samples) and the ellipse in view, at least 40 m
-        var need = 40.0
-        val from = max(0, track.size - 600)
-        for (i in from until track.size) need = max(need, hypot(track[i].e - cx0, track[i].n - cy0) * 1.15)
+        // auto-zoom: keep the last 20 s of track and the ellipse in view, at least 30 m
+        var need = 30.0
+        val tMin = (cur?.t ?: 0.0) - 20.0
+        for (i in track.indices.reversed()) {
+            if (track[i].t < tMin) break
+            need = max(need, hypot(track[i].e - cx0, track[i].n - cy0) * 1.15)
+        }
         ellipse?.let { need = max(need, it.a * 1.4) }
         halfSpan = if (need > halfSpan) need else halfSpan + 0.05 * (need - halfSpan)
         val s = (min(w, h) / 2f) / halfSpan.toFloat()  // px per metre
