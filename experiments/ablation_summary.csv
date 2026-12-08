@@ -239,366 +239,366 @@ matched,1,forest,120,ate_route_m,10,97.9288,93.8956,77.0614,110.801,-1858.72,-24
 matched,1,forest,120,course_rmse_outage_deg,10,10.4392,12.4296,7.75088,18.2756,-77.7547,-103.736,-49.5542,improves
 matched,1,forest,120,ttr_s,10,5.04776,10.7362,4.65094,21.5473,-26.66,-55.8,4.357,no significant difference measured
 matched,1,forest,120,cov_95_outage,10,1,1,1,1,0.00141667,0,0.00425,no significant difference measured
-matched,2,tunnel,30,e_end_m,10,5.77238,5.35804,3.83054,6.81627,-6.40317,-10.6941,-2.5016,improves
-matched,2,tunnel,30,drift_pct,10,1.02324,0.975316,0.731521,1.20664,-1.23431,-2.01571,-0.484354,improves
-matched,2,tunnel,30,cep50_outage_m,10,2.2393,2.55466,1.87276,3.2527,-1.2764,-2.43842,-0.255555,improves
-matched,2,tunnel,30,cep95_outage_m,10,5.15075,5.3987,4.37044,6.46046,-5.22432,-8.95602,-2.0332,improves
-matched,2,tunnel,30,ate_route_m,10,3.81825,3.74719,3.15905,4.33583,-1.0654,-1.57946,-0.510981,improves
-matched,2,tunnel,30,course_rmse_outage_deg,10,0.107928,0.162267,0.0961908,0.252989,-0.804636,-1.02342,-0.573085,improves
+matched,2,tunnel,30,e_end_m,10,5.74568,5.20402,3.65151,6.71152,-6.55719,-10.8339,-2.59108,improves
+matched,2,tunnel,30,drift_pct,10,1.04712,0.944567,0.688748,1.17799,-1.26506,-2.05083,-0.503592,improves
+matched,2,tunnel,30,cep50_outage_m,10,1.95322,2.4094,1.74112,3.05581,-1.42166,-2.52304,-0.39578,improves
+matched,2,tunnel,30,cep95_outage_m,10,4.96014,5.26579,4.27127,6.30136,-5.35723,-9.1526,-2.1811,improves
+matched,2,tunnel,30,ate_route_m,10,3.81776,3.76874,3.20507,4.32413,-1.04385,-1.53217,-0.514868,improves
+matched,2,tunnel,30,course_rmse_outage_deg,10,0.106891,0.161719,0.0951553,0.252843,-0.805183,-1.02404,-0.573801,improves
 matched,2,tunnel,30,ttr_s,10,4.03771,4.83855,4.02689,6.05618,-2.77,-8.38075,1.3025,no significant difference measured
-matched,2,tunnel,30,cov_95_outage,10,1,0.999667,0.999,1,0.018,0,0.044,no significant difference measured
-matched,2,tunnel,60,e_end_m,10,12.8751,12.7719,9.41657,16.2867,-44.4341,-62.5793,-28.1782,improves
-matched,2,tunnel,60,drift_pct,10,1.23146,1.17697,0.875896,1.46778,-4.19815,-5.76307,-2.66447,improves
-matched,2,tunnel,60,cep50_outage_m,10,4.52058,4.8639,3.57079,6.17846,-6.93694,-11.117,-3.22396,improves
-matched,2,tunnel,60,cep95_outage_m,10,13.4461,14.2091,11.1187,17.2869,-36.2891,-53.03,-21.1052,improves
-matched,2,tunnel,60,ate_route_m,10,5.19905,4.83689,4.08599,5.5222,-6.68034,-10.0696,-3.839,improves
-matched,2,tunnel,60,course_rmse_outage_deg,10,0.170504,0.229699,0.141047,0.360116,-2.32438,-3.3178,-1.31808,improves
-matched,2,tunnel,60,ttr_s,10,5.5356,7.13855,5.13767,9.43467,1.3,-0.5,3.8,no significant difference measured
-matched,2,tunnel,60,cov_95_outage,10,1,0.974167,0.922833,1,0.0218333,0,0.0575,no significant difference measured
-matched,2,tunnel,120,e_end_m,10,20.2972,25.7303,18.0235,34.3589,-321.729,-418.695,-227.722,improves
-matched,2,tunnel,120,drift_pct,10,1.01171,1.19714,0.833643,1.63006,-14.9204,-18.8507,-10.666,improves
-matched,2,tunnel,120,cep50_outage_m,10,9.63571,10.671,7.79606,13.7202,-46.6517,-64.3862,-30.4196,improves
-matched,2,tunnel,120,cep95_outage_m,10,26.4506,28.4503,21.4959,35.4572,-272.688,-358.324,-188.138,improves
-matched,2,tunnel,120,ate_route_m,10,8.67338,9.20701,7.20191,11.3827,-68.0572,-91.1138,-46.1109,improves
-matched,2,tunnel,120,course_rmse_outage_deg,10,0.274161,0.347998,0.224856,0.540527,-8.1214,-11.0483,-5.22361,improves
+matched,2,tunnel,30,cov_95_outage,10,1,0.996667,0.99,1,0.015,0,0.035,no significant difference measured
+matched,2,tunnel,60,e_end_m,10,12.7113,12.7483,9.4142,16.24,-44.4577,-62.5809,-28.2253,improves
+matched,2,tunnel,60,drift_pct,10,1.21577,1.17415,0.874394,1.46564,-4.20097,-5.77619,-2.65639,improves
+matched,2,tunnel,60,cep50_outage_m,10,4.59926,4.66732,3.27448,6.0343,-7.13352,-11.2659,-3.43993,improves
+matched,2,tunnel,60,cep95_outage_m,10,13.3635,14.2267,11.1099,17.2691,-36.2715,-53.0081,-21.0473,improves
+matched,2,tunnel,60,ate_route_m,10,5.15019,4.86116,4.16346,5.50311,-6.65607,-10.0002,-3.80932,improves
+matched,2,tunnel,60,course_rmse_outage_deg,10,0.170745,0.229283,0.140597,0.359849,-2.3248,-3.31854,-1.31803,improves
+matched,2,tunnel,60,ttr_s,10,5.5356,6.83855,5.04989,8.8315,1,-1,3.7,no significant difference measured
+matched,2,tunnel,60,cov_95_outage,10,1,0.972833,0.921833,1,0.0205,0,0.0565,no significant difference measured
+matched,2,tunnel,120,e_end_m,10,20.1984,25.6506,17.9871,33.9926,-321.809,-418.992,-227.601,improves
+matched,2,tunnel,120,drift_pct,10,1.00525,1.1924,0.834825,1.61223,-14.9251,-18.8515,-10.6726,improves
+matched,2,tunnel,120,cep50_outage_m,10,9.64322,10.6931,8.00814,13.5861,-46.6296,-64.3343,-30.3564,improves
+matched,2,tunnel,120,cep95_outage_m,10,26.9204,28.4193,21.63,35.204,-272.719,-358.342,-188.116,improves
+matched,2,tunnel,120,ate_route_m,10,8.67635,9.21996,7.27749,11.2964,-68.0443,-91.1456,-46.1254,improves
+matched,2,tunnel,120,course_rmse_outage_deg,10,0.27436,0.347851,0.224161,0.541172,-8.12155,-11.0488,-5.22304,improves
 matched,2,tunnel,120,ttr_s,10,4.05474,4.83855,4.03199,5.94649,-0.2,-2.6,1.6025,no significant difference measured
-matched,2,tunnel,120,cov_95_outage,10,1,0.896833,0.773167,1,-0.0793333,-0.16125,0,no significant difference measured
-matched,2,underpass,30,e_end_m,10,3.85552,3.86296,2.88944,4.90088,-5.3759,-9.07381,-2.00931,improves
-matched,2,underpass,30,drift_pct,10,0.987468,1.07215,0.785004,1.40895,-1.4654,-2.64617,-0.469579,improves
-matched,2,underpass,30,cep50_outage_m,10,2.30435,2.73279,1.98493,3.50751,-0.402041,-1.63573,0.734129,no significant difference measured
-matched,2,underpass,30,cep95_outage_m,10,4.12105,4.97253,3.41637,6.71811,-3.37502,-7.17845,-0.0173782,improves
-matched,2,underpass,30,ate_route_m,10,3.37401,3.37403,2.90132,3.85067,-1.22563,-1.73621,-0.7401,improves
-matched,2,underpass,30,course_rmse_outage_deg,10,0.196069,0.217447,0.145531,0.292069,-1.02691,-1.71476,-0.498709,improves
+matched,2,tunnel,120,cov_95_outage,10,1,0.900917,0.780083,1,-0.07525,-0.152833,0,no significant difference measured
+matched,2,underpass,30,e_end_m,10,3.85798,3.89446,2.94847,4.88575,-5.3444,-9.0442,-2.00405,improves
+matched,2,underpass,30,drift_pct,10,1.00224,1.08088,0.796724,1.40851,-1.45666,-2.63678,-0.467337,improves
+matched,2,underpass,30,cep50_outage_m,10,2.20511,2.74005,1.99056,3.49257,-0.394774,-1.62842,0.732078,no significant difference measured
+matched,2,underpass,30,cep95_outage_m,10,4.12105,5.02197,3.48601,6.72335,-3.32558,-7.14055,0.046389,no significant difference measured
+matched,2,underpass,30,ate_route_m,10,3.3106,3.30877,2.82661,3.79696,-1.29089,-1.79443,-0.79042,improves
+matched,2,underpass,30,course_rmse_outage_deg,10,0.19655,0.218099,0.146,0.292457,-1.02625,-1.71454,-0.498175,improves
 matched,2,underpass,30,ttr_s,10,5.04412,8.4293,4.82862,12.8478,-1.84,-4.34,0.3805,no significant difference measured
 matched,2,underpass,30,cov_95_outage,10,1,1,1,1,0,0,0,no significant difference measured
-matched,2,underpass,60,e_end_m,10,6.58282,8.04728,4.39658,13.0437,-36.1329,-52.8686,-18.7171,improves
-matched,2,underpass,60,drift_pct,10,1.02104,1.25363,0.686015,2.05346,-5.81425,-8.67575,-2.98986,improves
-matched,2,underpass,60,cep50_outage_m,10,4.17155,4.11888,2.93912,5.27326,-5.1509,-8.95773,-1.75969,improves
-matched,2,underpass,60,cep95_outage_m,10,8.38458,9.04471,6.12778,13.081,-29.8822,-43.6279,-15.452,improves
-matched,2,underpass,60,ate_route_m,10,3.58036,3.86542,3.16589,4.68214,-6.14444,-8.44912,-3.8986,improves
-matched,2,underpass,60,course_rmse_outage_deg,10,0.215966,0.274463,0.166094,0.393888,-3.47063,-5.10897,-2.05443,improves
-matched,2,underpass,60,ttr_s,10,4.04827,6.1193,4.33735,8.29556,-3.91,-7.9,0.17,no significant difference measured
+matched,2,underpass,60,e_end_m,10,5.87327,7.80089,4.38472,12.6684,-36.3793,-52.9437,-18.9998,improves
+matched,2,underpass,60,drift_pct,10,0.890689,1.21135,0.69073,1.98121,-5.85652,-8.67764,-3.06953,improves
+matched,2,underpass,60,cep50_outage_m,10,3.22908,3.923,2.76078,5.08373,-5.34678,-9.20417,-1.80989,improves
+matched,2,underpass,60,cep95_outage_m,10,8.33964,8.94728,6.07855,12.8888,-29.9796,-43.7371,-15.6591,improves
+matched,2,underpass,60,ate_route_m,10,3.54342,3.77353,3.0776,4.5809,-6.23633,-8.52399,-3.99059,improves
+matched,2,underpass,60,course_rmse_outage_deg,10,0.215363,0.275102,0.166535,0.393712,-3.46999,-5.10723,-2.05394,improves
+matched,2,underpass,60,ttr_s,10,4.04568,5.3293,4.33013,6.42967,-4.7,-8,-1.9,improves
 matched,2,underpass,60,cov_95_outage,10,1,1,1,1,0,0,0,no significant difference measured
-matched,2,underpass,120,e_end_m,10,7.96302,10.962,6.66289,16.1947,-249.391,-326.093,-169.363,improves
-matched,2,underpass,120,drift_pct,10,0.754044,1.05953,0.627131,1.56844,-23.6594,-31.6131,-15.8195,improves
-matched,2,underpass,120,cep50_outage_m,10,4.63623,4.93562,3.44942,6.57841,-39.3358,-53.5457,-25.5716,improves
-matched,2,underpass,120,cep95_outage_m,10,11.3346,13.0883,9.18481,17.5791,-214.83,-284.197,-144.899,improves
-matched,2,underpass,120,ate_route_m,10,4.83931,5.07279,4.14087,6.08414,-56.6752,-74.1113,-40.8678,improves
-matched,2,underpass,120,course_rmse_outage_deg,10,0.234205,0.286406,0.204264,0.376497,-10.7509,-14.815,-7.01303,improves
-matched,2,underpass,120,ttr_s,10,5.54568,8.4293,5.23141,11.9514,3.56,0.6,7.32,worsens
-matched,2,underpass,120,cov_95_outage,10,1,0.948917,0.85475,1,-0.0510833,-0.14525,0,no significant difference measured
-matched,2,parking,30,e_end_m,10,3.81781,3.56475,2.24891,4.81588,-7.17335,-10.4897,-3.71893,improves
-matched,2,parking,30,drift_pct,10,3.88787,3.8506,2.43366,5.23409,-7.68957,-11.0661,-4.09341,improves
-matched,2,parking,30,cep50_outage_m,10,2.70047,2.88053,1.9897,3.76364,-1.64595,-2.45794,-0.849655,improves
-matched,2,parking,30,cep95_outage_m,10,3.81582,4.07645,2.93438,5.19222,-5.9813,-8.5651,-3.34511,improves
-matched,2,parking,30,ate_route_m,10,2.70934,2.8072,2.52736,3.16374,-1.78895,-2.10541,-1.47683,improves
-matched,2,parking,30,course_rmse_outage_deg,10,0.349861,0.356977,0.233184,0.5008,-4.5716,-6.53105,-2.76592,improves
-matched,2,parking,30,ttr_s,10,4.03982,5.14713,4.03325,6.85379,-3.2,-7,0.5,no significant difference measured
-matched,2,parking,30,cov_95_outage,10,1,0.814667,0.624333,0.952333,-0.114667,-0.311083,0.0506667,no significant difference measured
-matched,2,parking,60,e_end_m,10,2.89809,3.17642,2.2518,4.14775,-41.1551,-51.9447,-29.8182,improves
-matched,2,parking,60,drift_pct,10,2.40576,2.30652,1.66042,2.93125,-29.5037,-36.9794,-22.1424,improves
-matched,2,parking,60,cep50_outage_m,10,2.92657,3.05649,2.15126,4.01654,-7.86406,-10.7235,-4.96654,improves
-matched,2,parking,60,cep95_outage_m,10,4.00154,4.17548,3.14836,5.17233,-35.2554,-45.1506,-24.8566,improves
-matched,2,parking,60,ate_route_m,10,2.78059,2.87303,2.54314,3.2774,-6.65426,-8.33785,-5.10432,improves
-matched,2,parking,60,course_rmse_outage_deg,10,0.353301,0.405119,0.271192,0.561578,-10.6266,-14.9724,-7.08339,improves
-matched,2,parking,60,ttr_s,10,4.078,4.64713,4.0729,5.3574,-4.7,-8.7,-1.4,improves
-matched,2,parking,60,cov_95_outage,10,1,0.862167,0.708,0.973667,-0.1025,-0.265679,0.0253333,no significant difference measured
-matched,2,parking,120,e_end_m,10,2.65123,3.21909,2.35658,4.12619,-236.175,-305.458,-167.857,improves
-matched,2,parking,120,drift_pct,10,1.1138,1.25018,0.931334,1.60479,-95.2599,-129.001,-64.7894,improves
-matched,2,parking,120,cep50_outage_m,10,2.88966,3.13722,2.20875,4.07027,-41.2792,-52.0212,-29.8295,improves
-matched,2,parking,120,cep95_outage_m,10,3.86426,4.00167,3.08565,4.91278,-206.495,-266.388,-147.141,improves
-matched,2,parking,120,ate_route_m,10,2.87099,3.07481,2.70375,3.50263,-51.1187,-63.7663,-38.3531,improves
-matched,2,parking,120,course_rmse_outage_deg,10,0.386577,0.440719,0.291093,0.6425,-41.1039,-53.3114,-28.2421,improves
+matched,2,underpass,120,e_end_m,10,6.47877,8.76435,5.02108,13.6266,-251.588,-328.385,-171.814,improves
+matched,2,underpass,120,drift_pct,10,0.56868,0.838051,0.4707,1.29316,-23.8809,-31.8218,-16.1382,improves
+matched,2,underpass,120,cep50_outage_m,10,3.78368,4.23703,3.08802,5.56739,-40.0344,-54.2678,-26.7688,improves
+matched,2,underpass,120,cep95_outage_m,10,10.2613,11.4142,7.84816,15.9737,-216.504,-285.158,-147.387,improves
+matched,2,underpass,120,ate_route_m,10,4.4131,4.75618,3.9291,5.7052,-56.9918,-74.346,-41.3618,improves
+matched,2,underpass,120,course_rmse_outage_deg,10,0.237612,0.286403,0.204111,0.37658,-10.7509,-14.8169,-7.01151,improves
+matched,2,underpass,120,ttr_s,10,8.02398,9.2493,6.14245,12.7467,4.38,1.3,7.9005,worsens
+matched,2,underpass,120,cov_95_outage,10,1,1,1,1,0,0,0,no significant difference measured
+matched,2,parking,30,e_end_m,10,3.55003,3.45921,2.22246,4.62545,-7.27889,-10.6127,-3.82139,improves
+matched,2,parking,30,drift_pct,10,3.69791,3.74593,2.41173,5.0596,-7.79425,-11.158,-4.17126,improves
+matched,2,parking,30,cep50_outage_m,10,2.51117,2.56281,1.65041,3.46906,-1.96367,-2.80588,-1.10148,improves
+matched,2,parking,30,cep95_outage_m,10,3.85737,3.84441,2.71795,4.95971,-6.21335,-8.94313,-3.4785,improves
+matched,2,parking,30,ate_route_m,10,2.56269,2.72138,2.43896,3.10459,-1.87477,-2.1812,-1.55935,improves
+matched,2,parking,30,course_rmse_outage_deg,10,0.349781,0.35849,0.234176,0.50358,-4.57009,-6.53012,-2.76456,improves
+matched,2,parking,30,ttr_s,10,4.06349,5.24713,4.12078,6.94953,-3.1,-6.8025,0.6,no significant difference measured
+matched,2,parking,30,cov_95_outage,10,1,0.841667,0.652,0.974667,-0.0876667,-0.288,0.078,no significant difference measured
+matched,2,parking,60,e_end_m,10,2.66985,2.80044,1.85284,3.81595,-41.5311,-52.479,-30.0954,improves
+matched,2,parking,60,drift_pct,10,2.2686,2.00683,1.36526,2.71103,-29.8034,-37.5089,-22.2528,improves
+matched,2,parking,60,cep50_outage_m,10,2.7166,2.71558,1.77834,3.72609,-8.20496,-11.1519,-5.26136,improves
+matched,2,parking,60,cep95_outage_m,10,4.04357,3.87049,2.83604,4.91021,-35.5604,-45.6255,-25.0134,improves
+matched,2,parking,60,ate_route_m,10,2.5275,2.77926,2.44161,3.21498,-6.74803,-8.44635,-5.14826,improves
+matched,2,parking,60,course_rmse_outage_deg,10,0.352837,0.406068,0.270426,0.564972,-10.6257,-14.9725,-7.08062,improves
+matched,2,parking,60,ttr_s,10,4.03982,4.34713,4.02986,4.96608,-5,-9,-1.8,improves
+matched,2,parking,60,cov_95_outage,10,1,0.8785,0.726,0.987333,-0.0861667,-0.241975,0.039,no significant difference measured
+matched,2,parking,120,e_end_m,10,2.41262,2.93257,2.03001,3.86303,-236.461,-306.095,-167.988,improves
+matched,2,parking,120,drift_pct,10,0.982925,1.13229,0.797239,1.49996,-95.3778,-129.217,-64.876,improves
+matched,2,parking,120,cep50_outage_m,10,2.65328,2.79422,1.82955,3.78419,-41.6223,-52.6036,-30.0976,improves
+matched,2,parking,120,cep95_outage_m,10,3.72974,3.68798,2.72699,4.65777,-206.809,-266.896,-147.29,improves
+matched,2,parking,120,ate_route_m,10,2.61201,2.95974,2.55117,3.43337,-51.2338,-64.0409,-38.3895,improves
+matched,2,parking,120,course_rmse_outage_deg,10,0.389002,0.441548,0.290921,0.644977,-41.103,-53.3108,-28.2401,improves
 matched,2,parking,120,ttr_s,10,4.05807,4.54713,4.03379,5.55146,-0.8,-2,0,no significant difference measured
-matched,2,parking,120,cov_95_outage,10,1,0.916667,0.81205,0.986833,-0.0656667,-0.17325,0.0126667,no significant difference measured
-matched,2,urban_canyon,30,e_end_m,10,2.64911,3.03869,2.35404,3.87052,-9.55077,-13.2524,-5.84159,improves
-matched,2,urban_canyon,30,drift_pct,10,0.859925,1.10339,0.857662,1.39212,-3.47369,-4.913,-2.08922,improves
-matched,2,urban_canyon,30,cep50_outage_m,10,2.95646,3.23851,2.48281,4.09009,-1.35943,-2.36275,-0.28371,improves
-matched,2,urban_canyon,30,cep95_outage_m,10,4.73639,5.24863,3.71527,6.97109,-6.1895,-8.85472,-3.64396,improves
-matched,2,urban_canyon,30,ate_route_m,10,3.89009,3.6283,3.21893,3.99965,-2.79399,-3.23312,-2.34447,improves
-matched,2,urban_canyon,30,course_rmse_outage_deg,10,0.195052,0.22003,0.159513,0.284238,-2.7484,-3.81254,-1.72914,improves
-matched,2,urban_canyon,30,ttr_s,10,4.08185,6.64764,4.74274,9.05227,0.81,-0.68,2.6,no significant difference measured
-matched,2,urban_canyon,30,cov_95_outage,10,1,0.833667,0.601,1,-0.079,-0.200333,0,no significant difference measured
-matched,2,urban_canyon,60,e_end_m,10,6.18324,5.59127,3.92182,7.27426,-47.9781,-61.4138,-33.4279,improves
-matched,2,urban_canyon,60,drift_pct,10,1.16115,1.0805,0.771282,1.37773,-9.50493,-12.2253,-6.67426,improves
-matched,2,urban_canyon,60,cep50_outage_m,10,2.74407,3.66402,2.77597,4.65949,-8.96539,-12.3466,-5.63935,improves
-matched,2,urban_canyon,60,cep95_outage_m,10,9.26614,9.09713,7.07705,11.2636,-38.6221,-51.0218,-25.3312,improves
-matched,2,urban_canyon,60,ate_route_m,10,3.97339,3.95788,3.52341,4.37352,-7.86757,-10.2081,-5.49048,improves
-matched,2,urban_canyon,60,course_rmse_outage_deg,10,0.170167,0.21556,0.154442,0.284522,-5.32542,-7.25767,-3.49152,improves
-matched,2,urban_canyon,60,ttr_s,10,4.04416,4.13764,4.02752,4.33648,-26.93,-55.7425,-5.1075,improves
-matched,2,urban_canyon,60,cov_95_outage,10,0.961667,0.8435,0.673167,0.9735,-0.112833,-0.231204,-0.0265,coverage lower
-matched,2,urban_canyon,120,e_end_m,10,7.08102,8.47939,5.6928,11.8269,-304.728,-369.292,-232.566,improves
-matched,2,urban_canyon,120,drift_pct,10,0.928285,1.00685,0.713395,1.34077,-37.8719,-46.3994,-29.1541,improves
-matched,2,urban_canyon,120,cep50_outage_m,10,6.02367,5.24589,3.92215,6.46922,-48.4257,-61.4304,-34.3971,improves
-matched,2,urban_canyon,120,cep95_outage_m,10,9.55092,9.94012,7.93593,11.8704,-263.486,-318.212,-201.446,improves
-matched,2,urban_canyon,120,ate_route_m,10,4.28797,4.38556,3.87718,4.90138,-66.4577,-80.9676,-49.4441,improves
-matched,2,urban_canyon,120,course_rmse_outage_deg,10,0.240971,0.236094,0.183419,0.287249,-18.3749,-25.9249,-11.4868,improves
-matched,2,urban_canyon,120,ttr_s,10,4.05747,5.23764,4.21858,6.54524,-1.94,-6.22,1,no significant difference measured
-matched,2,urban_canyon,120,cov_95_outage,10,0.669167,0.6835,0.513631,0.860254,-0.294667,-0.449335,-0.130813,coverage lower
-matched,2,forest,30,e_end_m,10,3.037,2.91379,2.23709,3.54263,-9.63725,-14.3542,-6.08751,improves
-matched,2,forest,30,drift_pct,10,0.621381,0.642514,0.486259,0.82816,-2.17512,-3.18175,-1.31811,improves
-matched,2,forest,30,cep50_outage_m,10,2.10023,2.46137,2.02959,2.97133,-1.44629,-3.163,-0.0432801,improves
-matched,2,forest,30,cep95_outage_m,10,3.12141,3.1393,2.65095,3.65322,-8.17384,-12.4446,-5.07059,improves
-matched,2,forest,30,ate_route_m,10,4.38904,4.61219,3.82681,5.43838,-1.4893,-2.21028,-0.875048,improves
-matched,2,forest,30,course_rmse_outage_deg,10,0.214048,0.233146,0.172721,0.296525,-1.10126,-1.65879,-0.627568,improves
+matched,2,parking,120,cov_95_outage,10,1,0.925667,0.829515,0.993667,-0.0566667,-0.158917,0.0195,no significant difference measured
+matched,2,urban_canyon,30,e_end_m,10,2.66661,2.69287,1.94406,3.49647,-9.89659,-13.5863,-6.22182,improves
+matched,2,urban_canyon,30,drift_pct,10,0.861322,0.982608,0.714697,1.27185,-3.59447,-4.98959,-2.21329,improves
+matched,2,urban_canyon,30,cep50_outage_m,10,2.48662,2.80209,2.08639,3.66375,-1.79584,-2.70107,-0.797103,improves
+matched,2,urban_canyon,30,cep95_outage_m,10,4.0977,4.75577,3.26677,6.52315,-6.68237,-9.29722,-4.21627,improves
+matched,2,urban_canyon,30,ate_route_m,10,3.6367,3.52118,3.01781,3.97209,-2.9011,-3.31998,-2.45617,improves
+matched,2,urban_canyon,30,course_rmse_outage_deg,10,0.193516,0.220387,0.159294,0.285576,-2.74805,-3.81288,-1.72853,improves
+matched,2,urban_canyon,30,ttr_s,10,4.08185,6.53764,4.74177,8.8321,0.7,-0.8,2.5025,no significant difference measured
+matched,2,urban_canyon,30,cov_95_outage,10,1,0.876,0.694333,1,-0.0366667,-0.0916667,0,no significant difference measured
+matched,2,urban_canyon,60,e_end_m,10,4.32687,4.4882,2.97013,6.45121,-49.0812,-62.7851,-33.9678,improves
+matched,2,urban_canyon,60,drift_pct,10,0.894593,0.884124,0.598993,1.23296,-9.70131,-12.488,-6.77779,improves
+matched,2,urban_canyon,60,cep50_outage_m,10,2.72892,3.105,2.32816,4.02553,-9.52442,-13.042,-6.01915,improves
+matched,2,urban_canyon,60,cep95_outage_m,10,8.72254,8.29224,6.27649,10.3917,-39.427,-51.9534,-25.9635,improves
+matched,2,urban_canyon,60,ate_route_m,10,3.68683,3.67015,3.21335,4.10764,-8.15529,-10.4824,-5.80516,improves
+matched,2,urban_canyon,60,course_rmse_outage_deg,10,0.16871,0.216199,0.154366,0.286147,-5.32478,-7.25805,-3.48986,improves
+matched,2,urban_canyon,60,ttr_s,10,4.04416,5.03764,4.02905,6.44409,-26.03,-54.045,-4.9075,improves
+matched,2,urban_canyon,60,cov_95_outage,10,1,0.9315,0.828833,1,-0.0248333,-0.0598333,0,no significant difference measured
+matched,2,urban_canyon,120,e_end_m,10,4.81757,6.06371,3.15939,9.29837,-307.144,-371.779,-234.714,improves
+matched,2,urban_canyon,120,drift_pct,10,0.630536,0.715031,0.398465,1.06192,-38.1637,-46.6736,-29.3691,improves
+matched,2,urban_canyon,120,cep50_outage_m,10,2.86527,3.26018,2.32669,4.20599,-50.4115,-63.458,-36.5218,improves
+matched,2,urban_canyon,120,cep95_outage_m,10,8.63423,8.88843,7.24498,10.4231,-264.538,-318.85,-202.286,improves
+matched,2,urban_canyon,120,ate_route_m,10,3.76725,3.79496,3.24964,4.33826,-67.0483,-81.5464,-50.2238,improves
+matched,2,urban_canyon,120,course_rmse_outage_deg,10,0.244159,0.240345,0.188895,0.291301,-18.3707,-25.919,-11.479,improves
+matched,2,urban_canyon,120,ttr_s,10,4.06854,6.53764,4.33364,9.54971,-0.64,-5.72,4,no significant difference measured
+matched,2,urban_canyon,120,cov_95_outage,10,1,0.96575,0.914417,1,-0.0124167,-0.0299167,0,no significant difference measured
+matched,2,forest,30,e_end_m,10,2.95839,2.81893,2.18718,3.41041,-9.73211,-14.4332,-6.19506,improves
+matched,2,forest,30,drift_pct,10,0.604137,0.616879,0.478079,0.780303,-2.20076,-3.21043,-1.3481,improves
+matched,2,forest,30,cep50_outage_m,10,2.00692,2.1967,1.7886,2.67971,-1.71096,-3.37813,-0.378272,improves
+matched,2,forest,30,cep95_outage_m,10,3.10953,3.00641,2.51865,3.4755,-8.30672,-12.5767,-5.16442,improves
+matched,2,forest,30,ate_route_m,10,4.41699,4.58267,3.80985,5.4022,-1.51883,-2.24034,-0.902182,improves
+matched,2,forest,30,course_rmse_outage_deg,10,0.214088,0.235367,0.175874,0.298643,-1.09904,-1.65318,-0.626681,improves
 matched,2,forest,30,ttr_s,10,4.02218,4.03615,4.01798,4.05544,-2.3,-4.3,-0.8,improves
-matched,2,forest,30,cov_95_outage,10,1,0.998333,0.995,1,-0.00166667,-0.005,0,no significant difference measured
-matched,2,forest,60,e_end_m,10,5.85864,5.86127,5.00515,6.78259,-59.7162,-75.0659,-46.2519,improves
-matched,2,forest,60,drift_pct,10,0.59744,0.658497,0.530374,0.783749,-6.72959,-8.67788,-5.03784,improves
-matched,2,forest,60,cep50_outage_m,10,3.1037,2.98016,2.45577,3.50511,-9.61383,-14.3184,-6.14481,improves
-matched,2,forest,60,cep95_outage_m,10,5.85828,5.76641,5.04129,6.5116,-51.5224,-65.6001,-39.5614,improves
-matched,2,forest,60,ate_route_m,10,4.66395,4.48643,3.77468,5.2432,-9.00748,-11.7184,-6.81814,improves
-matched,2,forest,60,course_rmse_outage_deg,10,0.235655,0.283852,0.202618,0.370691,-3.24892,-4.29405,-2.3279,improves
+matched,2,forest,30,cov_95_outage,10,1,1,1,1,0,0,0,no significant difference measured
+matched,2,forest,60,e_end_m,10,5.77577,5.64409,4.91798,6.3782,-59.9334,-75.1167,-46.6638,improves
+matched,2,forest,60,drift_pct,10,0.578867,0.634463,0.517802,0.753612,-6.75363,-8.69265,-5.08596,improves
+matched,2,forest,60,cep50_outage_m,10,2.99717,2.85324,2.36576,3.3455,-9.74075,-14.4326,-6.26313,improves
+matched,2,forest,60,cep95_outage_m,10,5.70069,5.53314,4.92774,6.08422,-51.7557,-65.6679,-39.9518,improves
+matched,2,forest,60,ate_route_m,10,4.58135,4.45708,3.74765,5.23364,-9.03683,-11.7374,-6.8503,improves
+matched,2,forest,60,course_rmse_outage_deg,10,0.235577,0.285743,0.203983,0.37228,-3.24703,-4.29305,-2.3267,improves
 matched,2,forest,60,ttr_s,10,4.06608,8.63615,4.04482,17.2341,3.8,-1.4,12.8025,no significant difference measured
-matched,2,forest,60,cov_95_outage,10,1,0.999167,0.9975,1,-0.000833333,-0.0025,0,no significant difference measured
-matched,2,forest,120,e_end_m,10,9.97487,13.0687,8.67271,17.5672,-395.156,-479.756,-312.856,improves
-matched,2,forest,120,drift_pct,10,0.596129,0.720002,0.475567,0.974397,-22.5029,-28.9963,-16.7448,improves
-matched,2,forest,120,cep50_outage_m,10,5.10668,5.42812,4.35633,6.54971,-60.2944,-75.5262,-46.7065,improves
-matched,2,forest,120,cep95_outage_m,10,9.2808,12.0093,8.47224,15.64,-345.379,-417.114,-274.523,improves
-matched,2,forest,120,ate_route_m,10,5.86854,5.74633,4.82695,6.67533,-88.1492,-105.345,-70.8328,improves
-matched,2,forest,120,course_rmse_outage_deg,10,0.347684,0.438345,0.282186,0.620783,-11.9913,-17.7737,-7.36545,improves
+matched,2,forest,60,cov_95_outage,10,1,1,1,1,0,0,0,no significant difference measured
+matched,2,forest,120,e_end_m,10,9.62183,12.8129,8.54953,17.1599,-395.411,-479.955,-313.355,improves
+matched,2,forest,120,drift_pct,10,0.571009,0.705522,0.466739,0.954919,-22.5173,-29.0163,-16.7679,improves
+matched,2,forest,120,cep50_outage_m,10,5.05689,5.20217,4.23625,6.14917,-60.5203,-75.689,-47.1124,improves
+matched,2,forest,120,cep95_outage_m,10,9.16962,11.7044,8.2678,15.2749,-345.684,-417.365,-274.929,improves
+matched,2,forest,120,ate_route_m,10,5.73486,5.64008,4.74977,6.54295,-88.2555,-105.429,-71.0002,improves
+matched,2,forest,120,course_rmse_outage_deg,10,0.348296,0.440005,0.284925,0.623649,-11.9896,-17.7705,-7.3649,improves
 matched,2,forest,120,ttr_s,10,4.06608,7.43615,4.04701,12.847,-3.3,-8.705,-0.2,improves
-matched,2,forest,120,cov_95_outage,10,1,0.991417,0.97825,1,-0.00858333,-0.02175,0,no significant difference measured
-matched,3,tunnel,30,e_end_m,10,5.8281,5.016,3.28495,6.67592,-0.342042,-0.726232,-0.00577673,improves
-matched,3,tunnel,30,drift_pct,10,1.00891,0.907397,0.614563,1.18909,-0.0679193,-0.142638,-0.00308284,improves
-matched,3,tunnel,30,cep50_outage_m,10,1.971,2.48024,1.80466,3.182,-0.0744205,-0.215083,0.0187887,no significant difference measured
-matched,3,tunnel,30,cep95_outage_m,10,5.48589,5.30688,4.30741,6.35343,-0.0918159,-0.309455,0.135524,no significant difference measured
-matched,3,tunnel,30,ate_route_m,10,3.81369,3.74011,3.15454,4.32401,-0.00708634,-0.0167974,0.00408191,no significant difference measured
-matched,3,tunnel,30,course_rmse_outage_deg,10,0.108152,0.16248,0.0960999,0.253446,0.000212961,-0.00012371,0.000567004,no significant difference measured
-matched,3,tunnel,30,ttr_s,10,4.05132,5.03855,4.04962,6.43529,0.2,0,0.6,no significant difference measured
-matched,3,tunnel,30,cov_95_outage,10,1,0.999667,0.999,1,0,0,0,no significant difference measured
-matched,3,tunnel,60,e_end_m,10,11.6277,12.542,8.19395,17.2617,-0.22986,-2.11417,1.52866,no significant difference measured
-matched,3,tunnel,60,drift_pct,10,1.18132,1.14183,0.762295,1.51225,-0.0351426,-0.203511,0.124457,no significant difference measured
-matched,3,tunnel,60,cep50_outage_m,10,5.45798,5.16147,3.77162,6.56249,0.297569,-0.0463493,0.708544,no significant difference measured
-matched,3,tunnel,60,cep95_outage_m,10,13.3733,13.6209,10.1886,17.2302,-0.588215,-2.60955,1.32257,no significant difference measured
-matched,3,tunnel,60,ate_route_m,10,5.41954,4.81539,4.04803,5.47024,-0.0215052,-0.252136,0.203162,no significant difference measured
-matched,3,tunnel,60,course_rmse_outage_deg,10,0.162567,0.227602,0.137953,0.359302,-0.00209671,-0.00632447,0.00123983,no significant difference measured
-matched,3,tunnel,60,ttr_s,10,5.5356,7.13855,5.13767,9.43467,0,0,0,no significant difference measured
-matched,3,tunnel,60,cov_95_outage,10,1,0.939167,0.864,1,-0.035,-0.0736708,0,no significant difference measured
-matched,3,tunnel,120,e_end_m,10,26.5049,26.1411,17.2216,34.7943,0.410792,-7.6696,8.40497,no significant difference measured
-matched,3,tunnel,120,drift_pct,10,1.25778,1.17345,0.819986,1.52031,-0.0236941,-0.409755,0.345778,no significant difference measured
-matched,3,tunnel,120,cep50_outage_m,10,10.4223,11.848,7.71174,16.5352,1.17706,-0.6423,3.39966,no significant difference measured
-matched,3,tunnel,120,cep95_outage_m,10,27.647,26.4942,18.6087,34.2488,-1.95614,-9.76166,5.08316,no significant difference measured
-matched,3,tunnel,120,ate_route_m,10,8.50467,9.26775,6.94414,11.6071,0.0607396,-1.33242,1.67502,no significant difference measured
-matched,3,tunnel,120,course_rmse_outage_deg,10,0.269318,0.344498,0.215624,0.538287,-0.00350035,-0.0154222,0.00913942,no significant difference measured
-matched,3,tunnel,120,ttr_s,10,4.05474,5.33855,4.0502,6.64907,0.5,0,1.5,no significant difference measured
-matched,3,tunnel,120,cov_95_outage,10,1,0.828333,0.656667,1,-0.0685,-0.20325,0.0371667,no significant difference measured
-matched,3,underpass,30,e_end_m,10,3.20258,3.52866,2.40815,4.73814,-0.334304,-0.946187,0.0450633,no significant difference measured
-matched,3,underpass,30,drift_pct,10,0.871769,0.994811,0.655837,1.39006,-0.0773378,-0.222076,0.0182053,no significant difference measured
-matched,3,underpass,30,cep50_outage_m,10,2.31864,2.66433,1.88664,3.49505,-0.0684598,-0.142061,0.00812299,no significant difference measured
-matched,3,underpass,30,cep95_outage_m,10,3.68334,4.60104,3.01052,6.23827,-0.371489,-0.851336,0.0107292,no significant difference measured
-matched,3,underpass,30,ate_route_m,10,3.34389,3.36561,2.89543,3.8412,-0.00842656,-0.0229087,0.00437399,no significant difference measured
-matched,3,underpass,30,course_rmse_outage_deg,10,0.197275,0.217906,0.14617,0.292375,0.000459181,5.65109e-05,0.000883264,worsens
+matched,2,forest,120,cov_95_outage,10,1,0.999083,0.99725,1,-0.000916667,-0.00275,0,no significant difference measured
+matched,3,tunnel,30,e_end_m,10,6.05676,4.8447,3.06051,6.53491,-0.359318,-0.919153,0.179635,no significant difference measured
+matched,3,tunnel,30,drift_pct,10,1.04909,0.874569,0.568963,1.17038,-0.0699982,-0.169642,0.0279775,no significant difference measured
+matched,3,tunnel,30,cep50_outage_m,10,2.04374,2.34948,1.6825,3.00742,-0.0599268,-0.142561,0.0197027,no significant difference measured
+matched,3,tunnel,30,cep95_outage_m,10,5.75768,5.19513,4.21814,6.17428,-0.0706654,-0.614562,0.39491,no significant difference measured
+matched,3,tunnel,30,ate_route_m,10,3.82515,3.75756,3.2084,4.31071,-0.0111719,-0.0403219,0.011413,no significant difference measured
+matched,3,tunnel,30,course_rmse_outage_deg,10,0.10686,0.162054,0.0955219,0.253369,0.000334357,1.50146e-05,0.000675722,worsens
+matched,3,tunnel,30,ttr_s,10,4.03771,4.83855,4.02689,6.05618,0,0,0,no significant difference measured
+matched,3,tunnel,30,cov_95_outage,10,1,0.996667,0.99,1,0,0,0,no significant difference measured
+matched,3,tunnel,60,e_end_m,10,10.8429,11.4417,7.52369,15.6938,-1.30659,-2.8938,0.227685,no significant difference measured
+matched,3,tunnel,60,drift_pct,10,1.02073,1.04132,0.703741,1.38464,-0.132835,-0.275346,0.0107328,no significant difference measured
+matched,3,tunnel,60,cep50_outage_m,10,5.08722,4.62548,3.14345,6.03944,-0.0418345,-0.375791,0.390296,no significant difference measured
+matched,3,tunnel,60,cep95_outage_m,10,12.1665,12.9153,9.76138,16.1282,-1.31139,-2.67897,-0.0102821,improves
+matched,3,tunnel,60,ate_route_m,10,5.2514,4.73109,4.00873,5.34646,-0.130069,-0.256133,0.0151944,no significant difference measured
+matched,3,tunnel,60,course_rmse_outage_deg,10,0.162241,0.22711,0.137352,0.358181,-0.00217378,-0.00635114,0.00108793,no significant difference measured
+matched,3,tunnel,60,ttr_s,10,5.5356,6.83855,5.04989,8.8315,0,0,0,no significant difference measured
+matched,3,tunnel,60,cov_95_outage,10,1,0.967667,0.918,1,-0.00516667,-0.0175,0.002,no significant difference measured
+matched,3,tunnel,120,e_end_m,10,24.8288,24.5569,16.9745,32.0739,-1.09366,-10.3696,6.67249,no significant difference measured
+matched,3,tunnel,120,drift_pct,10,1.17041,1.09841,0.791811,1.39492,-0.0939902,-0.549907,0.282423,no significant difference measured
+matched,3,tunnel,120,cep50_outage_m,10,8.04656,11.0413,7.38066,15.2601,0.348186,-1.27516,2.37964,no significant difference measured
+matched,3,tunnel,120,cep95_outage_m,10,26.9073,25.1316,18.2751,31.8934,-3.28773,-11.0469,3.38128,no significant difference measured
+matched,3,tunnel,120,ate_route_m,10,8.49867,8.83171,6.88248,10.7821,-0.388254,-1.81199,0.909236,no significant difference measured
+matched,3,tunnel,120,course_rmse_outage_deg,10,0.271324,0.344106,0.217399,0.534035,-0.00374426,-0.0169589,0.0102025,no significant difference measured
+matched,3,tunnel,120,ttr_s,10,4.05474,4.83855,4.03199,5.94649,0,0,0,no significant difference measured
+matched,3,tunnel,120,cov_95_outage,10,1,0.861333,0.719006,1,-0.0395833,-0.135583,0.0363333,no significant difference measured
+matched,3,underpass,30,e_end_m,10,3.03227,3.53259,2.40176,4.74654,-0.361867,-1.01557,0.0927585,no significant difference measured
+matched,3,underpass,30,drift_pct,10,0.884098,0.995903,0.651913,1.41117,-0.0849805,-0.243215,0.0350541,no significant difference measured
+matched,3,underpass,30,cep50_outage_m,10,2.21622,2.64251,1.86483,3.46664,-0.0975461,-0.2229,0.0175711,no significant difference measured
+matched,3,underpass,30,cep95_outage_m,10,3.59137,4.60062,3.0622,6.15055,-0.421342,-0.937802,0.032651,no significant difference measured
+matched,3,underpass,30,ate_route_m,10,3.26548,3.29806,2.81638,3.79456,-0.0107136,-0.0290614,0.00619317,no significant difference measured
+matched,3,underpass,30,course_rmse_outage_deg,10,0.19841,0.218693,0.146777,0.292961,0.00059372,-7.38831e-05,0.00137469,no significant difference measured
 matched,3,underpass,30,ttr_s,10,5.04412,8.4293,4.82862,12.8478,0,0,0,no significant difference measured
 matched,3,underpass,30,cov_95_outage,10,1,1,1,1,0,0,0,no significant difference measured
-matched,3,underpass,60,e_end_m,10,6.54157,7.59624,4.18287,12.4026,-0.451042,-1.02072,0.124048,no significant difference measured
-matched,3,underpass,60,drift_pct,10,1.03262,1.17773,0.65366,1.94098,-0.0758947,-0.162725,0.0125121,no significant difference measured
-matched,3,underpass,60,cep50_outage_m,10,3.03577,3.74021,2.45378,5.09652,-0.378668,-0.922469,0.0122319,no significant difference measured
-matched,3,underpass,60,cep95_outage_m,10,6.71228,8.16641,5.26489,12.4455,-0.878301,-1.95625,-0.108485,improves
-matched,3,underpass,60,ate_route_m,10,3.45277,3.79095,3.09787,4.59193,-0.0744733,-0.142922,-0.0177334,improves
-matched,3,underpass,60,course_rmse_outage_deg,10,0.217137,0.275418,0.166885,0.395618,0.000954541,9.41373e-05,0.00183336,worsens
-matched,3,underpass,60,ttr_s,10,4.04827,6.1193,4.33735,8.29556,0,0,0,no significant difference measured
+matched,3,underpass,60,e_end_m,10,5.64347,7.95056,4.22768,13.2198,0.149677,-0.531823,0.900776,no significant difference measured
+matched,3,underpass,60,drift_pct,10,0.903846,1.23117,0.663465,2.0817,0.0198105,-0.0869048,0.140015,no significant difference measured
+matched,3,underpass,60,cep50_outage_m,10,3.13528,3.73045,2.49798,5.05876,-0.192548,-0.61703,0.182836,no significant difference measured
+matched,3,underpass,60,cep95_outage_m,10,6.43337,8.32185,4.97095,13.2597,-0.62543,-2.50209,0.920002,no significant difference measured
+matched,3,underpass,60,ate_route_m,10,3.44021,3.75238,3.01722,4.6394,-0.0211438,-0.128785,0.106324,no significant difference measured
+matched,3,underpass,60,course_rmse_outage_deg,10,0.21645,0.276175,0.166902,0.395924,0.00107249,-0.000222884,0.00234225,no significant difference measured
+matched,3,underpass,60,ttr_s,10,4.04568,5.3293,4.33013,6.42967,0,0,0,no significant difference measured
 matched,3,underpass,60,cov_95_outage,10,1,1,1,1,0,0,0,no significant difference measured
-matched,3,underpass,120,e_end_m,10,8.30773,10.2872,6.57744,14.5303,-0.674861,-2.12861,0.438889,no significant difference measured
-matched,3,underpass,120,drift_pct,10,0.764534,0.988922,0.618143,1.40432,-0.0706131,-0.205933,0.0328837,no significant difference measured
-matched,3,underpass,120,cep50_outage_m,10,4.28027,4.63406,3.22532,6.20931,-0.301562,-0.682342,0.0440613,no significant difference measured
-matched,3,underpass,120,cep95_outage_m,10,11.8251,12.5526,9.11228,16.3823,-0.535718,-1.56169,0.4349,no significant difference measured
-matched,3,underpass,120,ate_route_m,10,4.59181,4.92594,4.03355,5.8878,-0.14685,-0.357457,0.0238977,no significant difference measured
-matched,3,underpass,120,course_rmse_outage_deg,10,0.25859,0.290614,0.208869,0.380473,0.00420895,-0.00306255,0.0150545,no significant difference measured
-matched,3,underpass,120,ttr_s,10,5.54568,8.4293,5.23141,11.9514,0,0,0,no significant difference measured
-matched,3,underpass,120,cov_95_outage,10,1,0.952917,0.85875,1,0.004,0,0.012,no significant difference measured
-matched,3,parking,30,e_end_m,10,3.54812,3.25923,2.11199,4.36757,-0.305518,-0.646522,-0.0370501,improves
-matched,3,parking,30,drift_pct,10,3.61268,3.51843,2.27366,4.73898,-0.332171,-0.70591,-0.0394115,improves
-matched,3,parking,30,cep50_outage_m,10,2.60073,2.85935,1.96582,3.75275,-0.0211793,-0.0728693,0.0186466,no significant difference measured
-matched,3,parking,30,cep95_outage_m,10,3.54423,3.88638,2.82211,5.01615,-0.190064,-0.460485,0.0295401,no significant difference measured
-matched,3,parking,30,ate_route_m,10,2.68891,2.80002,2.52611,3.15072,-0.00717499,-0.0169142,0.00218965,no significant difference measured
-matched,3,parking,30,course_rmse_outage_deg,10,0.351206,0.354445,0.230036,0.498184,-0.00253183,-0.00816113,0.00293269,no significant difference measured
-matched,3,parking,30,ttr_s,10,4.03982,5.14713,4.03325,6.85379,0,0,0,no significant difference measured
-matched,3,parking,30,cov_95_outage,10,1,0.818333,0.631,0.952667,0.00366667,-0.000666667,0.0113333,no significant difference measured
-matched,3,parking,60,e_end_m,10,2.775,3.12517,2.19224,4.12137,-0.0512457,-0.114178,0.00739419,no significant difference measured
-matched,3,parking,60,drift_pct,10,2.31925,2.26115,1.60851,2.89016,-0.0453713,-0.0974626,-9.03033e-05,improves
-matched,3,parking,60,cep50_outage_m,10,2.83708,3.04833,2.13079,4.02395,-0.00815583,-0.0554835,0.0310672,no significant difference measured
-matched,3,parking,60,cep95_outage_m,10,3.70881,4.01457,3.12485,4.96814,-0.160912,-0.43487,0.0974853,no significant difference measured
-matched,3,parking,60,ate_route_m,10,2.78282,2.86473,2.53531,3.26368,-0.00830076,-0.0208965,0.00500011,no significant difference measured
-matched,3,parking,60,course_rmse_outage_deg,10,0.353808,0.406445,0.268999,0.56401,0.00132572,-0.0113098,0.0143118,no significant difference measured
-matched,3,parking,60,ttr_s,10,4.078,4.64713,4.0729,5.3574,0,0,0,no significant difference measured
-matched,3,parking,60,cov_95_outage,10,1,0.864,0.712167,0.9735,0.00183333,-0.000333333,0.00566667,no significant difference measured
-matched,3,parking,120,e_end_m,10,2.59932,3.19857,2.32854,4.1084,-0.0205191,-0.142269,0.129542,no significant difference measured
-matched,3,parking,120,drift_pct,10,1.0633,1.23846,0.920939,1.58719,-0.0117249,-0.0558603,0.0415478,no significant difference measured
-matched,3,parking,120,cep50_outage_m,10,2.76023,3.11454,2.19027,4.05924,-0.0226841,-0.0758921,0.0247603,no significant difference measured
-matched,3,parking,120,cep95_outage_m,10,3.49355,3.84861,2.9695,4.76137,-0.153057,-0.308447,-0.000559927,improves
-matched,3,parking,120,ate_route_m,10,2.82543,3.06043,2.68562,3.48936,-0.0143727,-0.0329218,0.00511762,no significant difference measured
-matched,3,parking,120,course_rmse_outage_deg,10,0.38137,0.442705,0.290003,0.648851,0.00198637,-0.0034219,0.00679514,no significant difference measured
+matched,3,underpass,120,e_end_m,10,6.80935,8.03199,4.81048,11.7307,-0.732368,-2.25762,0.292372,no significant difference measured
+matched,3,underpass,120,drift_pct,10,0.588107,0.763908,0.4537,1.11466,-0.0741429,-0.216178,0.0215756,no significant difference measured
+matched,3,underpass,120,cep50_outage_m,10,3.69816,4.07702,2.93321,5.471,-0.160016,-0.420001,0.0357123,no significant difference measured
+matched,3,underpass,120,cep95_outage_m,10,9.85463,10.9728,7.45179,15.7078,-0.441388,-1.4264,0.426361,no significant difference measured
+matched,3,underpass,120,ate_route_m,10,4.08062,4.62006,3.78798,5.60619,-0.136119,-0.363024,0.0270491,no significant difference measured
+matched,3,underpass,120,course_rmse_outage_deg,10,0.260275,0.291014,0.208454,0.381852,0.00461078,-0.00216261,0.0143214,no significant difference measured
+matched,3,underpass,120,ttr_s,10,8.02398,9.3293,6.2145,12.8341,0.08,0,0.24,no significant difference measured
+matched,3,underpass,120,cov_95_outage,10,1,1,1,1,0,0,0,no significant difference measured
+matched,3,parking,30,e_end_m,10,3.58375,3.12675,2.13839,4.07219,-0.332459,-0.830099,0.0486751,no significant difference measured
+matched,3,parking,30,drift_pct,10,3.73227,3.38665,2.31581,4.43224,-0.359281,-0.910999,0.0599078,no significant difference measured
+matched,3,parking,30,cep50_outage_m,10,2.5064,2.55621,1.65188,3.45569,-0.00660108,-0.0205864,0.00679025,no significant difference measured
+matched,3,parking,30,cep95_outage_m,10,3.54337,3.61657,2.55625,4.68932,-0.227831,-0.555738,0.0346574,no significant difference measured
+matched,3,parking,30,ate_route_m,10,2.54362,2.71277,2.44101,3.07957,-0.00861439,-0.0243548,0.00334497,no significant difference measured
+matched,3,parking,30,course_rmse_outage_deg,10,0.352373,0.356771,0.231395,0.501289,-0.00171901,-0.00868231,0.0042835,no significant difference measured
+matched,3,parking,30,ttr_s,10,4.06349,5.24713,4.12078,6.94953,0,0,0,no significant difference measured
+matched,3,parking,30,cov_95_outage,10,1,0.850333,0.68,0.974667,0.00866667,0,0.026,no significant difference measured
+matched,3,parking,60,e_end_m,10,2.647,2.76932,1.79834,3.81047,-0.0311233,-0.104703,0.026889,no significant difference measured
+matched,3,parking,60,drift_pct,10,2.26478,1.98134,1.33084,2.66926,-0.0254846,-0.0794442,0.0175889,no significant difference measured
+matched,3,parking,60,cep50_outage_m,10,2.71501,2.72156,1.78681,3.71508,0.00597683,-0.0479304,0.0495825,no significant difference measured
+matched,3,parking,60,cep95_outage_m,10,3.68362,3.69848,2.81315,4.64928,-0.172016,-0.529083,0.125544,no significant difference measured
+matched,3,parking,60,ate_route_m,10,2.52626,2.77108,2.43997,3.1909,-0.00818101,-0.0283701,0.00707207,no significant difference measured
+matched,3,parking,60,course_rmse_outage_deg,10,0.353685,0.404316,0.264968,0.565635,-0.00175197,-0.0141931,0.00840388,no significant difference measured
+matched,3,parking,60,ttr_s,10,4.03982,4.34713,4.02986,4.96608,0,0,0,no significant difference measured
+matched,3,parking,60,cov_95_outage,10,1,0.882667,0.738,0.987333,0.00416667,-0.0005,0.013,no significant difference measured
+matched,3,parking,120,e_end_m,10,2.62021,2.93534,2.03512,3.83691,0.00277437,-0.121491,0.152141,no significant difference measured
+matched,3,parking,120,drift_pct,10,0.968557,1.12845,0.797136,1.48215,-0.00384486,-0.0515386,0.0483467,no significant difference measured
+matched,3,parking,120,cep50_outage_m,10,2.62777,2.78837,1.8388,3.78177,-0.00584606,-0.0650074,0.0353327,no significant difference measured
+matched,3,parking,120,cep95_outage_m,10,3.46295,3.5442,2.68088,4.43984,-0.143781,-0.364737,0.0245029,no significant difference measured
+matched,3,parking,120,ate_route_m,10,2.61064,2.94753,2.54536,3.41189,-0.0122032,-0.0374279,0.00661325,no significant difference measured
+matched,3,parking,120,course_rmse_outage_deg,10,0.380026,0.439618,0.284169,0.6497,-0.00192959,-0.00815316,0.00456711,no significant difference measured
 matched,3,parking,120,ttr_s,10,4.05807,4.54713,4.03379,5.55146,0,0,0,no significant difference measured
-matched,3,parking,120,cov_95_outage,10,1,0.91725,0.812727,0.98675,0.000583333,-0.00075,0.00275,no significant difference measured
-matched,3,urban_canyon,30,e_end_m,10,2.59082,3.04918,2.34867,3.8997,0.0104985,-0.0191645,0.0376028,no significant difference measured
-matched,3,urban_canyon,30,drift_pct,10,0.85062,1.10773,0.855778,1.40609,0.00434522,-0.00569807,0.0138922,no significant difference measured
-matched,3,urban_canyon,30,cep50_outage_m,10,2.99762,3.24661,2.47494,4.11635,0.00809655,-0.012625,0.0290454,no significant difference measured
-matched,3,urban_canyon,30,cep95_outage_m,10,4.67365,5.17321,3.561,6.94361,-0.0754216,-0.21562,0.0559516,no significant difference measured
-matched,3,urban_canyon,30,ate_route_m,10,3.89899,3.63047,3.21749,4.00467,0.00217341,-0.00161515,0.00654817,no significant difference measured
-matched,3,urban_canyon,30,course_rmse_outage_deg,10,0.202584,0.221631,0.15963,0.285758,0.00160097,-0.00298679,0.00599993,no significant difference measured
-matched,3,urban_canyon,30,ttr_s,10,4.08185,6.66764,4.74274,9.09227,0.02,0,0.06,no significant difference measured
-matched,3,urban_canyon,30,cov_95_outage,10,1,0.832667,0.598,1,-0.001,-0.003,0,no significant difference measured
-matched,3,urban_canyon,60,e_end_m,10,6.22376,5.61267,3.96177,7.26233,0.0213923,-0.0306825,0.0654959,no significant difference measured
-matched,3,urban_canyon,60,drift_pct,10,1.16993,1.08532,0.780717,1.38028,0.00481845,-0.00529965,0.0135967,no significant difference measured
-matched,3,urban_canyon,60,cep50_outage_m,10,2.74362,3.66933,2.74324,4.7068,0.0053045,-0.0622415,0.0629997,no significant difference measured
-matched,3,urban_canyon,60,cep95_outage_m,10,8.59402,9.08169,7.16939,11.2,-0.0154329,-1.04625,0.755986,no significant difference measured
-matched,3,urban_canyon,60,ate_route_m,10,3.98769,3.95955,3.54143,4.37492,0.00166996,-0.0471156,0.035531,no significant difference measured
-matched,3,urban_canyon,60,course_rmse_outage_deg,10,0.173802,0.216647,0.155809,0.285928,0.0010872,-0.00212394,0.00420513,no significant difference measured
-matched,3,urban_canyon,60,ttr_s,10,4.04416,4.13764,4.02752,4.33648,0,0,0,no significant difference measured
-matched,3,urban_canyon,60,cov_95_outage,10,0.96,0.840667,0.666667,0.972833,-0.00283333,-0.007,0,no significant difference measured
-matched,3,urban_canyon,120,e_end_m,10,7.08958,8.28773,5.71162,11.2813,-0.191654,-0.620944,0.0669444,no significant difference measured
-matched,3,urban_canyon,120,drift_pct,10,0.936373,0.986273,0.715875,1.28573,-0.0205772,-0.066877,0.00796949,no significant difference measured
-matched,3,urban_canyon,120,cep50_outage_m,10,6.12924,5.27301,3.94075,6.51938,0.0271226,-0.0164677,0.079398,no significant difference measured
-matched,3,urban_canyon,120,cep95_outage_m,10,9.48014,9.84483,7.87127,11.8422,-0.0952851,-0.945426,0.586758,no significant difference measured
-matched,3,urban_canyon,120,ate_route_m,10,4.297,4.38845,3.88746,4.90499,0.00289851,-0.0400905,0.0401253,no significant difference measured
-matched,3,urban_canyon,120,course_rmse_outage_deg,10,0.238094,0.23817,0.185222,0.28998,0.00207588,-0.0024676,0.0066905,no significant difference measured
-matched,3,urban_canyon,120,ttr_s,10,4.08185,11.3176,4.52678,23.844,6.08,0,17.98,no significant difference measured
-matched,3,urban_canyon,120,cov_95_outage,10,0.65,0.67875,0.510333,0.858333,-0.00475,-0.0156708,0.00275,no significant difference measured
-matched,3,forest,30,e_end_m,10,2.92927,2.91919,2.23731,3.57446,0.00540208,-0.117269,0.158332,no significant difference measured
-matched,3,forest,30,drift_pct,10,0.595405,0.642929,0.488283,0.82912,0.00041511,-0.0230775,0.0288914,no significant difference measured
-matched,3,forest,30,cep50_outage_m,10,2.10017,2.4598,2.02767,2.9672,-0.00156548,-0.0209544,0.013265,no significant difference measured
-matched,3,forest,30,cep95_outage_m,10,3.15048,3.14146,2.62897,3.64995,0.00215789,-0.0568385,0.0690014,no significant difference measured
-matched,3,forest,30,ate_route_m,10,4.39008,4.61681,3.83221,5.44077,0.00462199,-0.00529593,0.020389,no significant difference measured
-matched,3,forest,30,course_rmse_outage_deg,10,0.214298,0.233537,0.172895,0.297125,0.000391501,7.65204e-05,0.00073543,worsens
+matched,3,parking,120,cov_95_outage,10,1,0.927417,0.833925,0.993667,0.00175,-0.00125,0.0065,no significant difference measured
+matched,3,urban_canyon,30,e_end_m,10,2.64624,2.70501,1.9485,3.52316,0.012141,-0.0183476,0.0381044,no significant difference measured
+matched,3,urban_canyon,30,drift_pct,10,0.846803,0.98778,0.716136,1.28088,0.00517221,-0.00540944,0.0144151,no significant difference measured
+matched,3,urban_canyon,30,cep50_outage_m,10,2.46393,2.81173,2.08602,3.67813,0.00963886,-0.00769376,0.0327934,no significant difference measured
+matched,3,urban_canyon,30,cep95_outage_m,10,3.92543,4.65668,3.14202,6.40723,-0.0990885,-0.24368,0.0460665,no significant difference measured
+matched,3,urban_canyon,30,ate_route_m,10,3.64406,3.52326,3.01951,3.97559,0.00207877,-0.0018473,0.0060919,no significant difference measured
+matched,3,urban_canyon,30,course_rmse_outage_deg,10,0.202732,0.223357,0.160607,0.288722,0.00296997,-0.00217398,0.00812149,no significant difference measured
+matched,3,urban_canyon,30,ttr_s,10,4.08185,6.53764,4.74177,8.8321,0,0,0,no significant difference measured
+matched,3,urban_canyon,30,cov_95_outage,10,1,0.87,0.677,1,-0.006,-0.0166667,0,no significant difference measured
+matched,3,urban_canyon,60,e_end_m,10,4.55993,4.08447,2.9816,5.11342,-0.40373,-1.41656,0.150882,no significant difference measured
+matched,3,urban_canyon,60,drift_pct,10,0.912314,0.811609,0.594916,1.01083,-0.0725158,-0.260791,0.0317098,no significant difference measured
+matched,3,urban_canyon,60,cep50_outage_m,10,2.7029,3.10323,2.30088,4.0485,-0.00176222,-0.0654836,0.0563112,no significant difference measured
+matched,3,urban_canyon,60,cep95_outage_m,10,6.7029,7.9988,6.08634,10.0962,-0.293438,-1.47667,0.628255,no significant difference measured
+matched,3,urban_canyon,60,ate_route_m,10,3.64928,3.66583,3.22859,4.0981,-0.00432384,-0.0456925,0.0315237,no significant difference measured
+matched,3,urban_canyon,60,course_rmse_outage_deg,10,0.17287,0.218425,0.156674,0.288883,0.00222611,-0.00167317,0.00625733,no significant difference measured
+matched,3,urban_canyon,60,ttr_s,10,4.04416,5.03764,4.02905,6.44409,0,0,0,no significant difference measured
+matched,3,urban_canyon,60,cov_95_outage,10,1,0.926,0.816333,1,-0.0055,-0.0135,0,no significant difference measured
+matched,3,urban_canyon,120,e_end_m,10,4.85531,5.9602,3.2008,9.00445,-0.103509,-0.50436,0.164068,no significant difference measured
+matched,3,urban_canyon,120,drift_pct,10,0.637151,0.705514,0.39707,1.03516,-0.00951716,-0.0530627,0.0195978,no significant difference measured
+matched,3,urban_canyon,120,cep50_outage_m,10,2.91995,3.30938,2.34786,4.27693,0.0491997,0.00758634,0.0970573,worsens
+matched,3,urban_canyon,120,cep95_outage_m,10,8.24918,8.54456,6.93411,10.2391,-0.343873,-1.11336,0.298974,no significant difference measured
+matched,3,urban_canyon,120,ate_route_m,10,3.70555,3.79022,3.23639,4.33583,-0.0047467,-0.0562921,0.042846,no significant difference measured
+matched,3,urban_canyon,120,course_rmse_outage_deg,10,0.241689,0.242183,0.189974,0.295156,0.00183775,-0.00149367,0.00547537,no significant difference measured
+matched,3,urban_canyon,120,ttr_s,10,4.54335,6.63764,4.51364,9.65842,0.1,0,0.3,no significant difference measured
+matched,3,urban_canyon,120,cov_95_outage,10,1,0.957,0.906833,1,-0.00875,-0.02275,0,no significant difference measured
+matched,3,forest,30,e_end_m,10,2.86074,2.82753,2.25348,3.38566,0.00860258,-0.0940994,0.108118,no significant difference measured
+matched,3,forest,30,drift_pct,10,0.579103,0.620378,0.490103,0.776293,0.00349845,-0.0178988,0.0245077,no significant difference measured
+matched,3,forest,30,cep50_outage_m,10,2.06337,2.20593,1.80776,2.67878,0.00922964,-0.0202686,0.0418231,no significant difference measured
+matched,3,forest,30,cep95_outage_m,10,3.02803,2.95704,2.49507,3.4188,-0.049377,-0.104578,0.00230446,no significant difference measured
+matched,3,forest,30,ate_route_m,10,4.41438,4.59008,3.81165,5.41469,0.00741776,-0.00167523,0.0189569,no significant difference measured
+matched,3,forest,30,course_rmse_outage_deg,10,0.21376,0.235662,0.176079,0.299395,0.000294925,-0.000172409,0.000727146,no significant difference measured
 matched,3,forest,30,ttr_s,10,4.02218,4.03615,4.01798,4.05544,0,0,0,no significant difference measured
-matched,3,forest,30,cov_95_outage,10,1,0.998333,0.995,1,0,0,0,no significant difference measured
-matched,3,forest,60,e_end_m,10,5.84427,5.87116,4.93968,6.86106,0.00988442,-0.178609,0.232693,no significant difference measured
-matched,3,forest,60,drift_pct,10,0.649196,0.656427,0.529223,0.781185,-0.00207067,-0.0216035,0.0198567,no significant difference measured
-matched,3,forest,60,cep50_outage_m,10,2.87201,3.00117,2.44531,3.55865,0.0210126,-0.0954476,0.181474,no significant difference measured
-matched,3,forest,60,cep95_outage_m,10,5.72919,5.78918,4.9965,6.61193,0.0227703,-0.182901,0.246564,no significant difference measured
-matched,3,forest,60,ate_route_m,10,4.56867,4.45795,3.74579,5.22685,-0.0284764,-0.0753601,0.000376991,no significant difference measured
-matched,3,forest,60,course_rmse_outage_deg,10,0.233954,0.284286,0.202566,0.371727,0.000433986,-0.000545723,0.00136624,no significant difference measured
-matched,3,forest,60,ttr_s,10,4.06608,5.53615,4.04482,7.93479,-3.1,-9.3,0,no significant difference measured
-matched,3,forest,60,cov_95_outage,10,1,0.999167,0.9975,1,0,0,0,no significant difference measured
-matched,3,forest,120,e_end_m,10,9.55233,13.0895,8.54066,17.6877,0.0207934,-0.266666,0.329289,no significant difference measured
-matched,3,forest,120,drift_pct,10,0.576415,0.71941,0.463175,0.981709,-0.000592024,-0.0163163,0.0149116,no significant difference measured
-matched,3,forest,120,cep50_outage_m,10,4.95369,5.45405,4.31203,6.63802,0.0259239,-0.157083,0.24474,no significant difference measured
-matched,3,forest,120,cep95_outage_m,10,8.74163,11.9777,8.26497,15.7594,-0.0316439,-0.307102,0.261182,no significant difference measured
-matched,3,forest,120,ate_route_m,10,5.76495,5.75664,4.84181,6.67753,0.0103046,-0.0697243,0.0993623,no significant difference measured
-matched,3,forest,120,course_rmse_outage_deg,10,0.349185,0.439089,0.283162,0.620853,0.000744018,-0.00187061,0.00397864,no significant difference measured
-matched,3,forest,120,ttr_s,10,4.06608,7.43615,4.04701,12.847,0,0,0,no significant difference measured
-matched,3,forest,120,cov_95_outage,10,1,0.96825,0.913083,1,-0.0231667,-0.069,0,no significant difference measured
-matched,4,tunnel,30,e_end_m,10,4.05605,4.38188,2.71313,6.16604,-0.634116,-1.44511,-0.0652933,improves
-matched,4,tunnel,30,drift_pct,10,0.747208,0.800363,0.502137,1.10784,-0.107034,-0.249434,-0.00652498,improves
-matched,4,tunnel,30,cep50_outage_m,10,2.01283,2.27337,1.68664,2.90081,-0.206872,-0.596936,0.0847275,no significant difference measured
-matched,4,tunnel,30,cep95_outage_m,10,4.39631,4.99904,4.03179,6.06348,-0.307846,-0.751511,0.0271439,no significant difference measured
-matched,4,tunnel,30,ate_route_m,10,3.75416,3.69481,3.13582,4.26551,-0.0452965,-0.104705,0.00684481,no significant difference measured
-matched,4,tunnel,30,course_rmse_outage_deg,10,0.0760126,0.129138,0.0811661,0.190944,-0.0333422,-0.0637435,-0.010226,improves
-matched,4,tunnel,30,ttr_s,10,4.04869,4.93855,4.04244,6.24752,-0.1,-0.6,0.3,no significant difference measured
-matched,4,tunnel,30,cov_95_outage,10,1,0.999667,0.999,1,0,0,0,no significant difference measured
-matched,4,tunnel,60,e_end_m,10,7.01959,8.70203,4.8776,12.8294,-3.83999,-5.20192,-2.5177,improves
-matched,4,tunnel,60,drift_pct,10,0.669865,0.793447,0.469877,1.1273,-0.348383,-0.475013,-0.223653,improves
-matched,4,tunnel,60,cep50_outage_m,10,3.09944,4.14735,2.89304,5.4457,-1.01412,-1.60238,-0.477512,improves
-matched,4,tunnel,60,cep95_outage_m,10,9.82004,10.5954,7.67191,13.5907,-3.0255,-4.34478,-1.80968,improves
-matched,4,tunnel,60,ate_route_m,10,4.86482,4.38773,3.68983,5.0044,-0.427655,-0.585769,-0.271418,improves
-matched,4,tunnel,60,course_rmse_outage_deg,10,0.0982415,0.130355,0.092618,0.188195,-0.0972477,-0.174886,-0.0411034,improves
-matched,4,tunnel,60,ttr_s,10,4.0757,5.43855,4.32987,6.73597,-1.7,-3.8,0,no significant difference measured
-matched,4,tunnel,60,cov_95_outage,10,1,0.9725,0.933667,1,0.0333333,-0.004,0.101333,no significant difference measured
-matched,4,tunnel,120,e_end_m,10,14.8059,13.0369,7.82277,18.2817,-13.1042,-19.927,-6.62054,improves
-matched,4,tunnel,120,drift_pct,10,0.611276,0.60894,0.362475,0.841614,-0.564506,-0.860766,-0.281212,improves
-matched,4,tunnel,120,cep50_outage_m,10,5.03438,7.27326,4.17575,10.9945,-4.57478,-6.50462,-2.79593,improves
-matched,4,tunnel,120,cep95_outage_m,10,15.4143,16.6569,12.1036,21.3698,-9.83732,-14.9748,-5.39022,improves
-matched,4,tunnel,120,ate_route_m,10,6.02159,6.52437,5.11321,7.97096,-2.74337,-4.1863,-1.51248,improves
-matched,4,tunnel,120,course_rmse_outage_deg,10,0.129945,0.147418,0.115049,0.184348,-0.19708,-0.363963,-0.0767169,improves
-matched,4,tunnel,120,ttr_s,10,4.06812,5.13855,4.05595,6.44275,-0.2,-1.7,1.5,no significant difference measured
-matched,4,tunnel,120,cov_95_outage,10,1,0.9005,0.785646,0.992712,0.0721667,-0.0306667,0.217285,no significant difference measured
-matched,4,underpass,30,e_end_m,10,2.25673,2.83391,1.92073,4.17866,-0.694754,-1.59643,0.0824623,no significant difference measured
-matched,4,underpass,30,drift_pct,10,0.552244,0.804477,0.5159,1.24165,-0.190334,-0.427176,0.0159458,no significant difference measured
-matched,4,underpass,30,cep50_outage_m,10,1.93936,2.34218,1.70762,3.01479,-0.322149,-0.681273,-0.0147352,improves
-matched,4,underpass,30,cep95_outage_m,10,3.54058,4.35805,2.9159,5.98475,-0.242988,-0.746609,0.186362,no significant difference measured
-matched,4,underpass,30,ate_route_m,10,3.04995,3.2592,2.80842,3.72613,-0.106409,-0.256978,0.00308914,no significant difference measured
-matched,4,underpass,30,course_rmse_outage_deg,10,0.189767,0.207984,0.150046,0.27022,-0.00992269,-0.0650646,0.0418882,no significant difference measured
-matched,4,underpass,30,ttr_s,10,5.04412,7.0093,4.82707,9.77515,-1.42,-3.62,0,no significant difference measured
+matched,3,forest,30,cov_95_outage,10,1,1,1,1,0,0,0,no significant difference measured
+matched,3,forest,60,e_end_m,10,5.51382,5.61836,4.84164,6.39071,-0.0257246,-0.145264,0.0828656,no significant difference measured
+matched,3,forest,60,drift_pct,10,0.59041,0.631363,0.513102,0.752741,-0.00309969,-0.0174333,0.0105482,no significant difference measured
+matched,3,forest,60,cep50_outage_m,10,2.91078,2.81113,2.34501,3.29069,-0.0421154,-0.116044,0.0160785,no significant difference measured
+matched,3,forest,60,cep95_outage_m,10,5.62,5.50802,4.91884,6.0544,-0.0251176,-0.194901,0.102725,no significant difference measured
+matched,3,forest,60,ate_route_m,10,4.59633,4.45037,3.74761,5.21937,-0.00671142,-0.0299939,0.010308,no significant difference measured
+matched,3,forest,60,course_rmse_outage_deg,10,0.232534,0.285838,0.203428,0.372609,9.45767e-05,-0.00129504,0.00144466,no significant difference measured
+matched,3,forest,60,ttr_s,10,4.06608,8.63615,4.04482,17.2341,0,0,0,no significant difference measured
+matched,3,forest,60,cov_95_outage,10,1,1,1,1,0,0,0,no significant difference measured
+matched,3,forest,120,e_end_m,10,9.8851,12.8481,8.5589,17.2426,0.035187,-0.123274,0.166425,no significant difference measured
+matched,3,forest,120,drift_pct,10,0.585226,0.706596,0.462197,0.959846,0.0010739,-0.00906322,0.00854706,no significant difference measured
+matched,3,forest,120,cep50_outage_m,10,4.91506,5.18735,4.17047,6.20237,-0.0148254,-0.154725,0.112615,no significant difference measured
+matched,3,forest,120,cep95_outage_m,10,8.99881,11.6108,8.07672,15.23,-0.0936027,-0.248772,0.0517279,no significant difference measured
+matched,3,forest,120,ate_route_m,10,5.66506,5.61953,4.73352,6.52561,-0.0205517,-0.0708001,0.014795,no significant difference measured
+matched,3,forest,120,course_rmse_outage_deg,10,0.352483,0.441292,0.284421,0.626333,0.00128641,-0.00149782,0.00460269,no significant difference measured
+matched,3,forest,120,ttr_s,10,4.06608,7.53615,4.04701,13.147,0.1,0,0.3,no significant difference measured
+matched,3,forest,120,cov_95_outage,10,1,0.999167,0.9975,1,8.33333e-05,0,0.00025,no significant difference measured
+matched,4,tunnel,30,e_end_m,10,4.2388,4.27651,2.77305,5.94393,-0.568192,-1.3514,0.0743861,no significant difference measured
+matched,4,tunnel,30,drift_pct,10,0.67879,0.780021,0.517497,1.0831,-0.0945475,-0.233108,0.0234778,no significant difference measured
+matched,4,tunnel,30,cep50_outage_m,10,2.04802,2.17618,1.69113,2.70001,-0.173296,-0.577032,0.200679,no significant difference measured
+matched,4,tunnel,30,cep95_outage_m,10,4.75218,4.80422,3.89021,5.86885,-0.390907,-0.844106,-0.0439949,improves
+matched,4,tunnel,30,ate_route_m,10,3.73193,3.70634,3.1728,4.24276,-0.0512205,-0.112711,0.00303123,no significant difference measured
+matched,4,tunnel,30,course_rmse_outage_deg,10,0.0723219,0.129338,0.0810952,0.191883,-0.0327154,-0.0634474,-0.008423,improves
+matched,4,tunnel,30,ttr_s,10,4.06988,5.13855,4.23268,6.44274,0.3,0,0.7025,no significant difference measured
+matched,4,tunnel,30,cov_95_outage,10,1,0.996667,0.99,1,0,0,0,no significant difference measured
+matched,4,tunnel,60,e_end_m,10,5.11088,7.62105,4.18039,11.5022,-3.82062,-5.42061,-2.43767,improves
+matched,4,tunnel,60,drift_pct,10,0.485287,0.692204,0.40055,1.0139,-0.349115,-0.498451,-0.218839,improves
+matched,4,tunnel,60,cep50_outage_m,10,3.12434,3.72153,2.59427,4.95683,-0.903958,-1.50366,-0.334838,improves
+matched,4,tunnel,60,cep95_outage_m,10,8.93765,9.65715,6.99098,12.5161,-3.25815,-4.53168,-2.03042,improves
+matched,4,tunnel,60,ate_route_m,10,4.8065,4.29242,3.65597,4.88209,-0.438671,-0.59818,-0.268383,improves
+matched,4,tunnel,60,course_rmse_outage_deg,10,0.0949984,0.130617,0.0930278,0.188209,-0.0964928,-0.173341,-0.0393025,improves
+matched,4,tunnel,60,ttr_s,10,4.0757,5.83855,4.32987,7.82469,-1,-2.4,0,no significant difference measured
+matched,4,tunnel,60,cov_95_outage,10,1,0.998333,0.995,1,0.0306667,0,0.0803333,no significant difference measured
+matched,4,tunnel,120,e_end_m,10,12.0242,12.814,8.21671,17.7328,-11.7429,-18.0829,-5.80284,improves
+matched,4,tunnel,120,drift_pct,10,0.486499,0.592199,0.381036,0.816221,-0.506215,-0.779356,-0.246383,improves
+matched,4,tunnel,120,cep50_outage_m,10,4.86012,6.3768,3.7716,9.43798,-4.66447,-6.42085,-2.92469,improves
+matched,4,tunnel,120,cep95_outage_m,10,16.2373,16.4555,12.8327,20.2108,-8.6761,-13.6557,-4.22256,improves
+matched,4,tunnel,120,ate_route_m,10,6.45759,6.27452,5.19167,7.29356,-2.55719,-3.92663,-1.39231,improves
+matched,4,tunnel,120,course_rmse_outage_deg,10,0.123909,0.139948,0.110496,0.176689,-0.204158,-0.364178,-0.0894224,improves
+matched,4,tunnel,120,ttr_s,10,4.06988,5.52855,4.32843,6.85245,0.69,-0.6,2.372,no significant difference measured
+matched,4,tunnel,120,cov_95_outage,10,1,0.934,0.85325,0.993333,0.0726667,-0.042,0.218502,no significant difference measured
+matched,4,underpass,30,e_end_m,10,2.29392,2.85439,1.93228,4.23393,-0.678205,-1.5805,0.0869842,no significant difference measured
+matched,4,underpass,30,drift_pct,10,0.579736,0.810009,0.519933,1.26458,-0.185894,-0.419802,0.017223,no significant difference measured
+matched,4,underpass,30,cep50_outage_m,10,1.91141,2.31659,1.70937,2.9624,-0.32592,-0.679123,-0.0271511,improves
+matched,4,underpass,30,cep95_outage_m,10,3.43959,4.35923,2.966,5.90813,-0.241398,-0.696352,0.151633,no significant difference measured
+matched,4,underpass,30,ate_route_m,10,2.96426,3.18961,2.73072,3.67162,-0.108454,-0.261656,0.00272504,no significant difference measured
+matched,4,underpass,30,course_rmse_outage_deg,10,0.194139,0.20917,0.151425,0.270582,-0.00952262,-0.0645233,0.0415649,no significant difference measured
+matched,4,underpass,30,ttr_s,10,5.04412,6.8193,4.82707,9.20838,-1.61,-3.81,0,no significant difference measured
 matched,4,underpass,30,cov_95_outage,10,1,1,1,1,0,0,0,no significant difference measured
-matched,4,underpass,60,e_end_m,10,3.72359,6.24116,2.60225,11.9754,-1.35509,-3.20683,0.373864,no significant difference measured
-matched,4,underpass,60,drift_pct,10,0.539799,0.976946,0.410944,1.87905,-0.200788,-0.477384,0.0635816,no significant difference measured
-matched,4,underpass,60,cep50_outage_m,10,2.18547,2.85267,1.91174,4.18589,-0.887532,-1.69236,-0.160537,improves
-matched,4,underpass,60,cep95_outage_m,10,4.90967,7.32066,4.39997,12.0412,-0.845754,-2.06099,0.21085,no significant difference measured
-matched,4,underpass,60,ate_route_m,10,2.90236,3.56856,2.8218,4.48129,-0.222389,-0.456145,-0.0129854,improves
-matched,4,underpass,60,course_rmse_outage_deg,10,0.197159,0.218648,0.150055,0.29464,-0.0567691,-0.137913,0.0151738,no significant difference measured
-matched,4,underpass,60,ttr_s,10,4.03175,5.0293,4.12873,6.13853,-1.09,-3.17,0.2,no significant difference measured
-matched,4,underpass,60,cov_95_outage,10,1,0.977167,0.946667,1,-0.0228333,-0.0533333,0,no significant difference measured
-matched,4,underpass,120,e_end_m,10,5.65265,7.68672,3.8291,12.1902,-2.60046,-4.47775,-1.09843,improves
-matched,4,underpass,120,drift_pct,10,0.588092,0.751559,0.378694,1.19278,-0.237363,-0.389583,-0.105759,improves
-matched,4,underpass,120,cep50_outage_m,10,3.76743,3.423,2.59206,4.22347,-1.21105,-2.21786,-0.372116,improves
-matched,4,underpass,120,cep95_outage_m,10,10.5378,11.7095,7.91617,16.5914,-0.843063,-2.33361,0.696553,no significant difference measured
-matched,4,underpass,120,ate_route_m,10,4.07575,4.45965,3.57788,5.4832,-0.466288,-0.898716,-0.0887036,improves
-matched,4,underpass,120,course_rmse_outage_deg,10,0.17319,0.187114,0.13484,0.244566,-0.1035,-0.16766,-0.046139,improves
-matched,4,underpass,120,ttr_s,10,4.52724,7.1293,4.43191,10.3418,-1.3,-2.8,0,no significant difference measured
-matched,4,underpass,120,cov_95_outage,10,0.9975,0.952167,0.893996,0.992083,-0.00075,-0.0908333,0.118667,no significant difference measured
-matched,4,parking,30,e_end_m,10,2.56131,2.57319,1.56687,3.60639,-0.686043,-1.16473,-0.305714,improves
-matched,4,parking,30,drift_pct,10,2.61814,2.76677,1.69487,3.84964,-0.751658,-1.29647,-0.337839,improves
-matched,4,parking,30,cep50_outage_m,10,2.32391,2.46872,1.56535,3.37924,-0.390632,-0.593411,-0.192775,improves
-matched,4,parking,30,cep95_outage_m,10,2.999,3.56366,2.5662,4.59834,-0.322721,-0.546809,-0.132539,improves
-matched,4,parking,30,ate_route_m,10,2.6314,2.69901,2.42908,3.04602,-0.101007,-0.143639,-0.0608328,improves
-matched,4,parking,30,course_rmse_outage_deg,10,0.32116,0.343837,0.229895,0.475828,-0.0106082,-0.0320527,0.0106401,no significant difference measured
-matched,4,parking,30,ttr_s,10,4.03982,4.64713,4.03325,5.65355,-0.5,-1.5,0,no significant difference measured
-matched,4,parking,30,cov_95_outage,10,1,0.822667,0.642667,0.946333,0.00433333,-0.027,0.04135,no significant difference measured
-matched,4,parking,60,e_end_m,10,1.37835,1.63235,1.17092,2.14753,-1.49283,-2.27921,-0.732117,improves
-matched,4,parking,60,drift_pct,10,0.940513,1.20598,0.822841,1.64614,-1.05517,-1.54808,-0.550398,improves
-matched,4,parking,60,cep50_outage_m,10,1.77516,2.10729,1.36941,2.88378,-0.941044,-1.51104,-0.482045,improves
-matched,4,parking,60,cep95_outage_m,10,2.90055,3.4821,2.53067,4.47602,-0.532461,-0.746364,-0.305658,improves
-matched,4,parking,60,ate_route_m,10,2.50392,2.6473,2.3633,3.05449,-0.217432,-0.3114,-0.126017,improves
-matched,4,parking,60,course_rmse_outage_deg,10,0.369209,0.399459,0.27238,0.542745,-0.00698516,-0.0416694,0.0272788,no significant difference measured
-matched,4,parking,60,ttr_s,10,4.078,4.54713,4.0729,5.2572,-0.1,-0.3,0,no significant difference measured
-matched,4,parking,60,cov_95_outage,10,1,0.892,0.777817,0.973167,0.028,-0.000666667,0.071,no significant difference measured
-matched,4,parking,120,e_end_m,10,1.03877,1.15684,0.708729,1.61432,-2.04173,-3.02735,-1.10036,improves
-matched,4,parking,120,drift_pct,10,0.431625,0.45691,0.281612,0.640918,-0.781548,-1.13659,-0.440187,improves
-matched,4,parking,120,cep50_outage_m,10,1.47935,1.69951,1.15887,2.26942,-1.41502,-2.10062,-0.777336,improves
-matched,4,parking,120,cep95_outage_m,10,2.75224,3.22465,2.33243,4.1387,-0.623961,-0.846035,-0.40846,improves
-matched,4,parking,120,ate_route_m,10,2.59551,2.69548,2.42756,3.06614,-0.364958,-0.561127,-0.189098,improves
-matched,4,parking,120,course_rmse_outage_deg,10,0.353089,0.433204,0.297842,0.625193,-0.009501,-0.0546023,0.0327261,no significant difference measured
-matched,4,parking,120,ttr_s,10,4.07838,5.54713,4.05718,7.05394,1,0,2.4,no significant difference measured
-matched,4,parking,120,cov_95_outage,10,1,0.943917,0.884417,0.986583,0.0266667,-0.000333333,0.0735,no significant difference measured
-matched,4,urban_canyon,30,e_end_m,10,1.17016,1.33886,1.00351,1.6859,-1.71032,-2.2652,-1.26127,improves
-matched,4,urban_canyon,30,drift_pct,10,0.408611,0.490017,0.361022,0.623834,-0.617717,-0.801648,-0.460743,improves
-matched,4,urban_canyon,30,cep50_outage_m,10,2.22856,2.64088,1.76675,3.58277,-0.605724,-0.881096,-0.329453,improves
-matched,4,urban_canyon,30,cep95_outage_m,10,4.49356,4.81565,3.12309,6.71712,-0.357557,-0.614933,-0.112436,improves
-matched,4,urban_canyon,30,ate_route_m,10,3.48895,3.43688,3.00046,3.85421,-0.193593,-0.51316,0.0273403,no significant difference measured
-matched,4,urban_canyon,30,course_rmse_outage_deg,10,0.205383,0.214016,0.159989,0.270253,-0.00761517,-0.0388499,0.0234008,no significant difference measured
-matched,4,urban_canyon,30,ttr_s,10,4.08185,6.53764,4.74177,8.8321,-0.13,-0.39,0,no significant difference measured
-matched,4,urban_canyon,30,cov_95_outage,10,1,0.897,0.736667,1,0.0643333,-0.021,0.214,no significant difference measured
-matched,4,urban_canyon,60,e_end_m,10,4.35315,4.62141,3.28094,6.26533,-0.991258,-2.14491,0.246406,no significant difference measured
-matched,4,urban_canyon,60,drift_pct,10,0.835199,0.900287,0.645726,1.20312,-0.185031,-0.405125,0.0579274,no significant difference measured
-matched,4,urban_canyon,60,cep50_outage_m,10,2.44206,2.85286,2.05635,3.67974,-0.816471,-1.23716,-0.427308,improves
-matched,4,urban_canyon,60,cep95_outage_m,10,7.55392,8.07658,6.35901,10.0023,-1.00511,-1.54835,-0.415527,improves
-matched,4,urban_canyon,60,ate_route_m,10,3.81218,3.80846,3.4052,4.21552,-0.151083,-0.351423,0.0544296,no significant difference measured
-matched,4,urban_canyon,60,course_rmse_outage_deg,10,0.178746,0.198759,0.154751,0.246551,-0.0178883,-0.0548654,0.0183476,no significant difference measured
-matched,4,urban_canyon,60,ttr_s,10,4.04416,4.53764,4.02907,5.35826,0.4,0,1.2,no significant difference measured
-matched,4,urban_canyon,60,cov_95_outage,10,0.898333,0.8845,0.789492,0.956017,0.0438333,-0.047,0.184192,no significant difference measured
-matched,4,urban_canyon,120,e_end_m,10,4.28636,6.04244,3.27248,9.17827,-2.2453,-3.99243,-0.591717,improves
-matched,4,urban_canyon,120,drift_pct,10,0.5266,0.713275,0.405993,1.05105,-0.272998,-0.479321,-0.0648142,improves
-matched,4,urban_canyon,120,cep50_outage_m,10,4.2848,4.23773,3.18148,5.31445,-1.03528,-2.02661,-0.00191714,improves
-matched,4,urban_canyon,120,cep95_outage_m,10,9.6223,9.09623,7.41836,10.645,-0.748602,-1.48549,0.0346616,no significant difference measured
-matched,4,urban_canyon,120,ate_route_m,10,4.02579,3.86186,3.46409,4.22526,-0.526594,-0.884444,-0.184168,improves
-matched,4,urban_canyon,120,course_rmse_outage_deg,10,0.178045,0.192644,0.15571,0.233443,-0.0455262,-0.0842753,-0.00492769,improves
-matched,4,urban_canyon,120,ttr_s,10,4.04416,4.73764,4.02897,5.75039,-6.58,-19.0605,0.3,no significant difference measured
-matched,4,urban_canyon,120,cov_95_outage,10,0.54,0.678,0.529665,0.833308,-0.00075,-0.195362,0.192475,no significant difference measured
-matched,4,forest,30,e_end_m,10,1.66426,1.61622,1.08727,2.18418,-1.30298,-1.87872,-0.773992,improves
-matched,4,forest,30,drift_pct,10,0.388197,0.34534,0.236722,0.447702,-0.297589,-0.459919,-0.164044,improves
-matched,4,forest,30,cep50_outage_m,10,1.68521,1.60011,1.28301,1.92703,-0.85969,-1.26229,-0.460339,improves
-matched,4,forest,30,cep95_outage_m,10,2.36624,2.52337,2.1696,2.88564,-0.618088,-0.922724,-0.356617,improves
-matched,4,forest,30,ate_route_m,10,4.66309,4.63762,3.93231,5.36085,0.0208147,-0.153926,0.18297,no significant difference measured
-matched,4,forest,30,course_rmse_outage_deg,10,0.201684,0.225286,0.186453,0.270277,-0.00825132,-0.0377655,0.020371,no significant difference measured
+matched,4,underpass,60,e_end_m,10,2.91747,7.32216,2.81842,13.5758,-0.628399,-2.65128,1.431,no significant difference measured
+matched,4,underpass,60,drift_pct,10,0.468592,1.14781,0.44001,2.11961,-0.0833596,-0.386639,0.240432,no significant difference measured
+matched,4,underpass,60,cep50_outage_m,10,2.28747,2.8884,1.92409,4.24359,-0.842054,-1.60348,-0.168573,improves
+matched,4,underpass,60,cep95_outage_m,10,4.56445,7.35074,3.8269,12.5809,-0.971111,-2.2143,0.21287,no significant difference measured
+matched,4,underpass,60,ate_route_m,10,3.07058,3.55097,2.78892,4.52739,-0.201412,-0.441844,-2.31236e-05,improves
+matched,4,underpass,60,course_rmse_outage_deg,10,0.19923,0.219827,0.151402,0.293308,-0.0563474,-0.13785,0.0155091,no significant difference measured
+matched,4,underpass,60,ttr_s,10,4.51977,5.2293,4.41981,6.32689,-0.1,-0.6,0.3,no significant difference measured
+matched,4,underpass,60,cov_95_outage,10,1,0.989667,0.969,1,-0.0103333,-0.031,0,no significant difference measured
+matched,4,underpass,120,e_end_m,10,5.51296,6.2545,3.36006,9.9019,-1.77748,-3.6667,0.35846,no significant difference measured
+matched,4,underpass,120,drift_pct,10,0.556983,0.599363,0.319689,0.940669,-0.164545,-0.335983,0.0338936,no significant difference measured
+matched,4,underpass,120,cep50_outage_m,10,2.48618,3.06024,2.17038,4.32581,-1.01678,-2.58719,0.659623,no significant difference measured
+matched,4,underpass,120,cep95_outage_m,10,7.40054,10.3676,6.29448,16.0442,-0.605239,-2.27378,1.07739,no significant difference measured
+matched,4,underpass,120,ate_route_m,10,3.63226,4.23391,3.31026,5.40428,-0.386156,-0.825139,0.00347335,no significant difference measured
+matched,4,underpass,120,course_rmse_outage_deg,10,0.175919,0.187814,0.1354,0.244175,-0.1032,-0.167922,-0.0447209,improves
+matched,4,underpass,120,ttr_s,10,4.03175,6.8493,4.33127,9.8772,-2.48,-5.702,-0.08,improves
+matched,4,underpass,120,cov_95_outage,10,1,0.977833,0.9335,1,-0.0221667,-0.0665,0,no significant difference measured
+matched,4,parking,30,e_end_m,10,2.63781,2.67513,1.67606,3.76843,-0.451625,-0.809069,-0.0993738,improves
+matched,4,parking,30,drift_pct,10,2.70263,2.90929,1.82245,4.15028,-0.477354,-0.858293,-0.0917962,improves
+matched,4,parking,30,cep50_outage_m,10,2.19403,2.19165,1.37367,3.01426,-0.364559,-0.572162,-0.176408,improves
+matched,4,parking,30,cep95_outage_m,10,3.01559,3.37733,2.32312,4.57729,-0.239246,-0.517526,0.0342638,no significant difference measured
+matched,4,parking,30,ate_route_m,10,2.43428,2.60677,2.35039,2.95498,-0.105995,-0.1499,-0.0649646,improves
+matched,4,parking,30,course_rmse_outage_deg,10,0.369967,0.361379,0.241748,0.498514,0.00460839,-0.0163391,0.0272486,no significant difference measured
+matched,4,parking,30,ttr_s,10,4.06349,4.74713,4.12078,5.66277,-0.5,-1.5,0,no significant difference measured
+matched,4,parking,30,cov_95_outage,10,1,0.870333,0.731958,0.973,0.02,-0.029,0.094,no significant difference measured
+matched,4,parking,60,e_end_m,10,1.23786,1.69183,0.924918,2.8701,-1.07748,-1.7138,-0.400944,improves
+matched,4,parking,60,drift_pct,10,0.884665,1.19391,0.66652,1.98808,-0.787431,-1.20137,-0.322469,improves
+matched,4,parking,60,cep50_outage_m,10,1.68413,2.16968,1.2126,3.32371,-0.55188,-0.891489,-0.182576,improves
+matched,4,parking,60,cep95_outage_m,10,2.87972,3.2542,2.31745,4.30308,-0.444281,-0.691397,-0.207894,improves
+matched,4,parking,60,ate_route_m,10,2.44033,2.61073,2.27437,3.04376,-0.160354,-0.248598,-0.065567,improves
+matched,4,parking,60,course_rmse_outage_deg,10,0.402059,0.411984,0.284919,0.559095,0.00766854,-0.0210177,0.0370429,no significant difference measured
+matched,4,parking,60,ttr_s,10,4.078,4.54713,4.0729,5.2572,0.2,0,0.5,no significant difference measured
+matched,4,parking,60,cov_95_outage,10,1,0.885167,0.726,0.9865,0.0025,-0.037,0.0461875,no significant difference measured
+matched,4,parking,120,e_end_m,10,0.897175,2.10561,0.625441,4.57944,-0.829738,-2.32252,1.19292,no significant difference measured
+matched,4,parking,120,drift_pct,10,0.397801,0.806843,0.254209,1.74527,-0.321603,-0.895806,0.442671,no significant difference measured
+matched,4,parking,120,cep50_outage_m,10,1.34145,1.78586,0.990129,2.9458,-1.00251,-1.67037,-0.355762,improves
+matched,4,parking,120,cep95_outage_m,10,2.5846,3.55753,2.02968,5.7407,0.0133286,-0.851748,1.45897,no significant difference measured
+matched,4,parking,120,ate_route_m,10,2.5446,3.00291,2.28322,4.04381,0.0553716,-0.409231,0.814859,no significant difference measured
+matched,4,parking,120,course_rmse_outage_deg,10,0.363346,0.449071,0.30763,0.646223,0.00945341,-0.0285805,0.0479981,no significant difference measured
+matched,4,parking,120,ttr_s,9,4.0838,5.71927,4.06612,7.28531,1.11111,0,2.66667,no significant difference measured
+matched,4,parking,120,cov_95_outage,10,1,0.892583,0.713,0.99325,-0.0348333,-0.127167,0.0230833,no significant difference measured
+matched,4,urban_canyon,30,e_end_m,10,1.06191,1.19473,0.867651,1.52341,-1.51027,-2.08694,-0.947978,improves
+matched,4,urban_canyon,30,drift_pct,10,0.404998,0.443344,0.310493,0.575436,-0.544436,-0.746468,-0.347792,improves
+matched,4,urban_canyon,30,cep50_outage_m,10,1.62039,2.09671,1.30974,3.06949,-0.715019,-1.07421,-0.345228,improves
+matched,4,urban_canyon,30,cep95_outage_m,10,3.56442,4.17088,2.58015,6.03735,-0.485794,-0.855524,-0.146154,improves
+matched,4,urban_canyon,30,ate_route_m,10,3.32926,3.31647,2.84862,3.74343,-0.206796,-0.505594,0.00459478,no significant difference measured
+matched,4,urban_canyon,30,course_rmse_outage_deg,10,0.212833,0.21556,0.160925,0.273618,-0.00779693,-0.0390856,0.023584,no significant difference measured
+matched,4,urban_canyon,30,ttr_s,10,4.08185,6.53764,4.74177,8.8321,0,0,0,no significant difference measured
+matched,4,urban_canyon,30,cov_95_outage,10,1,0.919667,0.776333,1,0.0496667,-0.014,0.163,no significant difference measured
+matched,4,urban_canyon,60,e_end_m,10,1.84554,2.11596,1.27766,3.14897,-1.96851,-2.95698,-0.905499,improves
+matched,4,urban_canyon,60,drift_pct,10,0.335246,0.427471,0.25242,0.624556,-0.384138,-0.568776,-0.18766,improves
+matched,4,urban_canyon,60,cep50_outage_m,10,2.02196,2.12968,1.50355,2.82296,-0.973557,-1.41453,-0.530619,improves
+matched,4,urban_canyon,60,cep95_outage_m,10,6.04176,7.05377,5.31834,8.93583,-0.94503,-1.37635,-0.520012,improves
+matched,4,urban_canyon,60,ate_route_m,10,3.64134,3.46731,3.06669,3.8509,-0.198516,-0.331854,-0.0622429,improves
+matched,4,urban_canyon,60,course_rmse_outage_deg,10,0.17642,0.194494,0.150873,0.24027,-0.0239314,-0.0646634,0.0142678,no significant difference measured
+matched,4,urban_canyon,60,ttr_s,10,4.06977,5.13764,4.05595,6.54098,0.1,-1.7,1.9,no significant difference measured
+matched,4,urban_canyon,60,cov_95_outage,10,1,0.959833,0.888167,1,0.0338333,-0.0005,0.102,no significant difference measured
+matched,4,urban_canyon,120,e_end_m,10,2.35997,3.93874,1.69426,6.74861,-2.02146,-3.59302,-0.447185,improves
+matched,4,urban_canyon,120,drift_pct,10,0.313906,0.460078,0.221035,0.762329,-0.245436,-0.447566,-0.0467141,improves
+matched,4,urban_canyon,120,cep50_outage_m,10,1.79033,1.73409,1.35007,2.10783,-1.57529,-2.4636,-0.634325,improves
+matched,4,urban_canyon,120,cep95_outage_m,10,8.08086,7.46885,6.06741,8.78946,-1.07571,-1.83096,-0.251135,improves
+matched,4,urban_canyon,120,ate_route_m,10,3.1404,3.28784,2.97672,3.66667,-0.502379,-0.838173,-0.158363,improves
+matched,4,urban_canyon,120,course_rmse_outage_deg,10,0.184023,0.186315,0.150669,0.224321,-0.0558682,-0.0959673,-0.0178762,improves
+matched,4,urban_canyon,120,ttr_s,10,4.04416,4.73764,4.02897,5.75039,-1.9,-4.9,0,no significant difference measured
+matched,4,urban_canyon,120,cov_95_outage,10,1,0.979917,0.944083,1,0.0229167,-0.000166667,0.057,no significant difference measured
+matched,4,forest,30,e_end_m,10,1.51837,1.68432,1.1524,2.23481,-1.14321,-1.6854,-0.666534,improves
+matched,4,forest,30,drift_pct,10,0.410834,0.360133,0.255218,0.458308,-0.260244,-0.413347,-0.135023,improves
+matched,4,forest,30,cep50_outage_m,10,1.67074,1.46193,1.11207,1.80445,-0.744003,-1.11106,-0.359354,improves
+matched,4,forest,30,cep95_outage_m,10,2.47284,2.44857,2.10563,2.76655,-0.508465,-0.731578,-0.302603,improves
+matched,4,forest,30,ate_route_m,10,4.69201,4.67186,3.9885,5.37086,0.0817729,-0.142311,0.308969,no significant difference measured
+matched,4,forest,30,course_rmse_outage_deg,10,0.200499,0.222229,0.177087,0.273089,-0.0134325,-0.0369386,0.00915065,no significant difference measured
 matched,4,forest,30,ttr_s,10,4.04201,4.43615,4.02109,5.23967,0.4,0,1.2,no significant difference measured
-matched,4,forest,30,cov_95_outage,10,1,0.998333,0.995,1,0,0,0,no significant difference measured
-matched,4,forest,60,e_end_m,10,1.89767,2.7714,1.86626,3.9751,-3.09975,-4.48153,-1.68665,improves
-matched,4,forest,60,drift_pct,10,0.219363,0.335785,0.193083,0.536531,-0.320642,-0.464604,-0.160253,improves
-matched,4,forest,60,cep50_outage_m,10,1.77078,1.81001,1.56926,2.09385,-1.19116,-1.72753,-0.703659,improves
-matched,4,forest,60,cep95_outage_m,10,3.47007,3.60213,2.94786,4.31417,-2.18705,-3.41151,-1.0483,improves
-matched,4,forest,60,ate_route_m,10,4.27757,4.36859,3.78289,4.98686,-0.0893679,-0.342358,0.200248,no significant difference measured
-matched,4,forest,60,course_rmse_outage_deg,10,0.238912,0.241232,0.196883,0.294057,-0.0430537,-0.110216,0.0196699,no significant difference measured
-matched,4,forest,60,ttr_s,10,4.04554,6.33615,4.03291,8.94495,0.8,-2.4,3.8,no significant difference measured
-matched,4,forest,60,cov_95_outage,10,1,0.999167,0.9975,1,0,0,0,no significant difference measured
-matched,4,forest,120,e_end_m,10,3.15009,3.36703,2.37664,4.53573,-9.72246,-14.4558,-5.50605,improves
-matched,4,forest,120,drift_pct,10,0.167585,0.194955,0.124917,0.291543,-0.524455,-0.752056,-0.30583,improves
-matched,4,forest,120,cep50_outage_m,10,1.9171,2.08163,1.73005,2.47548,-3.37241,-4.52576,-2.40255,improves
-matched,4,forest,120,cep95_outage_m,10,3.9535,4.53544,3.47193,5.88555,-7.44224,-11.5519,-3.7517,improves
-matched,4,forest,120,ate_route_m,10,4.0583,4.30438,3.62619,5.12665,-1.45225,-2.26981,-0.669913,improves
-matched,4,forest,120,course_rmse_outage_deg,10,0.223153,0.265974,0.188232,0.360393,-0.173115,-0.300769,-0.0554294,improves
-matched,4,forest,120,ttr_s,10,4.04554,5.03615,4.04153,6.53027,-2.4,-6.5,0.2,no significant difference measured
-matched,4,forest,120,cov_95_outage,10,1,0.999583,0.99875,1,0.0313333,0,0.0869167,no significant difference measured
+matched,4,forest,30,cov_95_outage,10,1,1,1,1,0,0,0,no significant difference measured
+matched,4,forest,60,e_end_m,10,1.98688,2.7694,1.82739,4.05062,-2.84896,-4.02696,-1.63365,improves
+matched,4,forest,60,drift_pct,10,0.231331,0.336267,0.190019,0.545531,-0.295096,-0.417207,-0.156663,improves
+matched,4,forest,60,cep50_outage_m,10,1.68795,1.69716,1.42415,1.99849,-1.11397,-1.63305,-0.633892,improves
+matched,4,forest,60,cep95_outage_m,10,3.17214,3.48916,2.8369,4.26094,-2.01886,-2.98344,-1.04728,improves
+matched,4,forest,60,ate_route_m,10,4.31866,4.41693,3.79771,5.05331,-0.0334414,-0.321012,0.266251,no significant difference measured
+matched,4,forest,60,course_rmse_outage_deg,10,0.24002,0.239412,0.189179,0.297047,-0.0464258,-0.111363,0.0149173,no significant difference measured
+matched,4,forest,60,ttr_s,10,4.04554,5.13615,4.02555,6.64541,-3.5,-12.3,1.8,no significant difference measured
+matched,4,forest,60,cov_95_outage,10,1,1,1,1,0,0,0,no significant difference measured
+matched,4,forest,120,e_end_m,10,3.36344,3.4674,2.39827,4.66458,-9.38069,-13.8481,-5.34327,improves
+matched,4,forest,120,drift_pct,10,0.162798,0.200687,0.125442,0.297701,-0.505909,-0.724763,-0.299163,improves
+matched,4,forest,120,cep50_outage_m,10,1.8746,2.02505,1.67251,2.45093,-3.1623,-4.11397,-2.31252,improves
+matched,4,forest,120,cep95_outage_m,10,3.92271,4.50539,3.41926,5.88597,-7.10542,-11.0923,-3.50351,improves
+matched,4,forest,120,ate_route_m,10,4.08807,4.28807,3.60381,5.11567,-1.33146,-2.06788,-0.622548,improves
+matched,4,forest,120,course_rmse_outage_deg,10,0.223413,0.264614,0.184787,0.362578,-0.176678,-0.301993,-0.060723,improves
+matched,4,forest,120,ttr_s,10,4.04554,5.03615,4.04153,6.53027,-2.5,-6.8,0.2,no significant difference measured
+matched,4,forest,120,cov_95_outage,10,1,1,1,1,0.000833333,0,0.0025,no significant difference measured
 mismatch,0,tunnel,30,e_end_m,10,177.178,186.989,138.024,242.55,nan,nan,nan,
 mismatch,0,tunnel,30,drift_pct,10,30.3103,34.1968,25.4486,43.9691,nan,nan,nan,
 mismatch,0,tunnel,30,cep50_outage_m,10,30.2214,32.5959,25.053,41.0383,nan,nan,nan,
@@ -839,363 +839,363 @@ mismatch,1,forest,120,ate_route_m,10,89.4389,91.3621,68.1907,114.522,-2014.48,-2
 mismatch,1,forest,120,course_rmse_outage_deg,10,9.78368,11.982,7.18231,17.2156,-77.3115,-104.077,-48.1524,improves
 mismatch,1,forest,120,ttr_s,10,5.04776,9.93615,4.63916,19.3274,-28.3833,-54.5,-7.33333,improves
 mismatch,1,forest,120,cov_95_outage,10,1,0.975417,0.927083,1,-0.024,-0.0725,0.0005,no significant difference measured
-mismatch,2,tunnel,30,e_end_m,10,5.817,5.24675,3.61964,6.85868,-6.68443,-11.5146,-2.09299,improves
-mismatch,2,tunnel,30,drift_pct,10,1.01241,0.953425,0.685252,1.24185,-1.30211,-2.23311,-0.416139,improves
-mismatch,2,tunnel,30,cep50_outage_m,10,2.07168,2.47483,1.76472,3.21737,-1.45818,-2.62486,-0.327448,improves
-mismatch,2,tunnel,30,cep95_outage_m,10,6.24918,5.34581,4.05407,6.68347,-5.44006,-9.60935,-1.83831,improves
-mismatch,2,tunnel,30,ate_route_m,10,4.09203,4.1201,3.43302,4.76203,-1.07171,-1.65398,-0.471598,improves
-mismatch,2,tunnel,30,course_rmse_outage_deg,10,0.0926127,0.151127,0.0850902,0.242949,-0.786861,-1.00507,-0.53339,improves
+mismatch,2,tunnel,30,e_end_m,10,5.77349,5.13095,3.44574,6.82125,-6.80023,-11.6019,-2.17278,improves
+mismatch,2,tunnel,30,drift_pct,10,1.00923,0.929278,0.643194,1.22647,-1.32626,-2.24921,-0.424833,improves
+mismatch,2,tunnel,30,cep50_outage_m,10,2.04946,2.40192,1.68042,3.16456,-1.5311,-2.70432,-0.360382,improves
+mismatch,2,tunnel,30,cep95_outage_m,10,6.17053,5.44504,4.1999,6.65855,-5.34083,-9.59021,-1.74879,improves
+mismatch,2,tunnel,30,ate_route_m,10,4.12405,4.11878,3.45278,4.74654,-1.07303,-1.6405,-0.480548,improves
+mismatch,2,tunnel,30,course_rmse_outage_deg,10,0.0926883,0.151159,0.0846291,0.243405,-0.786829,-1.00504,-0.533049,improves
 mismatch,2,tunnel,30,ttr_s,10,5.53598,6.93855,4.73718,9.94326,1.3,-1.6,4.4,no significant difference measured
 mismatch,2,tunnel,30,cov_95_outage,10,1,1,1,1,0.0383333,0,0.115,no significant difference measured
-mismatch,2,tunnel,60,e_end_m,10,12.5986,11.4403,7.87006,14.9574,-44.8177,-63.4803,-27.6996,improves
-mismatch,2,tunnel,60,drift_pct,10,1.20176,1.05309,0.717178,1.36874,-4.24965,-5.88304,-2.63013,improves
-mismatch,2,tunnel,60,cep50_outage_m,10,3.64633,4.38654,3.16264,5.85996,-7.58439,-12.012,-3.54745,improves
-mismatch,2,tunnel,60,cep95_outage_m,10,12.6066,13.3877,10.5376,16.355,-36.4606,-53.7296,-19.9397,improves
-mismatch,2,tunnel,60,ate_route_m,10,5.10208,4.96776,4.15745,5.7354,-6.75664,-10.2279,-3.73325,improves
-mismatch,2,tunnel,60,course_rmse_outage_deg,10,0.168929,0.22106,0.127795,0.355923,-2.22117,-3.0958,-1.2969,improves
-mismatch,2,tunnel,60,ttr_s,10,4.0757,13.4385,4.82762,29.2385,3.3,-0.7,10.4,no significant difference measured
-mismatch,2,tunnel,60,cov_95_outage,10,1,0.985333,0.956,1,0.0536667,0,0.161,no significant difference measured
-mismatch,2,tunnel,120,e_end_m,10,21.4552,25.6808,17.165,34.9032,-299.286,-402.965,-199.001,improves
-mismatch,2,tunnel,120,drift_pct,10,1.04095,1.19558,0.784361,1.66676,-13.9935,-18.4753,-9.37157,improves
-mismatch,2,tunnel,120,cep50_outage_m,10,9.76838,10.2653,7.3473,13.2351,-46.104,-64.4766,-28.4636,improves
-mismatch,2,tunnel,120,cep95_outage_m,10,24.0023,27.67,21.4326,34.899,-254.366,-346.028,-164.142,improves
-mismatch,2,tunnel,120,ate_route_m,10,8.18581,9.17414,7.20992,11.3468,-64.0185,-88.9209,-40.0977,improves
-mismatch,2,tunnel,120,course_rmse_outage_deg,10,0.269006,0.330119,0.194628,0.530576,-8.03869,-11.3201,-4.86872,improves
-mismatch,2,tunnel,120,ttr_s,10,4.06812,6.53855,4.05685,9.93731,0.1,-3.6,4.4,no significant difference measured
-mismatch,2,tunnel,120,cov_95_outage,10,1,0.914,0.799333,1,-0.0518333,-0.121333,0,no significant difference measured
-mismatch,2,underpass,30,e_end_m,10,3.09895,3.86495,2.76189,5.14424,-5.0015,-8.39457,-1.96591,improves
-mismatch,2,underpass,30,drift_pct,10,0.938146,1.08023,0.745073,1.49204,-1.366,-2.38458,-0.484368,improves
-mismatch,2,underpass,30,cep50_outage_m,10,2.20052,2.85508,1.8286,4.06524,-0.237011,-1.55989,1.04517,no significant difference measured
-mismatch,2,underpass,30,cep95_outage_m,10,3.75058,5.38153,3.66822,7.18279,-2.59816,-6.10296,0.464316,no significant difference measured
-mismatch,2,underpass,30,ate_route_m,10,3.54513,3.59086,3.07603,4.09539,-0.925304,-1.36668,-0.533431,improves
-mismatch,2,underpass,30,course_rmse_outage_deg,10,0.165229,0.200763,0.118797,0.297961,-1.02941,-1.60606,-0.577093,improves
-mismatch,2,underpass,30,ttr_s,10,8.01948,12.6393,6.40823,20.8161,-0.46,-2.28,1.34025,no significant difference measured
-mismatch,2,underpass,30,cov_95_outage,10,1,0.953,0.859,1,-0.047,-0.141,0,no significant difference measured
-mismatch,2,underpass,60,e_end_m,10,7.67378,9.80123,5.46873,15.9815,-34.1143,-48.6594,-20.2663,improves
-mismatch,2,underpass,60,drift_pct,10,1.13108,1.51751,0.845977,2.50209,-5.42971,-7.83167,-3.10534,improves
-mismatch,2,underpass,60,cep50_outage_m,10,3.64714,4.35782,3.08015,5.78884,-4.53952,-7.95469,-1.51766,improves
-mismatch,2,underpass,60,cep95_outage_m,10,9.31978,9.80987,6.27049,14.9393,-28.8769,-40.9803,-17.0821,improves
-mismatch,2,underpass,60,ate_route_m,10,3.56931,4.11804,3.37899,5.11675,-5.66556,-7.8856,-3.72299,improves
-mismatch,2,underpass,60,course_rmse_outage_deg,10,0.184829,0.264896,0.140603,0.430096,-3.36126,-4.69235,-2.25873,improves
-mismatch,2,underpass,60,ttr_s,10,4.04827,7.0793,4.77088,9.62894,-3.65,-8.7,0.95125,no significant difference measured
-mismatch,2,underpass,60,cov_95_outage,10,1,0.974333,0.925167,1,-0.0256667,-0.0748333,0,no significant difference measured
-mismatch,2,underpass,120,e_end_m,10,8.52031,12.4033,7.4323,18.4029,-243.091,-315.575,-170.127,improves
-mismatch,2,underpass,120,drift_pct,10,0.840508,1.19745,0.701656,1.79308,-22.881,-29.8779,-15.7299,improves
-mismatch,2,underpass,120,cep50_outage_m,10,5.59587,5.5112,4.02436,7.10932,-38.495,-50.4321,-27.818,improves
-mismatch,2,underpass,120,cep95_outage_m,10,12.5341,15.2247,10.209,21.0814,-208.859,-273.063,-147.232,improves
-mismatch,2,underpass,120,ate_route_m,10,5.28189,5.60245,4.48242,6.78548,-55.1211,-71.0996,-41.0794,improves
-mismatch,2,underpass,120,course_rmse_outage_deg,10,0.202773,0.274629,0.180207,0.394598,-10.2674,-14.2051,-6.67441,improves
-mismatch,2,underpass,120,ttr_s,10,5.54931,9.1293,5.23978,13.7241,-4.4,-10.3,1.5,no significant difference measured
-mismatch,2,underpass,120,cov_95_outage,10,1,0.920583,0.826152,0.998333,-0.0794167,-0.173848,-0.00166667,coverage lower
-mismatch,2,parking,30,e_end_m,10,2.701,3.48864,2.18086,4.81841,-6.58049,-10.6475,-2.864,improves
-mismatch,2,parking,30,drift_pct,10,2.81455,3.77992,2.36725,5.27197,-6.95947,-11.1878,-3.01208,improves
-mismatch,2,parking,30,cep50_outage_m,10,2.37373,2.64895,1.76258,3.5151,-1.44976,-2.51728,-0.466039,improves
-mismatch,2,parking,30,cep95_outage_m,10,3.37548,3.97232,2.86938,5.09788,-5.31106,-8.87593,-2.03961,improves
-mismatch,2,parking,30,ate_route_m,10,2.46667,2.90286,2.35937,3.56966,-1.86089,-2.33088,-1.39197,improves
-mismatch,2,parking,30,course_rmse_outage_deg,10,0.330324,0.374258,0.236985,0.531414,-4.16693,-6.49826,-2.129,improves
+mismatch,2,tunnel,60,e_end_m,10,12.9745,11.3253,7.80459,14.8173,-44.9326,-63.5736,-27.7078,improves
+mismatch,2,tunnel,60,drift_pct,10,1.21679,1.0418,0.712159,1.35124,-4.26095,-5.90637,-2.63593,improves
+mismatch,2,tunnel,60,cep50_outage_m,10,3.65568,4.28901,3.03722,5.76575,-7.68193,-12.056,-3.63835,improves
+mismatch,2,tunnel,60,cep95_outage_m,10,12.7656,13.3601,10.5093,16.3732,-36.4882,-53.9235,-19.8328,improves
+mismatch,2,tunnel,60,ate_route_m,10,5.08778,4.96451,4.17203,5.70406,-6.75989,-10.2233,-3.7256,improves
+mismatch,2,tunnel,60,course_rmse_outage_deg,10,0.169998,0.221053,0.127733,0.355376,-2.22118,-3.0968,-1.29627,improves
+mismatch,2,tunnel,60,ttr_s,10,4.0757,10.0385,4.82762,19.0385,-0.1,-0.8,0.7,no significant difference measured
+mismatch,2,tunnel,60,cov_95_outage,10,1,0.988,0.964,1,0.0563333,0,0.169,no significant difference measured
+mismatch,2,tunnel,120,e_end_m,10,21.632,25.5212,17.1099,34.497,-299.445,-403.19,-199.068,improves
+mismatch,2,tunnel,120,drift_pct,10,1.03537,1.187,0.783113,1.64469,-14.0021,-18.4913,-9.37479,improves
+mismatch,2,tunnel,120,cep50_outage_m,10,9.71576,10.1522,7.33583,12.9366,-46.217,-64.6436,-28.5782,improves
+mismatch,2,tunnel,120,cep95_outage_m,10,24.3212,27.5282,21.4162,34.3668,-254.508,-346.155,-164.269,improves
+mismatch,2,tunnel,120,ate_route_m,10,8.26386,9.13901,7.23026,11.2461,-64.0536,-88.9966,-40.1114,improves
+mismatch,2,tunnel,120,course_rmse_outage_deg,10,0.269336,0.330009,0.19455,0.53111,-8.0388,-11.32,-4.86856,improves
+mismatch,2,tunnel,120,ttr_s,10,4.06812,6.43855,4.05685,9.63731,0,-3.6,4.1,no significant difference measured
+mismatch,2,tunnel,120,cov_95_outage,10,1,0.919917,0.807917,1,-0.0459167,-0.109833,0,no significant difference measured
+mismatch,2,underpass,30,e_end_m,10,3.16966,3.89647,2.81458,5.13889,-4.96999,-8.38787,-1.93369,improves
+mismatch,2,underpass,30,drift_pct,10,0.962162,1.08935,0.759,1.49598,-1.35688,-2.37193,-0.473103,improves
+mismatch,2,underpass,30,cep50_outage_m,10,2.1591,2.87236,1.8285,4.06824,-0.219728,-1.5373,1.04302,no significant difference measured
+mismatch,2,underpass,30,cep95_outage_m,10,3.75058,5.43615,3.7157,7.223,-2.54354,-6.08624,0.549414,no significant difference measured
+mismatch,2,underpass,30,ate_route_m,10,3.35664,3.49834,3.00079,4.00953,-1.01782,-1.44342,-0.648643,improves
+mismatch,2,underpass,30,course_rmse_outage_deg,10,0.165433,0.199897,0.118303,0.297068,-1.03028,-1.60598,-0.578928,improves
+mismatch,2,underpass,30,ttr_s,10,8.02466,12.5293,6.34156,20.4402,-0.57,-2.37025,1.17025,no significant difference measured
+mismatch,2,underpass,30,cov_95_outage,10,1,0.954333,0.863,1,-0.0456667,-0.137,0,no significant difference measured
+mismatch,2,underpass,60,e_end_m,10,6.21209,8.78506,4.00432,15.21,-35.1305,-50.401,-20.726,improves
+mismatch,2,underpass,60,drift_pct,10,0.918512,1.35384,0.632346,2.39116,-5.59338,-8.08385,-3.20419,improves
+mismatch,2,underpass,60,cep50_outage_m,10,2.84556,4.11142,2.73546,5.57061,-4.78592,-8.35108,-1.62646,improves
+mismatch,2,underpass,60,cep95_outage_m,10,8.82789,9.52285,5.94811,14.6106,-29.1639,-41.3673,-17.2245,improves
+mismatch,2,underpass,60,ate_route_m,10,3.55124,3.98696,3.22503,5.01062,-5.79664,-8.03613,-3.8666,improves
+mismatch,2,underpass,60,course_rmse_outage_deg,10,0.185323,0.264134,0.14053,0.428408,-3.36203,-4.69288,-2.25968,improves
+mismatch,2,underpass,60,ttr_s,10,4.03175,6.6293,4.0315,9.32672,-4.1,-8.9025,0.2,no significant difference measured
+mismatch,2,underpass,60,cov_95_outage,10,1,0.977167,0.9315,1,-0.0228333,-0.0685,0,no significant difference measured
+mismatch,2,underpass,120,e_end_m,10,6.63971,9.11828,5.16473,13.8392,-246.376,-318.305,-173.995,improves
+mismatch,2,underpass,120,drift_pct,10,0.684575,0.872775,0.485332,1.3245,-23.2057,-30.1102,-16.2503,improves
+mismatch,2,underpass,120,cep50_outage_m,10,3.43459,4.34313,3.01671,5.96686,-39.663,-52.058,-28.896,improves
+mismatch,2,underpass,120,cep95_outage_m,10,10.3701,13.0424,8.62268,18.8247,-211.041,-276.216,-150.144,improves
+mismatch,2,underpass,120,ate_route_m,10,4.69773,5.05535,4.13279,6.20214,-55.6682,-71.6043,-41.7604,improves
+mismatch,2,underpass,120,course_rmse_outage_deg,10,0.204723,0.27359,0.180189,0.39434,-10.2685,-14.2054,-6.67386,improves
+mismatch,2,underpass,120,ttr_s,10,8.02398,9.8293,6.24191,13.8268,-3.7,-9.6,1.5,no significant difference measured
+mismatch,2,underpass,120,cov_95_outage,10,1,0.980917,0.94275,1,-0.0190833,-0.05725,0,no significant difference measured
+mismatch,2,parking,30,e_end_m,10,2.6296,3.43216,2.19072,4.71626,-6.63698,-10.5692,-2.94355,improves
+mismatch,2,parking,30,drift_pct,10,2.74201,3.72383,2.37296,5.13096,-7.01556,-11.1575,-3.10753,improves
+mismatch,2,parking,30,cep50_outage_m,10,2.305,2.47627,1.59436,3.34572,-1.62244,-2.67903,-0.631489,improves
+mismatch,2,parking,30,cep95_outage_m,10,3.277,3.80311,2.69357,4.93434,-5.48027,-9.05234,-2.16508,improves
+mismatch,2,parking,30,ate_route_m,10,2.5163,2.85153,2.29127,3.54676,-1.91222,-2.36398,-1.44494,improves
+mismatch,2,parking,30,course_rmse_outage_deg,10,0.332591,0.375457,0.237546,0.533812,-4.16573,-6.4975,-2.12794,improves
 mismatch,2,parking,30,ttr_s,10,4.03982,5.14713,4.03325,6.85379,-4.58,-9.541,-0.01,improves
-mismatch,2,parking,30,cov_95_outage,10,1,0.916667,0.762667,0.997333,-0.0413333,-0.233333,0.11405,no significant difference measured
-mismatch,2,parking,60,e_end_m,10,2.55797,2.91887,2.09381,3.80392,-41.5517,-55.6369,-28.078,improves
-mismatch,2,parking,60,drift_pct,10,1.98896,2.13708,1.51436,2.75996,-30.2478,-40.6938,-20.4687,improves
-mismatch,2,parking,60,cep50_outage_m,10,2.4434,2.9114,2.0916,3.7801,-7.24618,-11.0384,-3.68032,improves
-mismatch,2,parking,60,cep95_outage_m,10,3.21653,4.03971,3.00834,5.07533,-35.6977,-48.4214,-23.3317,improves
-mismatch,2,parking,60,ate_route_m,10,2.74884,2.96189,2.40523,3.64752,-6.72596,-8.7417,-4.90511,improves
-mismatch,2,parking,60,course_rmse_outage_deg,10,0.386837,0.435698,0.295747,0.606135,-11.0708,-16.5518,-6.3521,improves
-mismatch,2,parking,60,ttr_s,10,4.05807,4.24713,4.03379,4.65146,-3.71,-8.09,-0.68,improves
-mismatch,2,parking,60,cov_95_outage,10,1,0.922167,0.8085,0.998667,-0.0568333,-0.171,0.0406667,no significant difference measured
-mismatch,2,parking,120,e_end_m,10,2.92942,3.09734,2.31974,3.88087,-225.152,-315.216,-145.902,improves
-mismatch,2,parking,120,drift_pct,10,1.01598,1.21407,0.898718,1.53671,-92.2643,-136.97,-54.7555,improves
-mismatch,2,parking,120,cep50_outage_m,10,2.58674,2.94008,2.08547,3.81429,-41.6119,-55.7561,-28.1142,improves
-mismatch,2,parking,120,cep95_outage_m,10,3.45402,3.83896,2.94834,4.72249,-196.472,-271.777,-128.027,improves
-mismatch,2,parking,120,ate_route_m,10,2.87176,3.17174,2.54669,3.91947,-49.5863,-66.353,-34.6234,improves
-mismatch,2,parking,120,course_rmse_outage_deg,10,0.378055,0.452679,0.305229,0.627458,-37.3381,-51.5507,-24.038,improves
+mismatch,2,parking,30,cov_95_outage,10,1,0.92,0.767333,1,-0.038,-0.232667,0.118667,no significant difference measured
+mismatch,2,parking,60,e_end_m,10,2.4851,2.7006,1.84533,3.61856,-41.7699,-55.9957,-28.2895,improves
+mismatch,2,parking,60,drift_pct,10,1.80451,1.95946,1.35284,2.5748,-30.4255,-40.9016,-20.5984,improves
+mismatch,2,parking,60,cep50_outage_m,10,2.38082,2.70767,1.86657,3.62174,-7.44991,-11.2382,-3.85845,improves
+mismatch,2,parking,60,cep95_outage_m,10,3.14232,3.87944,2.88581,4.88482,-35.858,-48.6332,-23.4771,improves
+mismatch,2,parking,60,ate_route_m,10,2.50716,2.90607,2.33563,3.62928,-6.78178,-8.81444,-4.90865,improves
+mismatch,2,parking,60,course_rmse_outage_deg,10,0.388209,0.437187,0.296702,0.608701,-11.0693,-16.5503,-6.35159,improves
+mismatch,2,parking,60,ttr_s,10,4.05807,4.44713,4.03682,5.15833,-3.51,-7.87,-0.639,improves
+mismatch,2,parking,60,cov_95_outage,10,1,0.9435,0.867167,1,-0.0355,-0.131667,0.0420667,no significant difference measured
+mismatch,2,parking,120,e_end_m,10,2.73353,2.91421,2.108,3.73309,-225.335,-315.391,-146.001,improves
+mismatch,2,parking,120,drift_pct,10,0.990724,1.13552,0.820144,1.47581,-92.3428,-137.017,-54.7796,improves
+mismatch,2,parking,120,cep50_outage_m,10,2.52461,2.73355,1.87017,3.64988,-41.8184,-56.0754,-28.2614,improves
+mismatch,2,parking,120,cep95_outage_m,10,3.35473,3.65919,2.78322,4.56462,-196.652,-272.068,-128.09,improves
+mismatch,2,parking,120,ate_route_m,10,2.66845,3.10256,2.45638,3.88677,-49.6554,-66.4948,-34.6272,improves
+mismatch,2,parking,120,course_rmse_outage_deg,10,0.378699,0.454157,0.305592,0.630569,-37.3366,-51.5475,-24.0374,improves
 mismatch,2,parking,120,ttr_s,10,4.05807,5.24713,4.03683,7.05679,-1.11,-3.33,0,no significant difference measured
-mismatch,2,parking,120,cov_95_outage,10,1,0.960833,0.9035,0.999333,-0.0286667,-0.0861667,0.0203333,no significant difference measured
-mismatch,2,urban_canyon,30,e_end_m,10,2.75132,3.07789,2.18669,4.05879,-9.02833,-11.6089,-6.24592,improves
-mismatch,2,urban_canyon,30,drift_pct,10,1.0125,1.10487,0.805714,1.4476,-3.30209,-4.30418,-2.24183,improves
-mismatch,2,urban_canyon,30,cep50_outage_m,10,2.92544,3.27239,2.18155,4.43536,-1.24331,-2.16157,-0.23106,improves
-mismatch,2,urban_canyon,30,cep95_outage_m,10,4.88593,5.36969,3.60153,7.35131,-5.66863,-8.15862,-3.23161,improves
-mismatch,2,urban_canyon,30,ate_route_m,10,3.43592,3.74385,2.86584,4.75893,-3.18707,-4.6078,-1.99827,improves
-mismatch,2,urban_canyon,30,course_rmse_outage_deg,10,0.256429,0.260787,0.190045,0.336359,-2.4916,-3.25798,-1.72228,improves
-mismatch,2,urban_canyon,30,ttr_s,10,5.04419,6.43764,4.83768,8.22048,-0.12,-3.12,2.22,no significant difference measured
-mismatch,2,urban_canyon,30,cov_95_outage,10,1,0.833667,0.612333,1,-0.094,-0.206,0,no significant difference measured
-mismatch,2,urban_canyon,60,e_end_m,10,4.58195,4.89106,3.53706,6.21424,-44.9317,-54.1438,-35.5002,improves
-mismatch,2,urban_canyon,60,drift_pct,10,0.879005,0.958952,0.705535,1.2259,-8.87666,-10.5768,-7.14664,improves
-mismatch,2,urban_canyon,60,cep50_outage_m,10,3.27293,3.72385,2.70684,4.8128,-8.41936,-10.9267,-5.657,improves
-mismatch,2,urban_canyon,60,cep95_outage_m,10,9.51306,8.84796,6.8326,10.7449,-35.5717,-43.859,-26.4502,improves
-mismatch,2,urban_canyon,60,ate_route_m,10,4.12201,4.07333,3.1653,5.05922,-7.57932,-9.43978,-5.8543,improves
-mismatch,2,urban_canyon,60,course_rmse_outage_deg,10,0.238282,0.272759,0.186394,0.369109,-4.95921,-6.43033,-3.55446,improves
-mismatch,2,urban_canyon,60,ttr_s,10,4.05646,9.43764,4.03533,19.9237,-28.4444,-61.8889,1.55833,no significant difference measured
-mismatch,2,urban_canyon,60,cov_95_outage,10,0.963333,0.860667,0.720446,0.969787,-0.103167,-0.198183,-0.0254875,coverage lower
-mismatch,2,urban_canyon,120,e_end_m,10,7.17069,8.61807,5.77747,12.4594,-279.339,-327.932,-227.845,improves
-mismatch,2,urban_canyon,120,drift_pct,10,0.868826,1.02833,0.728706,1.41314,-34.5606,-40.5793,-28.643,improves
-mismatch,2,urban_canyon,120,cep50_outage_m,10,4.66564,4.90395,3.60492,6.20283,-45.0132,-54.0947,-35.8015,improves
-mismatch,2,urban_canyon,120,cep95_outage_m,10,9.32817,9.55961,7.19644,12.0994,-242.112,-282.265,-198.132,improves
-mismatch,2,urban_canyon,120,ate_route_m,10,4.31486,4.34064,3.52162,5.25677,-61.1907,-71.1921,-49.9239,improves
-mismatch,2,urban_canyon,120,course_rmse_outage_deg,10,0.272818,0.306712,0.211259,0.41915,-16.1707,-21.8346,-11.0321,improves
-mismatch,2,urban_canyon,120,ttr_s,10,4.08185,13.9376,4.43767,31.5328,-1.75,-5.25,0.8,no significant difference measured
-mismatch,2,urban_canyon,120,cov_95_outage,10,0.969583,0.80825,0.646912,0.940083,-0.173667,-0.328273,-0.0442646,coverage lower
-mismatch,2,forest,30,e_end_m,10,2.57033,2.86317,2.08489,3.72496,-9.31421,-14.4404,-4.96508,improves
-mismatch,2,forest,30,drift_pct,10,0.526521,0.652751,0.442711,0.914209,-2.0487,-3.13103,-1.115,improves
-mismatch,2,forest,30,cep50_outage_m,10,1.93203,2.44552,1.76563,3.17455,-1.53213,-3.40118,0.0658264,no significant difference measured
-mismatch,2,forest,30,cep95_outage_m,10,2.78769,3.1858,2.52024,3.91479,-7.81855,-12.4179,-3.98894,improves
-mismatch,2,forest,30,ate_route_m,10,4.19056,5.04042,4.08436,6.10033,-2.37281,-4.18781,-1.05836,improves
-mismatch,2,forest,30,course_rmse_outage_deg,10,0.204311,0.229092,0.169167,0.291594,-1.03791,-1.58316,-0.560485,improves
-mismatch,2,forest,30,ttr_s,10,4.04554,4.23615,4.02388,4.63668,-1.3,-2.7,-0.2,improves
-mismatch,2,forest,30,cov_95_outage,10,1,0.982667,0.948,1,-0.0156667,-0.047,0,no significant difference measured
-mismatch,2,forest,60,e_end_m,10,5.95615,5.71697,4.39236,7.20062,-57.3951,-76.6609,-38.573,improves
-mismatch,2,forest,60,drift_pct,10,0.61472,0.645058,0.470231,0.82264,-6.34811,-8.41171,-4.30029,improves
-mismatch,2,forest,60,cep50_outage_m,10,2.53471,2.93715,2.21536,3.75608,-9.29847,-14.4127,-4.90385,improves
-mismatch,2,forest,60,cep95_outage_m,10,5.40172,5.63459,4.46141,6.92431,-49.5104,-66.8137,-32.9823,improves
-mismatch,2,forest,60,ate_route_m,10,4.23799,5.02727,4.09636,6.06817,-9.13176,-11.9899,-6.73788,improves
-mismatch,2,forest,60,course_rmse_outage_deg,10,0.209281,0.278985,0.190352,0.376584,-3.07865,-4.01794,-2.12668,improves
-mismatch,2,forest,60,ttr_s,10,4.07068,5.03615,4.05735,6.32223,-0.333333,-2.44444,1.44444,no significant difference measured
-mismatch,2,forest,60,cov_95_outage,10,1,0.991333,0.974,1,0.0191667,-0.0235,0.081,no significant difference measured
-mismatch,2,forest,120,e_end_m,10,10.0547,13.0523,7.52179,19.0993,-380.336,-490.439,-266.405,improves
-mismatch,2,forest,120,drift_pct,10,0.604191,0.720601,0.41368,1.03755,-21.2785,-27.9236,-14.6072,improves
-mismatch,2,forest,120,cep50_outage_m,10,5.28743,5.35916,3.97997,6.95996,-57.8923,-77.0361,-39.1522,improves
-mismatch,2,forest,120,cep95_outage_m,10,7.82835,12.2341,7.85042,16.9979,-331.967,-426.468,-233.906,improves
-mismatch,2,forest,120,ate_route_m,10,6.08272,6.27843,5.14911,7.35949,-85.0837,-109.129,-61.0073,improves
-mismatch,2,forest,120,course_rmse_outage_deg,10,0.325472,0.433492,0.266423,0.621445,-11.5486,-16.7034,-6.79228,improves
-mismatch,2,forest,120,ttr_s,10,5.07969,11.1362,5.23766,19.5272,1.2,-1.6,4.8,no significant difference measured
-mismatch,2,forest,120,cov_95_outage,10,1,0.926833,0.832083,1,-0.0485833,-0.156471,0.0444167,no significant difference measured
-mismatch,3,tunnel,30,e_end_m,10,4.81623,4.49183,3.0745,5.86196,-0.754918,-2.14833,0.35822,no significant difference measured
-mismatch,3,tunnel,30,drift_pct,10,0.841077,0.821176,0.576613,1.05423,-0.132248,-0.381615,0.0678762,no significant difference measured
-mismatch,3,tunnel,30,cep50_outage_m,10,2.15051,2.41859,1.71319,3.18007,-0.0562427,-0.270417,0.152607,no significant difference measured
-mismatch,3,tunnel,30,cep95_outage_m,10,5.18822,4.84445,3.80783,5.77943,-0.501358,-1.56841,0.347815,no significant difference measured
-mismatch,3,tunnel,30,ate_route_m,10,4.01603,4.07142,3.39595,4.70731,-0.0486807,-0.14282,0.00696673,no significant difference measured
-mismatch,3,tunnel,30,course_rmse_outage_deg,10,0.0919145,0.151434,0.0847175,0.24409,0.000307522,-0.00039231,0.00117803,no significant difference measured
-mismatch,3,tunnel,30,ttr_s,10,4.0757,6.13855,4.3278,9.13654,-0.8,-2,0,no significant difference measured
+mismatch,2,parking,120,cov_95_outage,10,1,0.97175,0.933583,1,-0.01775,-0.0658333,0.0210333,no significant difference measured
+mismatch,2,urban_canyon,30,e_end_m,10,2.55742,2.71572,1.92206,3.63186,-9.3905,-11.9995,-6.58962,improves
+mismatch,2,urban_canyon,30,drift_pct,10,0.884244,0.984355,0.698259,1.3265,-3.4226,-4.41579,-2.36837,improves
+mismatch,2,urban_canyon,30,cep50_outage_m,10,2.34692,2.8461,1.9046,3.93091,-1.6696,-2.55593,-0.77316,improves
+mismatch,2,urban_canyon,30,cep95_outage_m,10,4.28103,4.89899,3.2879,6.83873,-6.13933,-8.65454,-3.73799,improves
+mismatch,2,urban_canyon,30,ate_route_m,10,3.15772,3.61681,2.75153,4.61295,-3.3141,-4.82274,-2.05381,improves
+mismatch,2,urban_canyon,30,course_rmse_outage_deg,10,0.254638,0.259869,0.190051,0.335179,-2.49252,-3.2594,-1.72263,improves
+mismatch,2,urban_canyon,30,ttr_s,10,6.52114,6.33764,5.016,7.83494,-0.22,-3.46,2.6,no significant difference measured
+mismatch,2,urban_canyon,30,cov_95_outage,10,1,0.912,0.773333,1,-0.0156667,-0.112,0.065,no significant difference measured
+mismatch,2,urban_canyon,60,e_end_m,10,3.92929,4.3345,2.7911,6.42409,-45.4882,-55.5855,-34.9181,improves
+mismatch,2,urban_canyon,60,drift_pct,10,0.695632,0.858575,0.548104,1.23975,-8.97704,-10.7871,-7.00404,improves
+mismatch,2,urban_canyon,60,cep50_outage_m,10,2.96041,3.20113,2.40967,4.14755,-8.94208,-11.5202,-6.17711,improves
+mismatch,2,urban_canyon,60,cep95_outage_m,10,7.53024,8.08313,6.13948,9.99682,-36.3365,-44.7736,-27.1743,improves
+mismatch,2,urban_canyon,60,ate_route_m,10,3.54945,3.75214,2.9656,4.61297,-7.90052,-9.77225,-6.1359,improves
+mismatch,2,urban_canyon,60,course_rmse_outage_deg,10,0.237362,0.272124,0.186007,0.368612,-4.95984,-6.4312,-3.55497,improves
+mismatch,2,urban_canyon,60,ttr_s,10,4.06721,5.73764,4.24927,7.43325,-32.6667,-62.8889,-7.55556,improves
+mismatch,2,urban_canyon,60,cov_95_outage,10,1,0.956,0.886667,1,-0.00783333,-0.056,0.0325,no significant difference measured
+mismatch,2,urban_canyon,120,e_end_m,10,5.68557,6.60405,3.68569,10.1835,-281.353,-330.566,-229.375,improves
+mismatch,2,urban_canyon,120,drift_pct,10,0.643041,0.786856,0.455751,1.16316,-34.8021,-40.9705,-28.7962,improves
+mismatch,2,urban_canyon,120,cep50_outage_m,10,3.3234,3.35888,2.35683,4.37332,-46.5582,-55.7314,-37.4699,improves
+mismatch,2,urban_canyon,120,cep95_outage_m,10,8.87605,8.64926,6.58789,10.6509,-243.022,-283.335,-199.195,improves
+mismatch,2,urban_canyon,120,ate_route_m,10,3.62594,3.86073,3.13238,4.75093,-61.6706,-71.699,-50.2699,improves
+mismatch,2,urban_canyon,120,course_rmse_outage_deg,10,0.279115,0.306893,0.211964,0.419043,-16.1706,-21.8319,-11.0306,improves
+mismatch,2,urban_canyon,120,ttr_s,10,4.06854,14.8176,4.43075,32.6158,-0.87,-6.65,4.16,no significant difference measured
+mismatch,2,urban_canyon,120,cov_95_outage,10,1,0.963083,0.92475,0.995333,-0.0188333,-0.0485875,0.00842292,no significant difference measured
+mismatch,2,forest,30,e_end_m,10,2.60694,2.84615,2.17399,3.61694,-9.33124,-14.2638,-5.02845,improves
+mismatch,2,forest,30,drift_pct,10,0.56303,0.637808,0.469536,0.865277,-2.06364,-3.12556,-1.12172,improves
+mismatch,2,forest,30,cep50_outage_m,10,1.98427,2.21026,1.7122,2.83584,-1.76739,-3.37664,-0.444452,improves
+mismatch,2,forest,30,cep95_outage_m,10,2.99043,3.07993,2.58557,3.67165,-7.92442,-12.3191,-4.23504,improves
+mismatch,2,forest,30,ate_route_m,10,4.15711,4.9689,4.06729,5.9671,-2.44433,-4.21171,-1.17859,improves
+mismatch,2,forest,30,course_rmse_outage_deg,10,0.203253,0.230729,0.171803,0.292393,-1.03627,-1.5809,-0.559729,improves
+mismatch,2,forest,30,ttr_s,10,4.06608,4.63615,4.03255,5.45685,-0.9,-2.6,0.7,no significant difference measured
+mismatch,2,forest,30,cov_95_outage,10,1,0.998333,0.995,1,0,0,0,no significant difference measured
+mismatch,2,forest,60,e_end_m,10,5.77877,5.46688,4.31788,6.66054,-57.6452,-76.6104,-39.2746,improves
+mismatch,2,forest,60,drift_pct,10,0.608712,0.61669,0.465425,0.7618,-6.37648,-8.41433,-4.3703,improves
+mismatch,2,forest,60,cep50_outage_m,10,2.7565,2.82229,2.27688,3.50872,-9.41333,-14.315,-5.20119,improves
+mismatch,2,forest,60,cep95_outage_m,10,5.41552,5.41998,4.49768,6.39152,-49.725,-66.6997,-33.6088,improves
+mismatch,2,forest,60,ate_route_m,10,4.24273,4.9348,4.04987,5.91068,-9.22423,-12.0301,-6.90051,improves
+mismatch,2,forest,60,course_rmse_outage_deg,10,0.209398,0.280721,0.191636,0.378292,-3.07692,-4.01795,-2.12493,improves
+mismatch,2,forest,60,ttr_s,10,4.06608,4.73615,4.03608,5.72217,-0.666667,-2.55556,0.666667,no significant difference measured
+mismatch,2,forest,60,cov_95_outage,10,1,0.999167,0.9975,1,0.027,0,0.081,no significant difference measured
+mismatch,2,forest,120,e_end_m,10,9.81815,12.749,7.45864,18.5161,-380.64,-490.588,-266.894,improves
+mismatch,2,forest,120,drift_pct,10,0.604232,0.703361,0.409044,1.00813,-21.2958,-27.9329,-14.6408,improves
+mismatch,2,forest,120,cep50_outage_m,10,4.86948,5.13497,3.96292,6.3939,-58.1165,-76.959,-39.7988,improves
+mismatch,2,forest,120,cep95_outage_m,10,7.56162,11.8241,7.59257,16.3641,-332.377,-426.605,-234.682,improves
+mismatch,2,forest,120,ate_route_m,10,6.03107,6.12339,5.11796,7.07145,-85.2387,-109.155,-61.3383,improves
+mismatch,2,forest,120,course_rmse_outage_deg,10,0.325699,0.435623,0.270371,0.623178,-11.5464,-16.7009,-6.79051,improves
+mismatch,2,forest,120,ttr_s,10,5.07969,11.0362,5.14811,19.4297,1.1,-1.6,4.7,no significant difference measured
+mismatch,2,forest,120,cov_95_outage,10,1,0.953083,0.885083,1,-0.0223333,-0.0956667,0.0501667,no significant difference measured
+mismatch,3,tunnel,30,e_end_m,10,5.11765,4.46534,2.91249,5.94759,-0.6656,-1.99014,0.477239,no significant difference measured
+mismatch,3,tunnel,30,drift_pct,10,0.864986,0.814703,0.552412,1.0748,-0.114574,-0.348987,0.0878831,no significant difference measured
+mismatch,3,tunnel,30,cep50_outage_m,10,2.09279,2.24453,1.58206,2.93412,-0.157388,-0.403945,0.0782722,no significant difference measured
+mismatch,3,tunnel,30,cep95_outage_m,10,5.74385,4.94231,3.82027,5.86921,-0.502722,-1.55115,0.481818,no significant difference measured
+mismatch,3,tunnel,30,ate_route_m,10,3.98567,4.06908,3.40392,4.69858,-0.0497015,-0.141847,0.0106178,no significant difference measured
+mismatch,3,tunnel,30,course_rmse_outage_deg,10,0.0917166,0.151254,0.0841806,0.24417,9.43788e-05,-0.000512723,0.000873914,no significant difference measured
+mismatch,3,tunnel,30,ttr_s,10,4.0757,6.23855,4.32936,9.23539,-0.7,-2,0,no significant difference measured
 mismatch,3,tunnel,30,cov_95_outage,10,1,1,1,1,0,0,0,no significant difference measured
-mismatch,3,tunnel,60,e_end_m,10,14.508,14.5105,9.14791,19.6749,3.07022,0.277162,6.13482,worsens
-mismatch,3,tunnel,60,drift_pct,10,1.34734,1.34198,0.852347,1.83585,0.288885,0.0158229,0.588396,worsens
-mismatch,3,tunnel,60,cep50_outage_m,10,3.76774,4.28503,3.13725,5.43112,-0.101512,-1.71037,1.25634,no significant difference measured
-mismatch,3,tunnel,60,cep95_outage_m,10,12.5927,14.4855,10.4944,18.7158,1.09784,-3.19232,4.93427,no significant difference measured
-mismatch,3,tunnel,60,ate_route_m,10,5.20403,5.1349,4.34478,5.8288,0.167139,-0.428034,0.681019,no significant difference measured
-mismatch,3,tunnel,60,course_rmse_outage_deg,10,0.169157,0.217603,0.12428,0.351863,-0.00345602,-0.00650283,-0.00104723,improves
-mismatch,3,tunnel,60,ttr_s,10,4.55891,13.5385,4.8424,29.3326,0.1,0,0.3,no significant difference measured
-mismatch,3,tunnel,60,cov_95_outage,10,1,0.953,0.882833,1,-0.0323333,-0.08,0,no significant difference measured
-mismatch,3,tunnel,120,e_end_m,10,29.1194,32.0488,22.4545,41.3618,6.36799,-4.47543,15.7569,no significant difference measured
-mismatch,3,tunnel,120,drift_pct,10,1.38711,1.44359,1.05145,1.83689,0.248008,-0.269146,0.693486,no significant difference measured
-mismatch,3,tunnel,120,cep50_outage_m,10,10.1158,13.2935,8.66917,18.2757,3.02824,-0.359478,6.8209,no significant difference measured
-mismatch,3,tunnel,120,cep95_outage_m,10,28.8865,31.135,22.5981,39.3827,3.46498,-5.12461,11.4963,no significant difference measured
-mismatch,3,tunnel,120,ate_route_m,10,9.77675,10.5443,8.00897,13.0854,1.37015,-0.752209,3.49337,no significant difference measured
-mismatch,3,tunnel,120,course_rmse_outage_deg,10,0.260351,0.318203,0.18062,0.520776,-0.011916,-0.0252038,-0.00224175,improves
-mismatch,3,tunnel,120,ttr_s,10,4.0757,9.93855,4.43927,18.9315,3.4,-2,12.1,no significant difference measured
-mismatch,3,tunnel,120,cov_95_outage,10,0.97,0.798417,0.641667,0.94875,-0.115583,-0.263431,0.0224167,no significant difference measured
-mismatch,3,underpass,30,e_end_m,10,3.12352,3.49752,2.35496,4.70732,-0.367433,-0.898471,0.0499428,no significant difference measured
-mismatch,3,underpass,30,drift_pct,10,0.832846,0.989098,0.632948,1.38001,-0.0911334,-0.219801,0.0168945,no significant difference measured
-mismatch,3,underpass,30,cep50_outage_m,10,2.39778,2.90576,1.86484,4.11511,0.050677,-0.0364119,0.147975,no significant difference measured
-mismatch,3,underpass,30,cep95_outage_m,10,3.3679,5.17128,3.21818,7.20087,-0.210254,-0.665385,0.252249,no significant difference measured
-mismatch,3,underpass,30,ate_route_m,10,3.51797,3.58243,3.0624,4.08342,-0.00843304,-0.0223369,0.00427781,no significant difference measured
-mismatch,3,underpass,30,course_rmse_outage_deg,10,0.164975,0.200832,0.118716,0.298051,6.90519e-05,-0.00036204,0.000546828,no significant difference measured
-mismatch,3,underpass,30,ttr_s,10,8.01948,12.5293,6.40806,20.4247,-0.11,-0.31,0,no significant difference measured
-mismatch,3,underpass,30,cov_95_outage,10,1,0.952667,0.858,1,-0.000333333,-0.001,0,no significant difference measured
-mismatch,3,underpass,60,e_end_m,10,6.35786,8.38207,5.71295,11.4326,-1.41916,-5.41146,1.90262,no significant difference measured
-mismatch,3,underpass,60,drift_pct,10,1.09127,1.31068,0.901309,1.78428,-0.206834,-0.837629,0.327053,no significant difference measured
-mismatch,3,underpass,60,cep50_outage_m,10,2.90352,4.02117,2.57737,5.4852,-0.336649,-0.910941,0.154325,no significant difference measured
-mismatch,3,underpass,60,cep95_outage_m,10,7.16746,7.87983,5.46139,10.6307,-1.93003,-4.70485,0.366617,no significant difference measured
-mismatch,3,underpass,60,ate_route_m,10,3.71413,3.9294,3.29927,4.64915,-0.188647,-0.553348,0.0951639,no significant difference measured
-mismatch,3,underpass,60,course_rmse_outage_deg,10,0.186271,0.264222,0.14016,0.427965,-0.000674097,-0.00238427,0.000646781,no significant difference measured
-mismatch,3,underpass,60,ttr_s,10,4.04827,7.0593,4.75088,9.58656,-0.02,-0.06,0,no significant difference measured
-mismatch,3,underpass,60,cov_95_outage,10,1,0.973667,0.923667,1,-0.000666667,-0.00167083,0,no significant difference measured
-mismatch,3,underpass,120,e_end_m,10,7.82939,11.8333,6.89235,17.7164,-0.56999,-1.78066,0.510168,no significant difference measured
-mismatch,3,underpass,120,drift_pct,10,0.674595,1.13444,0.643208,1.70277,-0.0630106,-0.182619,0.044299,no significant difference measured
-mismatch,3,underpass,120,cep50_outage_m,10,5.94286,5.47973,4.07902,6.9638,-0.0314761,-0.527254,0.41339,no significant difference measured
-mismatch,3,underpass,120,cep95_outage_m,10,13.3219,12.6839,8.86786,16.6471,-2.54075,-6.98771,0.889296,no significant difference measured
-mismatch,3,underpass,120,ate_route_m,10,5.55635,5.3342,4.38385,6.24696,-0.268251,-0.795887,0.141753,no significant difference measured
-mismatch,3,underpass,120,course_rmse_outage_deg,10,0.218901,0.273598,0.178228,0.39558,-0.00103049,-0.0123758,0.0101846,no significant difference measured
-mismatch,3,underpass,120,ttr_s,10,5.54931,9.0293,5.23978,13.4273,-0.1,-0.3,0,no significant difference measured
-mismatch,3,underpass,120,cov_95_outage,10,0.9975,0.91775,0.822,0.997667,-0.00283333,-0.00658333,0.000166667,no significant difference measured
-mismatch,3,parking,30,e_end_m,10,2.55468,3.34441,2.26949,4.40279,-0.144232,-0.709402,0.399283,no significant difference measured
-mismatch,3,parking,30,drift_pct,10,2.77751,3.62338,2.48734,4.77767,-0.15654,-0.774914,0.443851,no significant difference measured
-mismatch,3,parking,30,cep50_outage_m,10,2.22479,2.55148,1.66715,3.42694,-0.0974713,-0.244567,0.0105022,no significant difference measured
-mismatch,3,parking,30,cep95_outage_m,10,3.38248,3.81067,2.8345,4.73759,-0.161647,-0.646641,0.304162,no significant difference measured
-mismatch,3,parking,30,ate_route_m,10,2.44733,2.88967,2.34977,3.54165,-0.0131903,-0.0336486,0.00476616,no significant difference measured
-mismatch,3,parking,30,course_rmse_outage_deg,10,0.343685,0.380071,0.239936,0.534247,0.00581304,-0.0102039,0.0259918,no significant difference measured
+mismatch,3,tunnel,60,e_end_m,10,13.131,14.4448,8.48525,20.453,3.11951,-0.224523,6.83905,no significant difference measured
+mismatch,3,tunnel,60,drift_pct,10,1.09806,1.35091,0.773291,1.96799,0.309112,-0.0241455,0.684304,no significant difference measured
+mismatch,3,tunnel,60,cep50_outage_m,10,4.20799,4.15919,2.92168,5.46688,-0.12981,-1.59558,1.27771,no significant difference measured
+mismatch,3,tunnel,60,cep95_outage_m,10,12.1604,14.172,10.043,18.8455,0.811981,-2.98441,4.46495,no significant difference measured
+mismatch,3,tunnel,60,ate_route_m,10,5.11677,5.16013,4.31472,5.96441,0.19562,-0.416993,0.784763,no significant difference measured
+mismatch,3,tunnel,60,course_rmse_outage_deg,10,0.167782,0.2169,0.122688,0.352223,-0.00415316,-0.0084411,-0.000931366,improves
+mismatch,3,tunnel,60,ttr_s,10,5.06988,10.0385,4.7452,18.8358,0,-0.9,0.9,no significant difference measured
+mismatch,3,tunnel,60,cov_95_outage,10,1,0.956333,0.891667,1,-0.0316667,-0.077,0,no significant difference measured
+mismatch,3,tunnel,120,e_end_m,10,28.6335,31.4314,20.5517,42.2133,5.9102,-6.56574,17.4613,no significant difference measured
+mismatch,3,tunnel,120,drift_pct,10,1.21903,1.40946,0.964547,1.86164,0.222453,-0.380074,0.768884,no significant difference measured
+mismatch,3,tunnel,120,cep50_outage_m,10,9.21821,12.5589,7.89468,18.2474,2.40665,-1.08023,6.56822,no significant difference measured
+mismatch,3,tunnel,120,cep95_outage_m,10,27.0653,30.9366,21.9103,40.2929,3.40844,-6.25763,12.5984,no significant difference measured
+mismatch,3,tunnel,120,ate_route_m,10,9.11636,10.4034,7.74191,13.2442,1.26443,-1.11834,3.78167,no significant difference measured
+mismatch,3,tunnel,120,course_rmse_outage_deg,10,0.262549,0.316888,0.178514,0.520412,-0.0131206,-0.0233055,-0.00288317,improves
+mismatch,3,tunnel,120,ttr_s,10,4.0757,9.33855,4.4279,18.131,2.9,-3.9,12.3,no significant difference measured
+mismatch,3,tunnel,120,cov_95_outage,10,0.985417,0.840667,0.687987,0.980427,-0.07925,-0.223677,0.0344167,no significant difference measured
+mismatch,3,underpass,30,e_end_m,10,3.05145,3.41499,2.23967,4.65352,-0.481477,-1.11651,-0.0174086,improves
+mismatch,3,underpass,30,drift_pct,10,0.842859,0.968876,0.604566,1.35991,-0.120474,-0.274378,-0.00365794,improves
+mismatch,3,underpass,30,cep50_outage_m,10,2.34331,2.87299,1.83643,4.03908,0.000629725,-0.0748758,0.0742074,no significant difference measured
+mismatch,3,underpass,30,cep95_outage_m,10,3.29237,5.03743,3.12355,7.00147,-0.398718,-0.874559,-0.0343873,improves
+mismatch,3,underpass,30,ate_route_m,10,3.3504,3.48519,2.99105,3.99236,-0.0131491,-0.0283547,-0.000660506,improves
+mismatch,3,underpass,30,course_rmse_outage_deg,10,0.165404,0.199986,0.118017,0.296967,8.90172e-05,-0.000421135,0.000617253,no significant difference measured
+mismatch,3,underpass,30,ttr_s,10,8.01948,12.4293,6.32359,20.3322,-0.1,-0.3,0,no significant difference measured
+mismatch,3,underpass,30,cov_95_outage,10,1,0.954667,0.864,1,0.000333333,0,0.001,no significant difference measured
+mismatch,3,underpass,60,e_end_m,10,4.71897,6.5473,3.72702,9.98989,-2.23777,-5.48193,0.198931,no significant difference measured
+mismatch,3,underpass,60,drift_pct,10,0.767307,1.01527,0.592433,1.55452,-0.338569,-0.84625,0.0469733,no significant difference measured
+mismatch,3,underpass,60,cep50_outage_m,10,2.90959,3.85499,2.44084,5.28495,-0.256428,-0.535773,-0.00255808,improves
+mismatch,3,underpass,60,cep95_outage_m,10,3.68383,6.30252,3.74505,9.33971,-3.22033,-5.88922,-1.0305,improves
+mismatch,3,underpass,60,ate_route_m,10,3.51975,3.72419,3.10199,4.45075,-0.262768,-0.575669,-0.0575293,improves
+mismatch,3,underpass,60,course_rmse_outage_deg,10,0.186292,0.264189,0.140492,0.428454,5.41401e-05,-0.000660994,0.000718955,no significant difference measured
+mismatch,3,underpass,60,ttr_s,10,4.03175,6.3293,4.0315,8.93304,-0.3,-0.9,0,no significant difference measured
+mismatch,3,underpass,60,cov_95_outage,10,1,0.977333,0.932,1,0.000166667,0,0.0005,no significant difference measured
+mismatch,3,underpass,120,e_end_m,10,7.42749,9.18762,5.58265,13.4423,0.0693425,-1.03835,1.21443,no significant difference measured
+mismatch,3,underpass,120,drift_pct,10,0.660713,0.872753,0.529177,1.27182,-2.1389e-05,-0.110951,0.113218,no significant difference measured
+mismatch,3,underpass,120,cep50_outage_m,10,3.33309,4.16383,2.79849,5.77134,-0.179293,-0.372157,0.00951681,no significant difference measured
+mismatch,3,underpass,120,cep95_outage_m,10,9.63868,10.06,7.25436,13.011,-2.98246,-6.71851,-0.132248,improves
+mismatch,3,underpass,120,ate_route_m,10,4.70027,4.6968,3.96956,5.50377,-0.358548,-0.841414,-0.023613,improves
+mismatch,3,underpass,120,course_rmse_outage_deg,10,0.22036,0.2724,0.178019,0.391791,-0.00118986,-0.0103588,0.00823103,no significant difference measured
+mismatch,3,underpass,120,ttr_s,10,8.02398,9.8293,6.24191,13.8268,0,0,0,no significant difference measured
+mismatch,3,underpass,120,cov_95_outage,10,1,0.981333,0.944,1,0.000416667,0,0.00125,no significant difference measured
+mismatch,3,parking,30,e_end_m,10,3.45294,3.34246,2.23907,4.38564,-0.0897032,-0.757963,0.705805,no significant difference measured
+mismatch,3,parking,30,drift_pct,10,3.80708,3.63478,2.43571,4.79032,-0.0890576,-0.829183,0.803935,no significant difference measured
+mismatch,3,parking,30,cep50_outage_m,10,2.06192,2.39764,1.51431,3.28921,-0.0786291,-0.198615,0.00802479,no significant difference measured
+mismatch,3,parking,30,cep95_outage_m,10,3.62872,3.70967,2.74525,4.6755,-0.0934367,-0.619023,0.488987,no significant difference measured
+mismatch,3,parking,30,ate_route_m,10,2.51511,2.83523,2.28494,3.51411,-0.0162972,-0.0359255,0.000732835,no significant difference measured
+mismatch,3,parking,30,course_rmse_outage_deg,10,0.370368,0.381405,0.246832,0.530789,0.00594868,-0.00964579,0.0274565,no significant difference measured
 mismatch,3,parking,30,ttr_s,10,4.03982,5.14713,4.03325,6.85379,0,0,0,no significant difference measured
-mismatch,3,parking,30,cov_95_outage,10,1,0.934,0.808,1,0.0173333,0.00166667,0.0443333,coverage higher
-mismatch,3,parking,60,e_end_m,10,2.23683,2.77695,1.96559,3.6026,-0.141915,-0.275644,-0.00948839,improves
-mismatch,3,parking,60,drift_pct,10,1.64454,2.02231,1.443,2.60216,-0.114776,-0.217336,-0.0124888,improves
-mismatch,3,parking,60,cep50_outage_m,10,2.17502,2.82507,2.03565,3.6499,-0.0863346,-0.233245,0.0800027,no significant difference measured
-mismatch,3,parking,60,cep95_outage_m,10,4.30743,4.01113,3.12339,4.84706,-0.0285728,-0.659637,0.710164,no significant difference measured
-mismatch,3,parking,60,ate_route_m,10,2.70357,2.94661,2.40468,3.61465,-0.0152754,-0.0482762,0.0242803,no significant difference measured
-mismatch,3,parking,60,course_rmse_outage_deg,10,0.389945,0.457549,0.304731,0.633063,0.0218511,-0.0105183,0.069162,no significant difference measured
-mismatch,3,parking,60,ttr_s,10,4.05807,4.24713,4.03379,4.65146,0,0,0,no significant difference measured
-mismatch,3,parking,60,cov_95_outage,10,1,0.955667,0.892667,1,0.0335,0.00133333,0.0848333,coverage higher
-mismatch,3,parking,120,e_end_m,10,2.65956,2.96126,2.23401,3.68883,-0.136081,-0.277136,0.017733,no significant difference measured
-mismatch,3,parking,120,drift_pct,10,0.928854,1.15962,0.859751,1.46776,-0.0544498,-0.108385,0.00454341,no significant difference measured
-mismatch,3,parking,120,cep50_outage_m,10,2.28634,2.81582,1.99525,3.6346,-0.12426,-0.26408,0.015798,no significant difference measured
-mismatch,3,parking,120,cep95_outage_m,10,4.10134,3.87432,3.09491,4.61613,0.0353638,-0.448907,0.653082,no significant difference measured
-mismatch,3,parking,120,ate_route_m,10,2.82261,3.13963,2.52225,3.86952,-0.0321054,-0.0783633,0.0227243,no significant difference measured
-mismatch,3,parking,120,course_rmse_outage_deg,10,0.421209,0.488617,0.329851,0.665033,0.0359381,0.000329653,0.0916585,worsens
+mismatch,3,parking,30,cov_95_outage,10,1,0.932667,0.805333,1,0.0126667,0,0.038,no significant difference measured
+mismatch,3,parking,60,e_end_m,10,2.17042,2.51123,1.64146,3.45659,-0.189367,-0.346112,-0.0442867,improves
+mismatch,3,parking,60,drift_pct,10,1.57302,1.8064,1.2069,2.41665,-0.15306,-0.285983,-0.0370393,improves
+mismatch,3,parking,60,cep50_outage_m,10,2.03716,2.56445,1.70655,3.4891,-0.143226,-0.282071,-0.0159551,improves
+mismatch,3,parking,60,cep95_outage_m,10,3.81423,3.87603,3.10745,4.64115,-0.00340152,-0.595029,0.662367,no significant difference measured
+mismatch,3,parking,60,ate_route_m,10,2.48308,2.88283,2.31241,3.59628,-0.0232354,-0.0459983,-0.00337745,improves
+mismatch,3,parking,60,course_rmse_outage_deg,10,0.386197,0.448543,0.308967,0.618923,0.0113562,-0.0122899,0.0343651,no significant difference measured
+mismatch,3,parking,60,ttr_s,10,4.05807,4.44713,4.03682,5.15833,0,0,0,no significant difference measured
+mismatch,3,parking,60,cov_95_outage,10,1,0.953833,0.890167,1,0.0103333,0,0.0246667,no significant difference measured
+mismatch,3,parking,120,e_end_m,10,2.72057,2.76564,1.93797,3.57659,-0.14857,-0.342112,0.0809266,no significant difference measured
+mismatch,3,parking,120,drift_pct,10,1.00831,1.07419,0.747709,1.4035,-0.0613347,-0.139017,0.026057,no significant difference measured
+mismatch,3,parking,120,cep50_outage_m,10,2.12857,2.54609,1.68906,3.4305,-0.187458,-0.334217,-0.043618,improves
+mismatch,3,parking,120,cep95_outage_m,10,3.03766,3.53773,2.83532,4.26972,-0.121464,-0.483192,0.207317,no significant difference measured
+mismatch,3,parking,120,ate_route_m,10,2.59341,3.05921,2.41331,3.83536,-0.0433578,-0.0771378,-0.0122074,improves
+mismatch,3,parking,120,course_rmse_outage_deg,10,0.407322,0.46789,0.318333,0.641977,0.0137328,-0.00158842,0.030143,no significant difference measured
 mismatch,3,parking,120,ttr_s,10,4.05807,5.24713,4.03683,7.05679,0,0,0,no significant difference measured
-mismatch,3,parking,120,cov_95_outage,10,1,0.977833,0.946333,1,0.017,0.000666667,0.0431667,coverage higher
-mismatch,3,urban_canyon,30,e_end_m,10,2.71442,3.04189,2.13997,4.04238,-0.0360047,-0.0708524,-0.00285666,improves
-mismatch,3,urban_canyon,30,drift_pct,10,0.999182,1.09032,0.788353,1.43392,-0.0145455,-0.0294952,-0.00114596,improves
-mismatch,3,urban_canyon,30,cep50_outage_m,10,2.91259,3.25414,2.15788,4.43076,-0.0182541,-0.0454298,0.00464778,no significant difference measured
-mismatch,3,urban_canyon,30,cep95_outage_m,10,4.60191,5.20615,3.46149,7.14716,-0.163538,-0.347803,0.029541,no significant difference measured
-mismatch,3,urban_canyon,30,ate_route_m,10,3.43404,3.73259,2.85317,4.75025,-0.0112591,-0.017927,-0.00419025,improves
-mismatch,3,urban_canyon,30,course_rmse_outage_deg,10,0.255712,0.256586,0.185708,0.331585,-0.00420092,-0.00970521,0.00148809,no significant difference measured
-mismatch,3,urban_canyon,30,ttr_s,10,5.04419,6.43764,4.83768,8.22048,0,0,0,no significant difference measured
-mismatch,3,urban_canyon,30,cov_95_outage,10,1,0.835667,0.609333,1,0.002,-0.0296667,0.0343333,no significant difference measured
-mismatch,3,urban_canyon,60,e_end_m,10,4.58529,4.85647,3.49366,6.18788,-0.0345946,-0.0867531,0.0117733,no significant difference measured
-mismatch,3,urban_canyon,60,drift_pct,10,0.87967,0.951717,0.695731,1.22117,-0.00723528,-0.0168331,0.00155506,no significant difference measured
-mismatch,3,urban_canyon,60,cep50_outage_m,10,3.14042,3.61418,2.60765,4.68873,-0.109672,-0.198533,-0.0244157,improves
-mismatch,3,urban_canyon,60,cep95_outage_m,10,8.78567,9.14477,6.75523,11.6227,0.296811,-0.784693,1.66364,no significant difference measured
-mismatch,3,urban_canyon,60,ate_route_m,10,4.18443,4.09185,3.2148,5.06794,0.018522,-0.0643248,0.128388,no significant difference measured
-mismatch,3,urban_canyon,60,course_rmse_outage_deg,10,0.238095,0.271426,0.183959,0.367792,-0.00133348,-0.00462468,0.00217133,no significant difference measured
-mismatch,3,urban_canyon,60,ttr_s,10,4.05646,9.43764,4.03533,19.9237,0,0,0,no significant difference measured
-mismatch,3,urban_canyon,60,cov_95_outage,10,0.963333,0.860167,0.713125,0.972725,-0.0005,-0.0193333,0.0165042,no significant difference measured
-mismatch,3,urban_canyon,120,e_end_m,10,7.28344,8.13813,5.51118,11.5059,-0.479932,-1.10298,0.00997179,no significant difference measured
-mismatch,3,urban_canyon,120,drift_pct,10,0.87386,0.97436,0.696973,1.30888,-0.0539736,-0.125111,0.00154172,no significant difference measured
-mismatch,3,urban_canyon,120,cep50_outage_m,10,4.66557,4.87536,3.5718,6.18731,-0.0285857,-0.072543,0.0159519,no significant difference measured
-mismatch,3,urban_canyon,120,cep95_outage_m,10,9.35847,9.69089,7.27032,12.1447,0.13128,-0.716692,1.0748,no significant difference measured
-mismatch,3,urban_canyon,120,ate_route_m,10,4.32522,4.34122,3.54832,5.21939,0.000583735,-0.0803687,0.102407,no significant difference measured
-mismatch,3,urban_canyon,120,course_rmse_outage_deg,10,0.269187,0.308371,0.207992,0.424157,0.00165819,-0.00291395,0.00688075,no significant difference measured
-mismatch,3,urban_canyon,120,ttr_s,10,4.08185,13.9176,4.43767,31.4728,-0.02,-0.06,0,no significant difference measured
-mismatch,3,urban_canyon,120,cov_95_outage,10,0.96375,0.805083,0.6459,0.939929,-0.00316667,-0.0165,0.00816667,no significant difference measured
-mismatch,3,forest,30,e_end_m,10,2.43405,2.77548,2.00701,3.65166,-0.0876952,-0.248342,0.0436094,no significant difference measured
-mismatch,3,forest,30,drift_pct,10,0.500308,0.636334,0.426176,0.907517,-0.0164172,-0.0473201,0.00952409,no significant difference measured
-mismatch,3,forest,30,cep50_outage_m,10,1.98008,2.44384,1.75366,3.18233,-0.00167075,-0.0351017,0.0259734,no significant difference measured
-mismatch,3,forest,30,cep95_outage_m,10,2.65814,3.21294,2.50269,3.99689,0.0271383,-0.0612793,0.108515,no significant difference measured
-mismatch,3,forest,30,ate_route_m,10,4.21128,5.04058,4.08529,6.09101,0.000164068,-0.0150159,0.0146733,no significant difference measured
-mismatch,3,forest,30,course_rmse_outage_deg,10,0.20528,0.229851,0.169725,0.292679,0.000758808,0.0001861,0.00134336,worsens
-mismatch,3,forest,30,ttr_s,10,4.04554,4.23615,4.02388,4.63668,0,0,0,no significant difference measured
-mismatch,3,forest,30,cov_95_outage,10,1,0.982333,0.947,1,-0.000333333,-0.001,0,no significant difference measured
-mismatch,3,forest,60,e_end_m,10,4.74609,5.60899,4.21386,7.30028,-0.107978,-0.788514,0.404097,no significant difference measured
-mismatch,3,forest,60,drift_pct,10,0.561688,0.633912,0.456405,0.828102,-0.0111462,-0.0805641,0.0460247,no significant difference measured
-mismatch,3,forest,60,cep50_outage_m,10,2.296,2.91699,2.10806,3.83494,-0.0201631,-0.220522,0.142675,no significant difference measured
-mismatch,3,forest,60,cep95_outage_m,10,4.95497,5.56726,4.29251,7.00283,-0.0673249,-0.561139,0.336266,no significant difference measured
-mismatch,3,forest,60,ate_route_m,10,4.11442,5.01196,4.0583,6.07032,-0.0153066,-0.0824566,0.0281854,no significant difference measured
-mismatch,3,forest,60,course_rmse_outage_deg,10,0.209667,0.280496,0.191159,0.379118,0.00151089,-0.000200019,0.00321457,no significant difference measured
-mismatch,3,forest,60,ttr_s,10,4.06608,4.53615,4.0361,5.3405,-0.5,-1.5,0,no significant difference measured
-mismatch,3,forest,60,cov_95_outage,10,1,0.975333,0.941833,1,-0.016,-0.0476667,0,no significant difference measured
-mismatch,3,forest,120,e_end_m,10,9.87598,13.4701,8.05533,19.5752,0.417779,-1.2218,1.56449,no significant difference measured
-mismatch,3,forest,120,drift_pct,10,0.477987,0.755308,0.428702,1.09969,0.0347077,-0.0485084,0.101716,no significant difference measured
-mismatch,3,forest,120,cep50_outage_m,10,4.84717,5.25689,3.93523,6.94069,-0.102273,-0.717485,0.388282,no significant difference measured
-mismatch,3,forest,120,cep95_outage_m,10,9.24538,12.6005,8.51225,17.4559,0.366387,-1.01953,1.3319,no significant difference measured
-mismatch,3,forest,120,ate_route_m,10,6.35981,6.27871,5.12339,7.42529,0.000277398,-0.35949,0.216162,no significant difference measured
-mismatch,3,forest,120,course_rmse_outage_deg,10,0.325681,0.435103,0.265761,0.625239,0.00161091,-0.00345853,0.00697574,no significant difference measured
-mismatch,3,forest,120,ttr_s,10,5.57969,11.2462,5.45,19.3413,0.11,-0.47,0.7,no significant difference measured
-mismatch,3,forest,120,cov_95_outage,10,1,0.94075,0.831083,1,0.0139167,-0.03575,0.07775,no significant difference measured
-mismatch,4,tunnel,30,e_end_m,10,3.36817,3.65859,2.3528,5.06872,-0.833239,-1.87084,-0.161787,improves
-mismatch,4,tunnel,30,drift_pct,10,0.6387,0.675918,0.437494,0.927242,-0.145259,-0.329549,-0.0280047,improves
-mismatch,4,tunnel,30,cep50_outage_m,10,2.0773,2.12401,1.58137,2.70975,-0.294582,-0.873414,0.0673884,no significant difference measured
-mismatch,4,tunnel,30,cep95_outage_m,10,4.75825,4.58532,3.68204,5.42177,-0.259135,-0.505608,-0.0455422,improves
-mismatch,4,tunnel,30,ate_route_m,10,3.94287,4.02659,3.35971,4.65585,-0.0448256,-0.110283,0.00191043,no significant difference measured
-mismatch,4,tunnel,30,course_rmse_outage_deg,10,0.0746621,0.121646,0.074584,0.185829,-0.0297882,-0.0609059,-0.00675747,improves
-mismatch,4,tunnel,30,ttr_s,10,4.04869,4.33855,4.03007,4.8344,-1.8,-4.8,0,no significant difference measured
+mismatch,3,parking,120,cov_95_outage,10,1,0.976917,0.945083,1,0.00516667,0,0.0123333,no significant difference measured
+mismatch,3,urban_canyon,30,e_end_m,10,2.45926,2.67928,1.87882,3.60603,-0.0364463,-0.0811928,0.00409181,no significant difference measured
+mismatch,3,urban_canyon,30,drift_pct,10,0.874053,0.969106,0.682328,1.30906,-0.0152494,-0.0341162,0.000840342,no significant difference measured
+mismatch,3,urban_canyon,30,cep50_outage_m,10,2.33453,2.82164,1.86623,3.91848,-0.0244649,-0.0643109,0.00805041,no significant difference measured
+mismatch,3,urban_canyon,30,cep95_outage_m,10,4.04854,4.75871,3.1149,6.65983,-0.140285,-0.378328,0.0901699,no significant difference measured
+mismatch,3,urban_canyon,30,ate_route_m,10,3.15411,3.60954,2.74722,4.60936,-0.00726909,-0.0162311,0.000999703,no significant difference measured
+mismatch,3,urban_canyon,30,course_rmse_outage_deg,10,0.254315,0.255185,0.184098,0.330509,-0.00468352,-0.0115607,0.00238437,no significant difference measured
+mismatch,3,urban_canyon,30,ttr_s,10,6.52114,6.33764,5.016,7.83494,0,0,0,no significant difference measured
+mismatch,3,urban_canyon,30,cov_95_outage,10,1,0.912,0.777333,1,0,-0.006,0.006,no significant difference measured
+mismatch,3,urban_canyon,60,e_end_m,10,3.98196,5.08701,2.6355,8.92066,0.752504,-0.229438,2.53325,no significant difference measured
+mismatch,3,urban_canyon,60,drift_pct,10,0.70462,0.992776,0.52864,1.68944,0.134201,-0.0526431,0.467097,no significant difference measured
+mismatch,3,urban_canyon,60,cep50_outage_m,10,2.798,3.07654,2.30095,4.01192,-0.124594,-0.221943,-0.0244129,improves
+mismatch,3,urban_canyon,60,cep95_outage_m,10,6.72904,8.22331,5.65523,11.2631,0.140179,-1.44735,2.08225,no significant difference measured
+mismatch,3,urban_canyon,60,ate_route_m,10,3.502,3.7674,3.0089,4.59343,0.0152627,-0.0851272,0.147324,no significant difference measured
+mismatch,3,urban_canyon,60,course_rmse_outage_deg,10,0.239006,0.270777,0.182696,0.367876,-0.00134641,-0.00541532,0.00300515,no significant difference measured
+mismatch,3,urban_canyon,60,ttr_s,10,4.06721,5.73764,4.24927,7.43325,0,0,0,no significant difference measured
+mismatch,3,urban_canyon,60,cov_95_outage,10,1,0.956,0.888667,1,0,-0.003,0.003,no significant difference measured
+mismatch,3,urban_canyon,120,e_end_m,10,5.8087,6.12072,3.30801,9.32829,-0.483332,-1.07007,0.01007,no significant difference measured
+mismatch,3,urban_canyon,120,drift_pct,10,0.656921,0.731998,0.415404,1.07589,-0.0548582,-0.121179,0.000938859,no significant difference measured
+mismatch,3,urban_canyon,120,cep50_outage_m,10,3.33313,3.32406,2.3056,4.35567,-0.0348174,-0.102869,0.034808,no significant difference measured
+mismatch,3,urban_canyon,120,cep95_outage_m,10,8.41303,8.52989,6.34782,10.6899,-0.119369,-1.024,0.881897,no significant difference measured
+mismatch,3,urban_canyon,120,ate_route_m,10,3.46918,3.86956,3.17373,4.71043,0.00883276,-0.0986587,0.143826,no significant difference measured
+mismatch,3,urban_canyon,120,course_rmse_outage_deg,10,0.277248,0.309659,0.211918,0.423608,0.00276547,-0.000987898,0.00671533,no significant difference measured
+mismatch,3,urban_canyon,120,ttr_s,10,4.06854,14.6976,4.43075,32.4358,-0.12,-0.3,0,no significant difference measured
+mismatch,3,urban_canyon,120,cov_95_outage,10,1,0.96575,0.927917,0.994833,0.00266667,-0.0005,0.007,no significant difference measured
+mismatch,3,forest,30,e_end_m,10,2.53444,2.6926,2.08572,3.47267,-0.153545,-0.403283,0.0547144,no significant difference measured
+mismatch,3,forest,30,drift_pct,10,0.492092,0.608125,0.447286,0.849538,-0.0296832,-0.0774668,0.0117391,no significant difference measured
+mismatch,3,forest,30,cep50_outage_m,10,1.98203,2.19344,1.6871,2.82586,-0.0168196,-0.0531469,0.0156011,no significant difference measured
+mismatch,3,forest,30,cep95_outage_m,10,3.00806,3.04568,2.58138,3.66131,-0.0342559,-0.175841,0.0895806,no significant difference measured
+mismatch,3,forest,30,ate_route_m,10,4.15971,4.95416,4.05009,5.9465,-0.0147409,-0.0423404,0.00151101,no significant difference measured
+mismatch,3,forest,30,course_rmse_outage_deg,10,0.204498,0.231415,0.172315,0.293127,0.00068667,0.000145148,0.0012108,worsens
+mismatch,3,forest,30,ttr_s,10,4.04554,4.23615,4.02388,4.63668,-0.4,-1.2,0,no significant difference measured
+mismatch,3,forest,30,cov_95_outage,10,1,0.998333,0.995,1,0,0,0,no significant difference measured
+mismatch,3,forest,60,e_end_m,10,4.91006,5.31403,4.12779,6.65951,-0.152852,-0.973563,0.419669,no significant difference measured
+mismatch,3,forest,60,drift_pct,10,0.565126,0.603582,0.441589,0.769655,-0.0131077,-0.0940328,0.0508686,no significant difference measured
+mismatch,3,forest,60,cep50_outage_m,10,2.41625,2.70202,2.13262,3.45614,-0.120268,-0.346409,0.0572132,no significant difference measured
+mismatch,3,forest,60,cep95_outage_m,10,4.52907,5.20896,4.15442,6.36915,-0.211021,-0.949332,0.287124,no significant difference measured
+mismatch,3,forest,60,ate_route_m,10,4.17018,4.91217,4.00095,5.91009,-0.0226307,-0.111151,0.0327396,no significant difference measured
+mismatch,3,forest,60,course_rmse_outage_deg,10,0.211483,0.28234,0.193464,0.380712,0.00161923,0.000354005,0.00295147,worsens
+mismatch,3,forest,60,ttr_s,10,4.04554,4.43615,4.0266,5.23568,-0.3,-0.9,0,no significant difference measured
+mismatch,3,forest,60,cov_95_outage,10,1,0.999167,0.9975,1,0,0,0,no significant difference measured
+mismatch,3,forest,120,e_end_m,10,9.63461,13.2013,7.84005,18.9903,0.452321,-1.3827,1.81393,no significant difference measured
+mismatch,3,forest,120,drift_pct,10,0.456702,0.742455,0.420219,1.07592,0.0390933,-0.0567453,0.121869,no significant difference measured
+mismatch,3,forest,120,cep50_outage_m,10,4.21485,4.912,3.76826,6.29363,-0.222966,-1.02258,0.317475,no significant difference measured
+mismatch,3,forest,120,cep95_outage_m,10,9.0947,12.1954,8.31618,16.7793,0.371356,-1.20571,1.56012,no significant difference measured
+mismatch,3,forest,120,ate_route_m,10,5.80912,6.00318,4.97808,7.06188,-0.12021,-0.498282,0.114286,no significant difference measured
+mismatch,3,forest,120,course_rmse_outage_deg,10,0.323242,0.436164,0.268635,0.626086,0.00054083,-0.00368254,0.00480409,no significant difference measured
+mismatch,3,forest,120,ttr_s,10,5.57969,11.3262,5.45,19.5033,0.29,-0.23,1,no significant difference measured
+mismatch,3,forest,120,cov_95_outage,10,1,0.9725,0.918333,1,0.0194167,-0.0155,0.07375,no significant difference measured
+mismatch,4,tunnel,30,e_end_m,10,3.07553,3.70378,2.33884,5.17998,-0.761566,-1.83157,-0.0444239,improves
+mismatch,4,tunnel,30,drift_pct,10,0.60834,0.684368,0.432494,0.956982,-0.130336,-0.319591,-0.0014417,improves
+mismatch,4,tunnel,30,cep50_outage_m,10,2.00935,1.99542,1.50875,2.47551,-0.24911,-0.846532,0.152544,no significant difference measured
+mismatch,4,tunnel,30,cep95_outage_m,10,5.51319,4.65423,3.61054,5.50305,-0.288086,-0.526768,-0.0918159,improves
+mismatch,4,tunnel,30,ate_route_m,10,3.9152,4.02887,3.3742,4.64825,-0.0402077,-0.0969622,0.00259482,no significant difference measured
+mismatch,4,tunnel,30,course_rmse_outage_deg,10,0.0741623,0.122387,0.0745319,0.187377,-0.0288665,-0.0596979,-0.00607434,improves
+mismatch,4,tunnel,30,ttr_s,10,4.04869,4.33855,4.03007,4.8344,-1.9,-4.9025,0,no significant difference measured
 mismatch,4,tunnel,30,cov_95_outage,10,1,1,1,1,0,0,0,no significant difference measured
-mismatch,4,tunnel,60,e_end_m,10,7.30113,10.4171,5.67795,15.7111,-4.09336,-6.95806,-2.03427,improves
-mismatch,4,tunnel,60,drift_pct,10,0.688948,0.958437,0.519203,1.43474,-0.383538,-0.649905,-0.18481,improves
-mismatch,4,tunnel,60,cep50_outage_m,10,2.86661,3.272,2.36733,4.27222,-1.01303,-2.17662,-0.251806,improves
-mismatch,4,tunnel,60,cep95_outage_m,10,8.19531,11.2329,7.51605,15.6973,-3.25258,-5.28716,-1.54129,improves
-mismatch,4,tunnel,60,ate_route_m,10,4.82541,4.73604,4.00287,5.41584,-0.398858,-0.648341,-0.199471,improves
-mismatch,4,tunnel,60,course_rmse_outage_deg,10,0.096435,0.121617,0.0862841,0.175873,-0.0959861,-0.180029,-0.0340741,improves
-mismatch,4,tunnel,60,ttr_s,10,4.53651,13.7385,4.84571,29.9357,0.2,-0.2,0.7,no significant difference measured
-mismatch,4,tunnel,60,cov_95_outage,10,1,0.976167,0.9285,1,0.0231667,0,0.0695,no significant difference measured
-mismatch,4,tunnel,120,e_end_m,10,19.3932,19.3536,13.0102,25.442,-12.6952,-17.3776,-8.59313,improves
-mismatch,4,tunnel,120,drift_pct,10,0.917751,0.871074,0.608409,1.12417,-0.572515,-0.763989,-0.408051,improves
-mismatch,4,tunnel,120,cep50_outage_m,10,6.15902,9.3347,5.4242,14.1699,-3.9588,-6.28784,-2.18669,improves
-mismatch,4,tunnel,120,cep95_outage_m,10,19.1092,21.056,15.485,26.9474,-10.079,-13.2826,-6.7094,improves
-mismatch,4,tunnel,120,ate_route_m,10,7.17874,7.84986,6.1998,9.68974,-2.69443,-3.85525,-1.65658,improves
-mismatch,4,tunnel,120,course_rmse_outage_deg,10,0.13238,0.144026,0.112457,0.17981,-0.174177,-0.346514,-0.0509877,improves
-mismatch,4,tunnel,120,ttr_s,10,5.06233,10.0385,4.84383,18.5312,0.1,-0.5,0.7,no significant difference measured
-mismatch,4,tunnel,120,cov_95_outage,10,0.929583,0.85475,0.725415,0.962083,0.0563333,-0.0268333,0.161254,no significant difference measured
-mismatch,4,underpass,30,e_end_m,10,2.54256,2.76911,1.85303,4.00595,-0.72841,-1.68921,0.0868433,no significant difference measured
-mismatch,4,underpass,30,drift_pct,10,0.605215,0.784172,0.501033,1.19622,-0.204927,-0.467413,0.00975186,no significant difference measured
-mismatch,4,underpass,30,cep50_outage_m,10,2.01659,2.50849,1.64686,3.44775,-0.397261,-0.815138,-0.0476237,improves
-mismatch,4,underpass,30,cep95_outage_m,10,3.09831,4.82798,3.1058,6.78284,-0.343296,-0.869291,0.0834791,no significant difference measured
-mismatch,4,underpass,30,ate_route_m,10,3.25137,3.38969,2.93467,3.86546,-0.192743,-0.428622,-0.00923163,improves
-mismatch,4,underpass,30,course_rmse_outage_deg,10,0.158134,0.193315,0.122657,0.28055,-0.00751678,-0.0511874,0.0352214,no significant difference measured
-mismatch,4,underpass,30,ttr_s,10,6.04412,10.8293,5.32964,18.8244,-1.7,-3.5,-0.1,improves
-mismatch,4,underpass,30,cov_95_outage,10,1,1,1,1,0.0473333,0,0.142,no significant difference measured
-mismatch,4,underpass,60,e_end_m,10,5.3218,6.17218,3.6593,9.7969,-2.2099,-5.59854,0.385257,no significant difference measured
-mismatch,4,underpass,60,drift_pct,10,0.802816,0.966766,0.572021,1.53912,-0.34391,-0.879864,0.0606097,no significant difference measured
-mismatch,4,underpass,60,cep50_outage_m,10,2.12236,2.97754,1.90273,4.3493,-1.04363,-1.92602,-0.23915,improves
-mismatch,4,underpass,60,cep95_outage_m,10,5.83135,7.08692,4.73307,10.3577,-0.792911,-1.78161,0.199194,no significant difference measured
-mismatch,4,underpass,60,ate_route_m,10,3.24418,3.55501,2.99484,4.27995,-0.374384,-0.671733,-0.105599,improves
-mismatch,4,underpass,60,course_rmse_outage_deg,10,0.174759,0.206549,0.125,0.314457,-0.0576727,-0.129362,0.00644379,no significant difference measured
-mismatch,4,underpass,60,ttr_s,10,4.03175,5.0293,4.12873,6.13853,-2.03,-4.26,0.1,no significant difference measured
-mismatch,4,underpass,60,cov_95_outage,10,1,0.993,0.983167,1,0.0193333,-0.0125,0.071,no significant difference measured
-mismatch,4,underpass,120,e_end_m,10,4.15701,8.95241,3.86945,15.0489,-2.88091,-4.52415,-1.33823,improves
-mismatch,4,underpass,120,drift_pct,10,0.417864,0.867707,0.374206,1.46368,-0.266732,-0.414235,-0.130888,improves
-mismatch,4,underpass,120,cep50_outage_m,10,4.10539,4.04527,3.29707,4.83624,-1.43446,-2.49629,-0.515662,improves
-mismatch,4,underpass,120,cep95_outage_m,10,9.34239,11.6292,7.71033,15.9099,-1.05473,-2.94689,0.797077,no significant difference measured
-mismatch,4,underpass,120,ate_route_m,10,4.51937,4.72282,3.89459,5.60378,-0.611388,-1.11319,-0.1706,improves
-mismatch,4,underpass,120,course_rmse_outage_deg,10,0.163749,0.183744,0.124338,0.264161,-0.0898541,-0.153495,-0.0331889,improves
-mismatch,4,underpass,120,ttr_s,10,5.04118,7.4693,4.82853,10.7191,-1.56,-5.5,2.5215,no significant difference measured
-mismatch,4,underpass,120,cov_95_outage,10,1,0.945833,0.885833,0.99735,0.0280833,-0.0203333,0.0865833,no significant difference measured
-mismatch,4,parking,30,e_end_m,10,2.51127,2.71161,1.75105,3.65309,-0.632799,-1.02344,-0.328498,improves
-mismatch,4,parking,30,drift_pct,10,2.73298,2.92974,1.88976,3.96153,-0.693647,-1.13689,-0.35389,improves
-mismatch,4,parking,30,cep50_outage_m,10,2.10794,2.19817,1.43467,2.93366,-0.353314,-0.643312,-0.144935,improves
-mismatch,4,parking,30,cep95_outage_m,10,3.36208,3.51363,2.68648,4.27573,-0.297045,-0.530461,-0.11209,improves
-mismatch,4,parking,30,ate_route_m,10,2.36974,2.77924,2.27878,3.41265,-0.110425,-0.201088,-0.0398583,improves
-mismatch,4,parking,30,course_rmse_outage_deg,10,0.342525,0.365734,0.235106,0.508353,-0.014337,-0.0317006,0.0036158,no significant difference measured
-mismatch,4,parking,30,ttr_s,10,4.03982,5.14713,4.03325,6.85379,0,0,0,no significant difference measured
-mismatch,4,parking,30,cov_95_outage,10,1,0.915667,0.801667,1,-0.0183333,-0.155,0.1,no significant difference measured
-mismatch,4,parking,60,e_end_m,10,1.3351,1.28538,0.899149,1.6733,-1.49157,-2.10895,-0.923184,improves
-mismatch,4,parking,60,drift_pct,10,0.922702,0.952192,0.635575,1.32801,-1.07012,-1.47228,-0.695793,improves
-mismatch,4,parking,60,cep50_outage_m,10,1.79018,1.88508,1.25712,2.50545,-0.939989,-1.40555,-0.568676,improves
-mismatch,4,parking,60,cep95_outage_m,10,4.07145,3.71006,2.85404,4.54757,-0.301076,-0.57579,-0.0375539,improves
-mismatch,4,parking,60,ate_route_m,10,2.42815,2.74826,2.24756,3.40973,-0.198349,-0.300498,-0.0977892,improves
-mismatch,4,parking,60,course_rmse_outage_deg,10,0.43238,0.448188,0.304549,0.609194,-0.00936075,-0.0349214,0.0176338,no significant difference measured
-mismatch,4,parking,60,ttr_s,10,4.078,4.54713,4.0729,5.2572,0.3,-0.2,1,no significant difference measured
-mismatch,4,parking,60,cov_95_outage,10,1,0.949833,0.879167,1,-0.00583333,-0.0675,0.05,no significant difference measured
-mismatch,4,parking,120,e_end_m,10,0.83108,1.02129,0.558077,1.50726,-1.93997,-2.71537,-1.18395,improves
-mismatch,4,parking,120,drift_pct,10,0.367446,0.40078,0.222864,0.586604,-0.758844,-1.07031,-0.461556,improves
-mismatch,4,parking,120,cep50_outage_m,10,1.46851,1.36394,0.960439,1.76681,-1.45188,-2.06489,-0.872884,improves
-mismatch,4,parking,120,cep95_outage_m,10,3.77953,3.54263,2.83966,4.26189,-0.331694,-0.661514,0.0193351,no significant difference measured
-mismatch,4,parking,120,ate_route_m,10,2.44645,2.80152,2.26412,3.49624,-0.338111,-0.531227,-0.166237,improves
-mismatch,4,parking,120,course_rmse_outage_deg,10,0.433223,0.478463,0.33607,0.63725,-0.0101542,-0.0378252,0.0228684,no significant difference measured
+mismatch,4,tunnel,60,e_end_m,10,6.79871,10.3626,5.09428,16.343,-4.08221,-7.12527,-1.86128,improves
+mismatch,4,tunnel,60,drift_pct,10,0.617837,0.964286,0.46433,1.51765,-0.386622,-0.666629,-0.169612,improves
+mismatch,4,tunnel,60,cep50_outage_m,10,3.3365,3.26943,2.21529,4.43638,-0.889766,-1.93398,-0.193707,improves
+mismatch,4,tunnel,60,cep95_outage_m,10,7.97146,10.996,7.18274,15.8975,-3.17606,-5.11475,-1.63961,improves
+mismatch,4,tunnel,60,ate_route_m,10,4.65201,4.72556,3.94594,5.44645,-0.434569,-0.694168,-0.210727,improves
+mismatch,4,tunnel,60,course_rmse_outage_deg,10,0.0924412,0.121543,0.0847154,0.178034,-0.0953566,-0.178949,-0.034263,improves
+mismatch,4,tunnel,60,ttr_s,10,5.99465,13.1385,5.1415,27.4346,3.1,0,8.5025,no significant difference measured
+mismatch,4,tunnel,60,cov_95_outage,10,1,0.976167,0.9285,1,0.0198333,-0.0035,0.063,no significant difference measured
+mismatch,4,tunnel,120,e_end_m,10,18.1145,19.5011,12.5883,26.8636,-11.9303,-17.3225,-6.8512,improves
+mismatch,4,tunnel,120,drift_pct,10,0.786248,0.879631,0.591997,1.20344,-0.529825,-0.756298,-0.319845,improves
+mismatch,4,tunnel,120,cep50_outage_m,10,4.88002,8.84329,5.06593,14.1564,-3.71561,-6.01282,-1.95439,improves
+mismatch,4,tunnel,120,cep95_outage_m,10,17.5132,21.3974,14.9983,28.4709,-9.53925,-12.7454,-6.26007,improves
+mismatch,4,tunnel,120,ate_route_m,10,6.64187,7.793,6.019,9.96292,-2.61044,-3.83369,-1.55256,improves
+mismatch,4,tunnel,120,course_rmse_outage_deg,10,0.134996,0.13934,0.1082,0.176445,-0.177548,-0.351159,-0.0552099,improves
+mismatch,4,tunnel,120,ttr_s,10,5.0757,9.34855,4.64973,17.6624,0.01,-0.59,0.60025,no significant difference measured
+mismatch,4,tunnel,120,cov_95_outage,10,0.954167,0.875667,0.74999,0.978,0.035,-0.0408375,0.149531,no significant difference measured
+mismatch,4,underpass,30,e_end_m,10,2.516,2.7574,1.85104,3.96698,-0.657596,-1.58335,0.10905,no significant difference measured
+mismatch,4,underpass,30,drift_pct,10,0.682235,0.785967,0.49858,1.19497,-0.18291,-0.414645,0.0146774,no significant difference measured
+mismatch,4,underpass,30,cep50_outage_m,10,2.05841,2.50449,1.69095,3.40785,-0.368507,-0.802972,-0.0127047,improves
+mismatch,4,underpass,30,cep95_outage_m,10,2.99079,4.72958,3.02944,6.58559,-0.30785,-0.814754,0.105127,no significant difference measured
+mismatch,4,underpass,30,ate_route_m,10,3.17708,3.28338,2.82465,3.76629,-0.201812,-0.43877,-0.0134774,improves
+mismatch,4,underpass,30,course_rmse_outage_deg,10,0.157068,0.193122,0.122611,0.27904,-0.00686445,-0.05057,0.0353528,no significant difference measured
+mismatch,4,underpass,30,ttr_s,10,6.04412,10.3293,4.83906,18.3237,-2.1,-4.6,-0.1,improves
+mismatch,4,underpass,30,cov_95_outage,10,1,1,1,1,0.0453333,0,0.136,no significant difference measured
+mismatch,4,underpass,60,e_end_m,10,3.91844,5.22173,2.6797,9.33145,-1.32557,-3.12705,0.338218,no significant difference measured
+mismatch,4,underpass,60,drift_pct,10,0.535738,0.81725,0.421059,1.45799,-0.198022,-0.468,0.0531192,no significant difference measured
+mismatch,4,underpass,60,cep50_outage_m,10,2.09965,2.88171,1.87976,4.19827,-0.97328,-1.80773,-0.20208,improves
+mismatch,4,underpass,60,cep95_outage_m,10,3.52296,5.88427,3.33784,9.36376,-0.418249,-1.13757,0.301124,no significant difference measured
+mismatch,4,underpass,60,ate_route_m,10,3.17491,3.39963,2.79616,4.16466,-0.324568,-0.599631,-0.0911203,improves
+mismatch,4,underpass,60,course_rmse_outage_deg,10,0.175782,0.206927,0.125881,0.31289,-0.0572614,-0.130639,0.0071411,no significant difference measured
+mismatch,4,underpass,60,ttr_s,10,4.03175,5.0293,4.12873,6.13853,-1.3,-3.4,0.4,no significant difference measured
+mismatch,4,underpass,60,cov_95_outage,10,1,1,1,1,0.0226667,0,0.068,no significant difference measured
+mismatch,4,underpass,120,e_end_m,10,3.23607,7.01192,3.43491,11.5606,-2.1757,-3.50854,-0.831169,improves
+mismatch,4,underpass,120,drift_pct,10,0.320346,0.6683,0.331626,1.09449,-0.204453,-0.325504,-0.0811639,improves
+mismatch,4,underpass,120,cep50_outage_m,10,2.62903,3.00985,2.12211,3.89862,-1.15399,-2.32142,-0.103156,improves
+mismatch,4,underpass,120,cep95_outage_m,10,7.24231,9.11246,5.95572,12.8131,-0.947501,-2.5189,0.679361,no significant difference measured
+mismatch,4,underpass,120,ate_route_m,10,3.44588,4.13309,3.42303,5.03006,-0.563709,-1.04231,-0.128802,improves
+mismatch,4,underpass,120,course_rmse_outage_deg,10,0.165406,0.182773,0.122908,0.262438,-0.0896265,-0.153327,-0.0332112,improves
+mismatch,4,underpass,120,ttr_s,10,4.56582,6.2893,4.63104,8.41865,-3.54,-7.0415,-0.5995,improves
+mismatch,4,underpass,120,cov_95_outage,10,1,0.9875,0.970729,1,0.00616667,-0.0291667,0.056,no significant difference measured
+mismatch,4,parking,30,e_end_m,10,2.68442,2.71092,1.74096,3.62528,-0.631541,-1.0225,-0.305596,improves
+mismatch,4,parking,30,drift_pct,10,2.98921,2.94427,1.89784,3.96161,-0.690505,-1.14024,-0.333178,improves
+mismatch,4,parking,30,cep50_outage_m,10,1.99861,2.08117,1.30377,2.84109,-0.316464,-0.604739,-0.0933485,improves
+mismatch,4,parking,30,cep95_outage_m,10,3.62056,3.35947,2.52332,4.21162,-0.350201,-0.59054,-0.141693,improves
+mismatch,4,parking,30,ate_route_m,10,2.39769,2.71973,2.19258,3.38422,-0.1155,-0.209883,-0.0384564,improves
+mismatch,4,parking,30,course_rmse_outage_deg,10,0.358837,0.369037,0.241415,0.50988,-0.012368,-0.0298594,0.00633728,no significant difference measured
+mismatch,4,parking,30,ttr_s,10,4.06013,5.24713,4.12712,6.94921,0.1,0,0.3,no significant difference measured
+mismatch,4,parking,30,cov_95_outage,10,1,0.917,0.806333,1,-0.0156667,-0.155,0.108,no significant difference measured
+mismatch,4,parking,60,e_end_m,10,1.27168,1.15875,0.777012,1.52052,-1.35249,-1.99331,-0.79905,improves
+mismatch,4,parking,60,drift_pct,10,0.85673,0.839428,0.552567,1.11705,-0.966972,-1.35974,-0.597142,improves
+mismatch,4,parking,60,cep50_outage_m,10,1.6501,1.71433,1.10164,2.35403,-0.850112,-1.36022,-0.48381,improves
+mismatch,4,parking,60,cep95_outage_m,10,3.47168,3.54938,2.85955,4.2079,-0.326649,-0.633439,-0.00654016,improves
+mismatch,4,parking,60,ate_route_m,10,2.25447,2.70108,2.16326,3.40991,-0.181755,-0.284429,-0.087837,improves
+mismatch,4,parking,60,course_rmse_outage_deg,10,0.415385,0.437396,0.305021,0.591721,-0.0111467,-0.0368279,0.0171375,no significant difference measured
+mismatch,4,parking,60,ttr_s,10,4.078,4.54713,4.0729,5.2572,0.1,0,0.3,no significant difference measured
+mismatch,4,parking,60,cov_95_outage,10,1,0.9505,0.879167,1,-0.00333333,-0.064,0.054,no significant difference measured
+mismatch,4,parking,120,e_end_m,10,0.923418,0.950539,0.53509,1.38985,-1.8151,-2.59582,-1.08771,improves
+mismatch,4,parking,120,drift_pct,10,0.384447,0.367122,0.216157,0.520672,-0.707067,-1.01828,-0.415996,improves
+mismatch,4,parking,120,cep50_outage_m,10,1.40123,1.22722,0.850849,1.57457,-1.31887,-1.92177,-0.759693,improves
+mismatch,4,parking,120,cep95_outage_m,10,3.23816,3.26773,2.70761,3.85137,-0.269991,-0.579325,0.103884,no significant difference measured
+mismatch,4,parking,120,ate_route_m,10,2.23319,2.72822,2.15131,3.48026,-0.330988,-0.535253,-0.14653,improves
+mismatch,4,parking,120,course_rmse_outage_deg,10,0.39449,0.456851,0.319141,0.624162,-0.0110386,-0.0392039,0.0188258,no significant difference measured
 mismatch,4,parking,120,ttr_s,10,4.05807,5.54713,4.03706,7.64622,0.3,-0.9,1.8,no significant difference measured
-mismatch,4,parking,120,cov_95_outage,10,1,0.974917,0.939583,1,-0.00291667,-0.03375,0.025,no significant difference measured
-mismatch,4,urban_canyon,30,e_end_m,10,1.1104,1.26587,0.968916,1.56954,-1.77601,-2.5748,-1.02401,improves
-mismatch,4,urban_canyon,30,drift_pct,10,0.389537,0.460467,0.344171,0.576893,-0.629854,-0.905563,-0.376969,improves
-mismatch,4,urban_canyon,30,cep50_outage_m,10,2.20504,2.82845,1.76323,4.00598,-0.425691,-0.696992,-0.164936,improves
-mismatch,4,urban_canyon,30,cep95_outage_m,10,4.21427,4.85187,3.08754,6.85224,-0.354287,-0.60176,-0.113869,improves
-mismatch,4,urban_canyon,30,ate_route_m,10,3.57403,3.66692,2.79329,4.625,-0.0656671,-0.20652,0.0953085,no significant difference measured
-mismatch,4,urban_canyon,30,course_rmse_outage_deg,10,0.284724,0.245737,0.190603,0.297395,-0.0108492,-0.049203,0.022695,no significant difference measured
-mismatch,4,urban_canyon,30,ttr_s,10,5.04552,6.43764,4.74095,8.61871,2.84217e-15,-1.9,2.3,no significant difference measured
-mismatch,4,urban_canyon,30,cov_95_outage,10,1,0.884667,0.715333,1,0.049,-0.041,0.197,no significant difference measured
-mismatch,4,urban_canyon,60,e_end_m,10,3.33342,3.47512,2.3094,4.73285,-1.38135,-2.62442,-0.0875791,improves
-mismatch,4,urban_canyon,60,drift_pct,10,0.661646,0.683993,0.457208,0.949648,-0.267723,-0.511119,-0.00914458,improves
-mismatch,4,urban_canyon,60,cep50_outage_m,10,2.40724,2.67671,1.95005,3.49181,-0.937466,-1.54297,-0.433373,improves
-mismatch,4,urban_canyon,60,cep95_outage_m,10,7.64876,8.2345,5.99059,10.5204,-0.910268,-1.46127,-0.401732,improves
-mismatch,4,urban_canyon,60,ate_route_m,10,4.3735,4.0488,3.10622,5.03528,-0.0430505,-0.236121,0.178783,no significant difference measured
-mismatch,4,urban_canyon,60,course_rmse_outage_deg,10,0.23902,0.242265,0.180501,0.307778,-0.0291609,-0.0746054,0.0145831,no significant difference measured
-mismatch,4,urban_canyon,60,ttr_s,10,4.06977,14.6376,4.32218,33.1295,5.2,0,13.2,no significant difference measured
-mismatch,4,urban_canyon,60,cov_95_outage,10,0.9,0.889333,0.805333,0.9555,0.0291667,-0.0518375,0.157333,no significant difference measured
-mismatch,4,urban_canyon,120,e_end_m,10,5.61654,5.77509,3.21855,8.93928,-2.36305,-3.95443,-0.825964,improves
-mismatch,4,urban_canyon,120,drift_pct,10,0.673565,0.683631,0.407223,1.01246,-0.29073,-0.488798,-0.0992872,improves
-mismatch,4,urban_canyon,120,cep50_outage_m,10,3.49483,3.47775,2.45058,4.63404,-1.39761,-2.50616,-0.277747,improves
-mismatch,4,urban_canyon,120,cep95_outage_m,10,8.68441,8.82116,6.83105,10.777,-0.869726,-1.66767,-0.0492532,improves
-mismatch,4,urban_canyon,120,ate_route_m,10,4.16232,3.76874,3.05548,4.48671,-0.572479,-0.902448,-0.225993,improves
-mismatch,4,urban_canyon,120,course_rmse_outage_deg,10,0.241067,0.245592,0.189081,0.30213,-0.0627787,-0.133896,-0.00094008,improves
-mismatch,4,urban_canyon,120,ttr_s,10,4.05646,4.43764,4.03337,5.02843,-9.48,-26.64,0,no significant difference measured
-mismatch,4,urban_canyon,120,cov_95_outage,10,0.71625,0.72425,0.57991,0.8675,-0.0808333,-0.258423,0.107256,no significant difference measured
-mismatch,4,forest,30,e_end_m,10,1.31318,1.4822,1.08191,1.90798,-1.29328,-2.07985,-0.559475,improves
-mismatch,4,forest,30,drift_pct,10,0.280962,0.323922,0.231905,0.419936,-0.312412,-0.519528,-0.128406,improves
-mismatch,4,forest,30,cep50_outage_m,10,1.544,1.60178,1.29082,1.91764,-0.842066,-1.40678,-0.311968,improves
-mismatch,4,forest,30,cep95_outage_m,10,2.32472,2.53411,2.16362,2.95921,-0.678837,-1.13189,-0.272224,improves
-mismatch,4,forest,30,ate_route_m,10,4.08543,5.08234,4.04568,6.22711,0.0417593,-0.182414,0.312709,no significant difference measured
-mismatch,4,forest,30,course_rmse_outage_deg,10,0.214993,0.226831,0.18945,0.265294,-0.00301981,-0.0365424,0.0261845,no significant difference measured
+mismatch,4,parking,120,cov_95_outage,10,1,0.97525,0.939583,1,-0.00166667,-0.032,0.027,no significant difference measured
+mismatch,4,urban_canyon,30,e_end_m,10,1.04078,1.15904,0.897909,1.4307,-1.52023,-2.27225,-0.824529,improves
+mismatch,4,urban_canyon,30,drift_pct,10,0.340651,0.426762,0.323697,0.539273,-0.542344,-0.802411,-0.301798,improves
+mismatch,4,urban_canyon,30,cep50_outage_m,10,1.58891,2.29999,1.38962,3.48056,-0.521645,-0.877475,-0.174424,improves
+mismatch,4,urban_canyon,30,cep95_outage_m,10,3.52411,4.37395,2.70802,6.42835,-0.384757,-0.725521,-0.0869787,improves
+mismatch,4,urban_canyon,30,ate_route_m,10,3.2569,3.54296,2.67021,4.4845,-0.0665813,-0.212167,0.0935355,no significant difference measured
+mismatch,4,urban_canyon,30,course_rmse_outage_deg,10,0.28305,0.244473,0.189412,0.296074,-0.010712,-0.048515,0.0225304,no significant difference measured
+mismatch,4,urban_canyon,30,ttr_s,10,5.04552,6.43764,4.74095,8.61871,0.1,-1.8,2.4,no significant difference measured
+mismatch,4,urban_canyon,30,cov_95_outage,10,1,0.916,0.758667,1,0.004,-0.034,0.046,no significant difference measured
+mismatch,4,urban_canyon,60,e_end_m,10,1.3103,3.2765,1.26645,6.89956,-1.81051,-2.80106,-0.792794,improves
+mismatch,4,urban_canyon,60,drift_pct,10,0.2725,0.639027,0.249896,1.30429,-0.353749,-0.546901,-0.157802,improves
+mismatch,4,urban_canyon,60,cep50_outage_m,10,1.87437,2.02649,1.59564,2.48308,-1.05004,-1.79237,-0.425932,improves
+mismatch,4,urban_canyon,60,cep95_outage_m,10,6.38938,7.52257,5.17241,10.1365,-0.700736,-1.23068,-0.231646,improves
+mismatch,4,urban_canyon,60,ate_route_m,10,3.7592,3.6717,2.905,4.47581,-0.0956995,-0.247167,0.111098,no significant difference measured
+mismatch,4,urban_canyon,60,course_rmse_outage_deg,10,0.232845,0.23597,0.178346,0.297579,-0.0348078,-0.0826421,0.00932398,no significant difference measured
+mismatch,4,urban_canyon,60,ttr_s,10,4.08185,6.53764,4.45016,9.14157,0.8,-1.5,3.8,no significant difference measured
+mismatch,4,urban_canyon,60,cov_95_outage,10,1,0.958,0.879333,1,0.002,-0.017,0.023,no significant difference measured
+mismatch,4,urban_canyon,120,e_end_m,10,2.41395,3.83247,1.67813,6.57109,-2.28824,-4.00055,-0.663445,improves
+mismatch,4,urban_canyon,120,drift_pct,10,0.325996,0.448714,0.219734,0.733725,-0.283284,-0.513597,-0.0716864,improves
+mismatch,4,urban_canyon,120,cep50_outage_m,10,1.77133,1.81931,1.50514,2.16218,-1.50475,-2.50789,-0.511874,improves
+mismatch,4,urban_canyon,120,cep95_outage_m,10,7.97622,7.4841,5.69501,9.26802,-1.04578,-2.01921,-0.0291068,improves
+mismatch,4,urban_canyon,120,ate_route_m,10,3.42521,3.33225,2.75257,3.9826,-0.537315,-0.888302,-0.164957,improves
+mismatch,4,urban_canyon,120,course_rmse_outage_deg,10,0.240058,0.235116,0.183891,0.288099,-0.0745428,-0.146648,-0.0112134,improves
+mismatch,4,urban_canyon,120,ttr_s,10,4.05646,4.43764,4.03337,5.02843,-10.26,-27.6,0,no significant difference measured
+mismatch,4,urban_canyon,120,cov_95_outage,10,1,0.969917,0.927917,0.9987,0.00416667,-0.024925,0.0325,no significant difference measured
+mismatch,4,forest,30,e_end_m,10,1.57419,1.59535,1.18748,2.0109,-1.09725,-1.77662,-0.523448,improves
+mismatch,4,forest,30,drift_pct,10,0.346947,0.344002,0.262424,0.426917,-0.264123,-0.454011,-0.117412,improves
+mismatch,4,forest,30,cep50_outage_m,10,1.40121,1.46002,1.21427,1.70397,-0.733417,-1.30952,-0.220651,improves
+mismatch,4,forest,30,cep95_outage_m,10,2.29842,2.51597,2.14916,2.90526,-0.529704,-0.908105,-0.174162,improves
+mismatch,4,forest,30,ate_route_m,10,4.06067,5.00164,4.0136,6.08664,0.0474795,-0.185334,0.316178,no significant difference measured
+mismatch,4,forest,30,course_rmse_outage_deg,10,0.215405,0.225427,0.180837,0.270246,-0.00598864,-0.033607,0.0175997,no significant difference measured
 mismatch,4,forest,30,ttr_s,10,4.07068,4.73615,4.05516,5.62973,0.5,0,1.3,no significant difference measured
-mismatch,4,forest,30,cov_95_outage,10,1,0.978333,0.936333,1,-0.004,-0.0106667,0,no significant difference measured
-mismatch,4,forest,60,e_end_m,10,2.00537,2.76313,1.9059,3.85495,-2.84587,-4.7734,-1.10639,improves
-mismatch,4,forest,60,drift_pct,10,0.212356,0.33382,0.197807,0.514784,-0.300092,-0.505394,-0.0962917,improves
-mismatch,4,forest,60,cep50_outage_m,10,1.80774,1.73631,1.5142,1.93898,-1.18068,-1.98315,-0.483143,improves
-mismatch,4,forest,60,cep95_outage_m,10,3.4455,3.52766,2.94241,4.13311,-2.0396,-3.60888,-0.644064,improves
-mismatch,4,forest,60,ate_route_m,10,3.86821,4.86298,3.83885,6.01807,-0.148983,-0.346842,0.0334343,no significant difference measured
-mismatch,4,forest,60,course_rmse_outage_deg,10,0.238437,0.239063,0.199297,0.286094,-0.0414321,-0.123689,0.026387,no significant difference measured
-mismatch,4,forest,60,ttr_s,10,4.07068,7.03615,4.44821,10.2344,2.5,0.1,5.6025,worsens
-mismatch,4,forest,60,cov_95_outage,10,1,0.989167,0.968167,1,0.0138333,-0.005,0.0471667,no significant difference measured
-mismatch,4,forest,120,e_end_m,10,2.64065,3.65332,2.49147,5.00802,-9.81673,-15.8216,-4.71194,improves
-mismatch,4,forest,120,drift_pct,10,0.131457,0.217798,0.127236,0.331206,-0.53751,-0.842178,-0.261683,improves
-mismatch,4,forest,120,cep50_outage_m,10,1.80797,1.91618,1.63519,2.21156,-3.34071,-5.01826,-2.01999,improves
-mismatch,4,forest,120,cep95_outage_m,10,3.91569,4.3203,3.50967,5.38964,-8.28019,-13.2733,-4.12698,improves
-mismatch,4,forest,120,ate_route_m,10,3.8611,4.53824,3.69505,5.60012,-1.74048,-2.83716,-0.822659,improves
-mismatch,4,forest,120,course_rmse_outage_deg,10,0.227717,0.255908,0.193445,0.334574,-0.179195,-0.345076,-0.0468947,improves
-mismatch,4,forest,120,ttr_s,10,4.07509,6.63615,4.43771,9.75907,-4.61,-11.63,-0.1,improves
-mismatch,4,forest,120,cov_95_outage,10,1,0.994583,0.984083,1,0.0538333,-0.0025,0.164333,no significant difference measured
+mismatch,4,forest,30,cov_95_outage,10,1,0.998333,0.995,1,0,0,0,no significant difference measured
+mismatch,4,forest,60,e_end_m,10,2.00935,2.76069,1.90713,3.89797,-2.55333,-4.25138,-0.994392,improves
+mismatch,4,forest,60,drift_pct,10,0.218761,0.334545,0.196119,0.522092,-0.269037,-0.452677,-0.080514,improves
+mismatch,4,forest,60,cep50_outage_m,10,1.52689,1.62613,1.42382,1.8315,-1.07588,-1.76988,-0.470392,improves
+mismatch,4,forest,60,cep95_outage_m,10,3.11207,3.23016,2.60872,3.92633,-1.9788,-3.43026,-0.6544,improves
+mismatch,4,forest,60,ate_route_m,10,3.83315,4.78933,3.81838,5.88817,-0.122836,-0.286957,0.0515566,no significant difference measured
+mismatch,4,forest,60,course_rmse_outage_deg,10,0.249769,0.240379,0.192397,0.293159,-0.0419615,-0.116437,0.02068,no significant difference measured
+mismatch,4,forest,60,ttr_s,10,4.07068,7.03615,4.44821,10.2344,2.6,0.4,5.8,worsens
+mismatch,4,forest,60,cov_95_outage,10,1,0.999167,0.9975,1,0,0,0,no significant difference measured
+mismatch,4,forest,120,e_end_m,10,2.69863,3.73934,2.48125,5.2276,-9.46199,-15.2073,-4.54693,improves
+mismatch,4,forest,120,drift_pct,10,0.13084,0.224211,0.126714,0.345709,-0.518244,-0.804564,-0.251878,improves
+mismatch,4,forest,120,cep50_outage_m,10,1.71154,1.86752,1.60863,2.16513,-3.04448,-4.52805,-1.87088,improves
+mismatch,4,forest,120,cep95_outage_m,10,3.72297,4.28915,3.38106,5.48787,-7.9063,-12.8069,-3.87493,improves
+mismatch,4,forest,120,ate_route_m,10,3.86088,4.48413,3.70979,5.46304,-1.51905,-2.47873,-0.715437,improves
+mismatch,4,forest,120,course_rmse_outage_deg,10,0.232103,0.256653,0.190516,0.336683,-0.179511,-0.339824,-0.051084,improves
+mismatch,4,forest,120,ttr_s,10,4.06608,4.73615,4.04701,5.62989,-6.59,-14.0822,-1,improves
+mismatch,4,forest,120,cov_95_outage,10,1,0.999583,0.99875,1,0.0270833,0,0.08125,no significant difference measured

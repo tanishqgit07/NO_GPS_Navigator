@@ -322,10 +322,12 @@ $R$ is further multiplied by `ml.r_inflation` = 4 because successive predictions
 their errors are correlated for about 10 s. Validation seeds 30–39, 5 scenarios, 60 s outages: ×1 gave DR position
 ANEES/dof 1.49 (filter overconfident), ×4 gave 1.03 with the mean end-of-outage error 6.70 → 6.35 m against no ML.
 
-**Measured (SIMULATION, test seeds 40–49, 115,615 DR rows, model selected on seeds 30–34, CQR on 35–39).**
-q50 MAE 0.84 m/s, median 0.59 m/s; 80 % interval coverage after CQR 0.815 (0.708 raw), mean width 2.89 m/s.
-Baselines: B1 last GNSS speed 5.64 m/s, B2 the ESKF's own forward speed 0.21 m/s. The model beats B1 by
-4.80 m/s [95 % route-blocked CI 3.93, 5.69] and is **worse than B2** by 0.64 m/s [0.58, 0.70]. So the ML speed is a
+**Measured (SIMULATION, test seeds 40–49, 115,386 DR rows, model selected on seeds 30–34, CQR on 35–39).**
+q50 MAE 0.86 m/s, median 0.61 m/s; 80 % interval coverage after CQR 0.812 (0.737 raw), mean width 2.86 m/s.
+Baselines: B1 last GNSS speed 5.65 m/s, B2 the ESKF's own forward speed 0.21 m/s. The model beats B1 by
+4.79 m/s [95 % route-blocked CI 3.92, 5.69] and is **worse than B2** by 0.65 m/s [0.60, 0.71]. (The datasets are
+built by running the filter, so they were rebuilt and the model retrained after the ZUPT hold-off of §8; the first
+model gave 0.84 m/s and the same conclusions.) So the ML speed is a
 weak, independent, honestly calibrated pseudo-measurement, not a better speedometer than the filter; its value is
 measured end to end in the ablation (R3 vs R2), not assumed.
 
@@ -359,28 +361,35 @@ $k_a=6$, $k_g=3$, $k_{acc}=1$, $\rho=0.95$, $\sigma_{v,GNSS}=0.2$ m/s, $\sigma_{
 
 | Quantity | Aided | DR | Expected |
 |---|---|---|---|
-| Position ANEES / dof | 1.079 | 1.032 | 1 (bounds 0.901–1.104) |
-| 15-state navigation ANEES / dof | 0.925 | 1.025 | 1 |
-| Coverage, k = 1 | 0.364 | 0.435 | 0.3935 |
-| Coverage, k = 2 | 0.869 | 0.887 | 0.8647 |
-| Coverage, 95 % | 0.948 | 0.965 | 0.95 |
+| Position ANEES / dof | 0.972 | 0.959 | 1 (bounds 0.901–1.104) |
+| 15-state navigation ANEES / dof | 0.830 | 0.960 | 1 |
+| Coverage, k = 1 | 0.408 | 0.455 | 0.3935 |
+| Coverage, k = 2 | 0.905 | 0.913 | 0.8647 |
+| Coverage, 95 % | 0.969 | 0.977 | 0.95 |
 
-GNSS position NIS averaged 3.17 (expected 3), and GNSS velocity NIS 2.22 (expected 2). (Re-measured after the
-gearbox engine model and the RECOVERING mode were added; the Phase 2 values were within 0.02 of these.)
+GNSS position NIS averaged 3.17 (expected 3), and GNSS velocity NIS 2.22 (expected 2). Re-measured after the ZUPT
+hold-off (§8). Before it, DR position ANEES / dof was 1.032 and DR 95 % coverage 0.965: the averages looked right,
+but they hid urban-canyon runs whose cones collapsed at stops while others were slightly conservative. With the
+hold-off the filter is mildly conservative everywhere (per scenario DR ANEES / dof 0.86–1.05).
 
-In the mismatch world (simulator noise ±50 %, 20 seeds × 5 scenarios), position ANEES / dof was 1.113 aided and
-1.157 DR, and DR 95 % coverage was 0.955. Run-level outliers remain: on some seeds the DR position NEES / dof is
-2–5, mostly in forest, driven by unmodelled scale-factor and vibration interactions. Results are produced by
-`pytest -m slow tests/test_consistency.py`.
+In the mismatch world (simulator noise ±50 %, 20 seeds × 5 scenarios), position ANEES / dof was 0.959 aided and
+0.996 DR, and DR 95 % coverage was 0.970. Results are produced by `pytest -m slow -s tests/test_consistency.py`.
 
-*GT-08, cone with ML speed updates (test seeds 40–49 × 5, recorded once).* DR position ANEES / dof 1.065 with ML,
-1.044 without. DR coverage with a **route-blocked** bootstrap 95 % CI (whole routes resampled):
+*R3/R4 inflation factors after the hold-off (validation seeds 30–39, all scenarios).* `ml.r_inflation` and
+`mapmatch.r_inflation` (both 4) were chosen before the hold-off and kept: on validation, 95 % coverage is
+R2 0.983, R3 0.982, R4 0.978 at 60 s and 0.979 / 0.973 / 0.977 at 120 s, so none of the rungs is overconfident.
+
+*GT-08, cone with ML speed updates (test seeds 40–49 × 5).* Re-run once after the ZUPT hold-off and the retrain
+it required (nothing tuned on these seeds). DR position ANEES / dof 0.936 with ML, 0.929 without. DR coverage with a
+**route-blocked** bootstrap 95 % CI (whole routes resampled):
 
 | | with ML | without ML (same runs) | nominal |
 |---|---|---|---|
-| k = 1 | 0.434 [0.333, 0.538] | 0.432 [0.331, 0.536] | 0.3935 |
-| k = 2 | 0.821 [0.736, 0.897] | 0.831 [0.746, 0.905] | 0.8647 |
-| 95 % | 0.927 [0.876, 0.970] | 0.935 [0.884, 0.977] | 0.95 |
+| k = 1 | 0.469 [0.363, 0.573] | 0.470 [0.365, 0.574] | 0.3935 |
+| k = 2 | 0.859 [0.775, 0.931] | 0.866 [0.784, 0.935] | 0.8647 |
+| 95 % | 0.956 [0.917, 0.986] | 0.958 [0.920, 0.988] | 0.95 |
+
+The first recorded run (before the hold-off) gave 0.434 / 0.821 / 0.927 with ML; the deviation note below refers to it.
 
 *Recorded deviation.* GT-08 was first written with a per-epoch Wilson interval and a 4-point margin; on its single
 test-seed run it failed at k = 2 (0.821 against a floor of 0.825). The same 50 routes without ML give 0.831, and all

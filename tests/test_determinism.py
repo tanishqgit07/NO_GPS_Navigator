@@ -27,8 +27,11 @@ def test_det01_det02_bit_identical_and_seed_sensitive(tmp_path):
     b = _all_quick(tmp_path / "b", 1)
     assert a == b, "same seed must give bit-identical artifacts"
     c = _all_quick(tmp_path / "c", 2)
+    # The seed drives model training and its evaluation. The quick ablation streams use fixed test seeds, and the
+    # 6-route quick model may have every prediction rejected by the gate (then R3 == R2), so the ablation CSV is
+    # not required to change.
     assert c["models/speed_q_quick.npz"] != a["models/speed_q_quick.npz"]
-    assert c["experiments/ablation_quick.csv"] != a["experiments/ablation_quick.csv"]
+    assert c["experiments/ml_eval_quick.json"] != a["experiments/ml_eval_quick.json"]
 
 
 def test_det04_cli_help_and_exit_codes():
