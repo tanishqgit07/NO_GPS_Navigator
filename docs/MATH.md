@@ -260,9 +260,25 @@ level $|\Delta U|<3\,\mathrm{m}+3\sigma_U$; $\chi^2_1(0.99)$. Ambiguous parallel
 
 ## §10 ML speed pseudo-measurement
 
-Features (10 Hz, causal windows of 0.5/1/2 s that end at the current sample): statistics of $\|f\|,\|\omega\|$, jerk, Hann-windowed
-spectral band energies {0–2, 2–5, 5–10, 10–20, 20–35, 35–50} Hz, dominant frequency, centroid; body-frame means when the mount
-has converged; context (time since GNSS loss, last GNSS speed, ZUPT flag). Model: one quantile gradient-boosted tree
+Features (`abraxas/ml/features.py`, `FEATURE_VERSION` "1", 61 columns, 10 Hz).
+
+- *Windows:* every row is computed at a navigator tick $k$ from the 201 samples ending at $k$ inclusive. No row is
+  emitted before 2 s of history exist.
+- *Invariant group:* for $\|f\|$ and $\|\omega\|$, the mean, std, min, max and range over the 0.5, 1 and 2 s
+  windows. The jerk $\Delta\|f\|\cdot f_s$ adds its std and RMS. Norms are unchanged by any rotation, so this group
+  works before the mount has converged.
+- *Spectral group (1 s and 2 s windows):* the line-detrended $\|f\|$ is Hann-windowed and transformed with `rfft`,
+  giving $P_k=|X_k|^2/N$ with DC dropped. From it: the band energies in {0–2, 2–5, 5–10, 10–20, 20–35, 35–50} Hz
+  (the top band includes Nyquist), the dominant frequency and the centroid. All of these are 0 when
+  $\sum P<10^{-20}$.
+- *Body group:* with a usable mount, the 1 s means of $f_{b,x}$, $f_{b,y}$ and $\omega_{b,z}$, plus the std of
+  $f_{b,z}$. Without one, NaN and `mount_ok` = 0.
+- *Context:* the time since the last accepted GNSS fix (capped at 600 s), that fix's speed, and the standstill flag.
+- *Jitter:* `dt_jitter_ms` is the std of the sample intervals. Jittered windows are first linearly interpolated onto
+  the nominal 100 Hz grid ending at $t_k$; windows within 1 µs of that grid are used as they are.
+
+There is no centered filter and no route-level normalisation. The batch path pushes recorded samples through the
+same streaming extractor, so the batch and live features are bit-identical (ML-04). Model: one quantile gradient-boosted tree
 ensemble per quantile (0.1, 0.5, 0.9), with sorted outputs (no crossing) and a CQR correction $\hat Q$ fitted on validation.
 
 Measurement: $h=v_{b,x}=e_1^T\hat C^T\hat v$, $H=e_1^T[0,\hat C^T,[\hat v_b]_\times,0,0]$, $z=q_{50}$,

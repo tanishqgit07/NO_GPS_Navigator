@@ -47,6 +47,7 @@ class NavOptions:
     nhc: bool = True
     mount: str = "estimate"  # "estimate" | "nominal" | "true" (oracle, ablation only)
     gnss_velocity: bool = True
+    features: bool = False  # keep a causal ML feature extractor fed with every IMU sample
 
 
 @dataclass
@@ -178,6 +179,12 @@ class Navigator:
         self._last_gnss_accept_t = -np.inf
         self._last_fix_t = -np.inf
         self._last_speed: float | None = None
+        self._last_accept_speed = np.nan
+        self.features = None  # optional abraxas.ml.features.FeatureExtractor fed with every IMU sample
+        if self.opts.features:
+            from abraxas.ml.features import FeatureExtractor
+
+            self.features = FeatureExtractor(self.fs)
         self._tick = 0
         self.t = 0.0
         self.nhc_applied = False
@@ -273,9 +280,12 @@ class Navigator:
         self._last_gnss_accept_t = self.t
 
     # ------------------------------------------------------------------ main steps
-    def imu_block(self, f: np.ndarray, w: np.ndarray, t_end: float) -> None:
-        """Process samples f[0..N] (f[0] = last sample of the previous block)."""
+    def imu_block(self, f: np.ndarray, w: np.ndarray, t_end: float, t: np.ndarray | None = None) -> None:
+        """Process samples f[0..N] (f[0] = last sample of the previous block); ``t``: times of f[1..N]."""
         new_f, new_w = f[1:], w[1:]
+        if self.features is not None:
+            ts = t if t is not None else t_end - (len(new_f) - 1 - np.arange(len(new_f))) * self.dt
+            self.features.push(ts, new_f, new_w)
         gnss_speed = self._last_speed if t_end - self._last_fix_t < 1.5 else None
         stationary = self.det.update(new_f, new_w, gnss_speed)
         self.mount.add_imu(new_f, new_w, stationary)
@@ -341,6 +351,7 @@ class Navigator:
         self._log(r)
         if r.accepted:
             self._last_gnss_accept_t = fix.t
+            self._last_accept_speed = float(fix.speed)
             if self.opts.gnss_velocity and c.use_gnss_velocity and np.isfinite(fix.course_deg):
                 self._log(e.gnss_velocity_h(course_to_ven(fix.speed, fix.course_deg), c.gnss_vel_sigma_mps))
         elif e.consecutive_rejects.get("gnss_pos", 0) >= c.reject_reset_k:
@@ -352,6 +363,31 @@ class Navigator:
             self.n_resets += 1
             self.log.updates.append((fix.t, "gnss_reset", np.nan, 3, True))
             self._last_gnss_accept_t = fix.t
+
+    def mount_snapshot(self) -> tuple[np.ndarray | None, bool]:
+        """The mount the constraints would use now, without side effects."""
+        e = self.eskf
+        if e is not None and e.i_mt is not None and e.C_db is not None:
+            return e.C_db, True
+        C, ok, _ = self._external_mount()
+        return C, bool(ok and C is not None)
+
+    def context(self):
+        """Causal navigator state for the ML features (abraxas.ml.features.Context)."""
+        from abraxas.ml.features import T_SINCE_LOSS_CAP_S, Context
+
+        C, ok = self.mount_snapshot()
+        since = self.t - self._last_gnss_accept_t
+        return Context(t_since_gnss_loss_s=float(min(since, T_SINCE_LOSS_CAP_S)),
+                       last_gnss_speed_mps=self._last_accept_speed, zupt_active=bool(self.det.stationary),
+                       C_db=C, mount_ok=ok)
+
+    def forward_speed(self) -> float:
+        """Filter estimate of the signed forward body speed (NaN without a mount or filter)."""
+        C, ok = self.mount_snapshot()
+        if self.eskf is None or not ok:
+            return np.nan
+        return float((C @ (self.eskf.C.T @ self.eskf.x.v))[0])
 
     def _log(self, r) -> None:
         self.log.updates.append((r.t, r.name, r.nis, r.m, r.accepted))
@@ -407,7 +443,7 @@ class Navigator:
         k_prev = bounds[0]
         next_tick = tick
         for k in bounds[1:]:
-            self.imu_block(f_d[k_prev:k + 1], w_d[k_prev:k + 1], float(t_imu[k]))
+            self.imu_block(f_d[k_prev:k + 1], w_d[k_prev:k + 1], float(t_imu[k]), t_imu[k_prev + 1:k + 1])
             for fx in events.get(k, []):
                 self.gnss(fx, k, float(t_imu[k]))
             if k >= next_tick or k == n - 1:
