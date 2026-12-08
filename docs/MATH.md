@@ -125,12 +125,18 @@ The attitude is propagated first. This is a second-order scheme; coning and scul
 ## §7 Error-state Kalman filter
 
 Error state $\delta x=[\delta p,\delta v,\delta\theta,\delta b_a,\delta b_g]\in\mathbb R^{15}$, with **local** attitude error
-$q=\hat q\otimes\mathrm{Exp}(\delta\theta)$, $C=\hat C(I+[\delta\theta]_\times)$. Biases are expressed in `b` (after the
-mount rotation).
+$q=\hat q\otimes\mathrm{Exp}(\delta\theta)$, $C=\hat C(I+[\delta\theta]_\times)$. The mechanization and the filter run in the IMU (device)
+frame `d`: $q=q_d^n$, and $f$, $\omega$ and the biases are device-frame quantities, so propagation needs no mount
+knowledge. The estimated mount $\hat C_d^b$ enters only the vehicle-frame constraints (§8).
 
 $$\dot{\delta p}=\delta v,\quad \dot{\delta v}=-\hat C[\hat f]_\times\delta\theta-\hat C\delta b_a-\hat C n_a,\quad
 \dot{\delta\theta}=-[\hat\omega]_\times\delta\theta-\delta b_g-n_g,$$
-$$\dot{\delta b_a}=-\delta b_a/\tau_a+w_a,\quad \dot{\delta b_g}=-\delta b_g/\tau_g+w_g.$$
+$$\dot{\delta b_a}=w_a,\quad \dot{\delta b_g}=w_g.$$
+
+The simulated bias is a constant turn-on offset plus a slow Gauss–Markov term ($\tau=300$ s), so the nominal bias
+estimate is held constant between updates. A decaying nominal would forget the learned turn-on offset during a long
+outage. For consistency the error bias is a random walk driven by the GM-equivalent PSD $q_c=2\sigma^2/\tau$; over a
+120 s outage this adds $0.8\sigma^2$ of variance, which is the right order.
 
 $Q_c=\mathrm{diag}(k_a N_a^2 I, k_g N_g^2 I, 2\sigma_{ba}^2/\tau_a I, 2\sigma_{bg}^2/\tau_g I)$, where $k_a,k_g$ are inflation factors tuned on training seeds.
 $G$ has $-\hat C$ in the $\delta v$ rows, $-I$ in the $\delta\theta$ rows, and $I$ in the bias rows.
