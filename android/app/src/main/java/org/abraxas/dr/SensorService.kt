@@ -62,6 +62,10 @@ class SensorService : Service(), SensorEventListener, LocationListener {
     private val state = DoubleArray(EngineLayout.N_STATE)
     private val diag = DoubleArray(EngineLayout.N_DIAG)
     private lateinit var resampler: ImuResampler
+    private var t0Ns = Long.MIN_VALUE  // first timestamp pushed to the engine (its clock origin)
+    private var csv: SessionCsv? = null
+    private var lastCsvT = Double.NEGATIVE_INFINITY
+    private var csvRows = 0L
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -79,6 +83,7 @@ class SensorService : Service(), SensorEventListener, LocationListener {
         }
         startInForeground()
         LiveBus.running = true
+        LiveSession.reset()
         thread = HandlerThread("abraxas-sensors").also { it.start() }
         handler = Handler(thread.looper)
         handler.post { startSensors() }
@@ -106,8 +111,10 @@ class SensorService : Service(), SensorEventListener, LocationListener {
         engine = JniBridge.nativeCreate(EngineLayout.defaultParams(100.0))
         resampler = ImuResampler { t, ax, ay, az, gx, gy, gz ->
             gridRate.mark(t)
+            if (t0Ns == Long.MIN_VALUE) t0Ns = t
             JniBridge.nativePushImu(engine, t, ax, ay, az, gx, gy, gz)
         }
+        csv = openSessionCsv()
         var acc = sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER_UNCALIBRATED)
         var gyr = sm.getDefaultSensor(Sensor.TYPE_GYROSCOPE_UNCALIBRATED)
         uncalibrated = acc != null && gyr != null
@@ -142,6 +149,32 @@ class SensorService : Service(), SensorEventListener, LocationListener {
             state.copyOf(), diag.copyOf(), accelRate.rateHz(), gyroRate.rateHz(), gridRate.rateHz(), gnssRate.rateHz(),
             uncalibrated, osGyroBias?.copyOf(), resampler.gaps, msg,
         )
+        val mode = state[EngineLayout.S_MODE].toInt()
+        if (mode < 0) return
+        val e = state[EngineLayout.S_PE]; val n = state[EngineLayout.S_PE + 1]
+        if (e.isFinite() && n.isFinite()) LiveSession.addEstimate(TrackPt(state[EngineLayout.S_T], e, n, mode))
+        val tS = engineTimeToElapsedS(state[EngineLayout.S_T])
+        if (tS > lastCsvT) {
+            lastCsvT = tS
+            val p = EngineLayout.S_PPOS
+            csv?.est(tS, mode, state[EngineLayout.S_LAT], state[EngineLayout.S_LON], state[EngineLayout.S_H], e, n,
+                state[EngineLayout.S_PE + 2], state[EngineLayout.S_VE], state[EngineLayout.S_VE + 1], state[EngineLayout.S_HEADING],
+                state[EngineLayout.S_SIGMA_H], state[p], state[p + 1], state[p + 4], LiveSession.gate.withhold)
+            if (++csvRows % 25L == 0L) try { csv?.flush() } catch (_: java.io.IOException) {}  // ~5 s: Share sees recent rows
+        }
+    }
+
+    /** Engine time [s] back on the elapsedRealtime clock [s]: the engine counts from the first pushed timestamp. */
+    private fun engineTimeToElapsedS(t: Double) = if (t0Ns == Long.MIN_VALUE) Double.NaN else t0Ns * 1e-9 + t
+
+    private fun openSessionCsv(): SessionCsv? = try {
+        val dir = SessionFileProvider.sessionsDir(this).apply { mkdirs() }
+        val name = "session_" + java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.ROOT).format(java.util.Date()) + ".csv"
+        val f = java.io.File(dir, name)
+        LiveSession.file = f
+        SessionCsv(java.io.BufferedWriter(java.io.FileWriter(f)))
+    } catch (e: java.io.IOException) {
+        null
     }
 
     override fun onSensorChanged(e: SensorEvent) {
@@ -172,10 +205,29 @@ class SensorService : Service(), SensorEventListener, LocationListener {
         val accV = if (loc.hasVerticalAccuracy()) loc.verticalAccuracyMeters.toDouble() else Double.NaN
         if (loc.hasVerticalAccuracy()) flags = flags or EngineLayout.G_HAS_VACC
         val accH = if (loc.hasAccuracy()) loc.accuracy.toDouble() else Double.NaN
-        JniBridge.nativePushGnss(
-            engine, t, loc.latitude, loc.longitude, loc.altitude, accH, accV,
-            loc.speed.toDouble(), loc.bearing.toDouble(), flags,
-        )
+        val tS = t * 1e-9
+        val give = LiveSession.locked { LiveSession.gate.onFix(tS) }
+        if (give) {
+            if (t0Ns == Long.MIN_VALUE) t0Ns = t
+            JniBridge.nativePushGnss(
+                engine, t, loc.latitude, loc.longitude, loc.altitude, accH, accV,
+                loc.speed.toDouble(), loc.bearing.toDouble(), flags,
+            )
+        }
+        // place the fix in the engine's ENU frame relative to the current estimate (its anchor is not exposed)
+        JniBridge.nativeGetState(engine, state)
+        var err = Double.NaN
+        if (state[EngineLayout.S_MODE] >= 0 && state[EngineLayout.S_LAT].isFinite()) {
+            val d = Geo.enuOffset(state[EngineLayout.S_LAT], state[EngineLayout.S_LON], loc.latitude, loc.longitude)
+            LiveSession.addFix(FixPt(tS, state[EngineLayout.S_PE] + d[0], state[EngineLayout.S_PE + 1] + d[1], !give))
+            if (!give) {
+                err = Geo.errorVsFix(state[EngineLayout.S_LAT], state[EngineLayout.S_LON], state[EngineLayout.S_VE],
+                    state[EngineLayout.S_VE + 1], engineTimeToElapsedS(state[EngineLayout.S_T]), loc.latitude, loc.longitude, tS)
+                LiveSession.locked { LiveSession.gate.recordError(err) }
+            }
+        }
+        csv?.fix(tS, loc.latitude, loc.longitude, loc.altitude, accH, if (loc.hasSpeed()) loc.speed.toDouble() else Double.NaN,
+            if (loc.hasBearing()) loc.bearing.toDouble() else Double.NaN, !give, err)
     }
 
     @Deprecated("required for API < 30")
@@ -189,7 +241,11 @@ class SensorService : Service(), SensorEventListener, LocationListener {
             sm.unregisterListener(this)
             lm.removeUpdates(this)
             val h = engine
+            val c = csv
+            csv = null
+            LiveSession.gate.withhold = false
             handler.post {
+                try { c?.close() } catch (_: java.io.IOException) {}
                 JniBridge.nativeDestroy(h)
                 thread.quitSafely()
             }
