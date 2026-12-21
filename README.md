@@ -1,4 +1,5 @@
-# Abraxas DR
+# EDAI_FY
+
 
 AI/ML-based intelligent dead reckoning for seamless vehicle navigation during GNSS blackouts
 (Smart India Hackathon 2026, Problem Statement 26168, Team Abraxas).
